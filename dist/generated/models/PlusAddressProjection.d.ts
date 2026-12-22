@@ -20,6 +20,18 @@ export interface PlusAddressProjection {
      * @type {string}
      * @memberof PlusAddressProjection
      */
+    id: string;
+    /**
+     *
+     * @type {Date}
+     * @memberof PlusAddressProjection
+     */
+    createdAt: Date;
+    /**
+     *
+     * @type {string}
+     * @memberof PlusAddressProjection
+     */
     userId: string;
     /**
      *
@@ -27,12 +39,6 @@ export interface PlusAddressProjection {
      * @memberof PlusAddressProjection
      */
     inboxId: string;
-    /**
-     *
-     * @type {Date}
-     * @memberof PlusAddressProjection
-     */
-    createdAt: Date;
     /**
      *
      * @type {Date}
@@ -51,12 +57,6 @@ export interface PlusAddressProjection {
      * @memberof PlusAddressProjection
      */
     fullAddress: string;
-    /**
-     *
-     * @type {string}
-     * @memberof PlusAddressProjection
-     */
-    id: string;
 }
 export declare function PlusAddressProjectionFromJSON(json: any): PlusAddressProjection;
 export declare function PlusAddressProjectionFromJSONTyped(json: any, ignoreDiscriminator: boolean): PlusAddressProjection;

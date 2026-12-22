@@ -27,8 +27,7 @@ var DeliverabilitySelectorOptionsTypeEnum;
     DeliverabilitySelectorOptionsTypeEnum["ALL"] = "ALL";
     DeliverabilitySelectorOptionsTypeEnum["PATTERN"] = "PATTERN";
     DeliverabilitySelectorOptionsTypeEnum["EXPLICIT"] = "EXPLICIT";
-})(DeliverabilitySelectorOptionsTypeEnum || (exports.DeliverabilitySelectorOptionsTypeEnum = DeliverabilitySelectorOptionsTypeEnum = {}));
-/**
+})(DeliverabilitySelectorOptionsTypeEnum || (exports.DeliverabilitySelectorOptionsTypeEnum = DeliverabilitySelectorOptionsTypeEnum = {})); /**
  * @export
  * @enum {string}
  */

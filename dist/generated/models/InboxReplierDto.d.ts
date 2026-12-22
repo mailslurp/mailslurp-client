@@ -144,8 +144,7 @@ export declare enum InboxReplierDtoFieldEnum {
     ATTACHMENTS = "ATTACHMENTS",
     ATTACHMENT_FILENAME = "ATTACHMENT_FILENAME",
     ATTACHMENT_TEXT = "ATTACHMENT_TEXT"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

@@ -94,16 +94,14 @@ export interface SearchInboxesOptions {
 export enum SearchInboxesOptionsSortDirectionEnum {
   ASC = 'ASC',
   DESC = 'DESC',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
 export enum SearchInboxesOptionsInboxTypeEnum {
   HTTP_INBOX = 'HTTP_INBOX',
   SMTP_INBOX = 'SMTP_INBOX',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -141,13 +139,13 @@ export function SearchInboxesOptionsFromJSONTyped(
     since: !exists(json, 'since')
       ? undefined
       : json['since'] === null
-      ? null
-      : new Date(json['since']),
+        ? null
+        : new Date(json['since']),
     before: !exists(json, 'before')
       ? undefined
       : json['before'] === null
-      ? null
-      : new Date(json['before']),
+        ? null
+        : new Date(json['before']),
     inboxType: !exists(json, 'inboxType') ? undefined : json['inboxType'],
     inboxFunction: !exists(json, 'inboxFunction')
       ? undefined
@@ -176,14 +174,14 @@ export function SearchInboxesOptionsToJSON(
       value.since === undefined
         ? undefined
         : value.since === null
-        ? null
-        : value.since.toISOString(),
+          ? null
+          : value.since.toISOString(),
     before:
       value.before === undefined
         ? undefined
         : value.before === null
-        ? null
-        : value.before.toISOString(),
+          ? null
+          : value.before.toISOString(),
     inboxType: value.inboxType,
     inboxFunction: value.inboxFunction,
     domainId: value.domainId,

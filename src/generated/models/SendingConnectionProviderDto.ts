@@ -138,8 +138,7 @@ export enum SendingConnectionProviderDtoProviderPresetEnum {
   MAILERSEND = 'MAILERSEND',
   MANDRILL = 'MANDRILL',
   ELASTIC_EMAIL = 'ELASTIC_EMAIL',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -150,8 +149,7 @@ export enum SendingConnectionProviderDtoProviderEnum {
   RESEND = 'RESEND',
   MAILGUN = 'MAILGUN',
   POSTMARK = 'POSTMARK',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -159,16 +157,14 @@ export enum SendingConnectionProviderDtoCategoryEnum {
   CUSTOM = 'CUSTOM',
   MAILBOX = 'MAILBOX',
   TRANSACTIONAL = 'TRANSACTIONAL',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
 export enum SendingConnectionProviderDtoAvailabilityEnum {
   AVAILABLE = 'AVAILABLE',
   PLANNED = 'PLANNED',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -178,16 +174,14 @@ export enum SendingConnectionProviderDtoSetupTypeEnum {
   AWS_CREDENTIALS = 'AWS_CREDENTIALS',
   OAUTH = 'OAUTH',
   UNAVAILABLE = 'UNAVAILABLE',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
 export enum SendingConnectionProviderDtoSupportedApiRegionsEnum {
   US = 'US',
   EU = 'EU',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

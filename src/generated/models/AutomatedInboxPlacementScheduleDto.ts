@@ -131,8 +131,7 @@ export enum AutomatedInboxPlacementScheduleDtoRequestedSegmentEnum {
   ALL_INBOXES = 'ALL_INBOXES',
   PERSONAL_INBOXES = 'PERSONAL_INBOXES',
   PROFESSIONAL_INBOXES = 'PROFESSIONAL_INBOXES',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -182,13 +181,13 @@ export function AutomatedInboxPlacementScheduleDtoFromJSONTyped(
     lastRunAt: !exists(json, 'lastRunAt')
       ? undefined
       : json['lastRunAt'] === null
-      ? null
-      : new Date(json['lastRunAt']),
+        ? null
+        : new Date(json['lastRunAt']),
     nextRunAt: !exists(json, 'nextRunAt')
       ? undefined
       : json['nextRunAt'] === null
-      ? null
-      : new Date(json['nextRunAt']),
+        ? null
+        : new Date(json['nextRunAt']),
     createdAt: new Date(json['createdAt']),
     updatedAt: new Date(json['updatedAt']),
   };
@@ -221,14 +220,14 @@ export function AutomatedInboxPlacementScheduleDtoToJSON(
       value.lastRunAt === undefined
         ? undefined
         : value.lastRunAt === null
-        ? null
-        : value.lastRunAt.toISOString(),
+          ? null
+          : value.lastRunAt.toISOString(),
     nextRunAt:
       value.nextRunAt === undefined
         ? undefined
         : value.nextRunAt === null
-        ? null
-        : value.nextRunAt.toISOString(),
+          ? null
+          : value.nextRunAt.toISOString(),
     createdAt: value.createdAt.toISOString(),
     updatedAt: value.updatedAt.toISOString(),
   };

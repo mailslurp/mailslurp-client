@@ -29,8 +29,7 @@ var CheckEmailBlacklistResultsStatusEnum;
     CheckEmailBlacklistResultsStatusEnum["DEGRADED"] = "DEGRADED";
     CheckEmailBlacklistResultsStatusEnum["CRITICAL"] = "CRITICAL";
     CheckEmailBlacklistResultsStatusEnum["FAILED"] = "FAILED";
-})(CheckEmailBlacklistResultsStatusEnum || (exports.CheckEmailBlacklistResultsStatusEnum = CheckEmailBlacklistResultsStatusEnum = {}));
-/**
+})(CheckEmailBlacklistResultsStatusEnum || (exports.CheckEmailBlacklistResultsStatusEnum = CheckEmailBlacklistResultsStatusEnum = {})); /**
  * @export
  * @enum {string}
  */

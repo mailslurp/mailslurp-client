@@ -26,8 +26,7 @@ var DeliverabilityFailureEntityHotspotDtoScopeEnum;
 (function (DeliverabilityFailureEntityHotspotDtoScopeEnum) {
     DeliverabilityFailureEntityHotspotDtoScopeEnum["INBOX"] = "INBOX";
     DeliverabilityFailureEntityHotspotDtoScopeEnum["PHONE"] = "PHONE";
-})(DeliverabilityFailureEntityHotspotDtoScopeEnum || (exports.DeliverabilityFailureEntityHotspotDtoScopeEnum = DeliverabilityFailureEntityHotspotDtoScopeEnum = {}));
-/**
+})(DeliverabilityFailureEntityHotspotDtoScopeEnum || (exports.DeliverabilityFailureEntityHotspotDtoScopeEnum = DeliverabilityFailureEntityHotspotDtoScopeEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -46,8 +45,7 @@ var DeliverabilityFailureEntityHotspotDtoPhoneCountryEnum;
     DeliverabilityFailureEntityHotspotDtoPhoneCountryEnum["IL"] = "IL";
     DeliverabilityFailureEntityHotspotDtoPhoneCountryEnum["FI"] = "FI";
     DeliverabilityFailureEntityHotspotDtoPhoneCountryEnum["SE"] = "SE";
-})(DeliverabilityFailureEntityHotspotDtoPhoneCountryEnum || (exports.DeliverabilityFailureEntityHotspotDtoPhoneCountryEnum = DeliverabilityFailureEntityHotspotDtoPhoneCountryEnum = {}));
-/**
+})(DeliverabilityFailureEntityHotspotDtoPhoneCountryEnum || (exports.DeliverabilityFailureEntityHotspotDtoPhoneCountryEnum = DeliverabilityFailureEntityHotspotDtoPhoneCountryEnum = {})); /**
  * @export
  * @enum {string}
  */

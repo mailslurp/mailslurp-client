@@ -29,9 +29,6 @@ import {
   ExtractAttachmentTextResult,
   ExtractAttachmentTextResultFromJSON,
   ExtractAttachmentTextResultToJSON,
-  InlineObject6,
-  InlineObject6FromJSON,
-  InlineObject6ToJSON,
   PageAttachmentEntity,
   PageAttachmentEntityFromJSON,
   PageAttachmentEntityToJSON,
@@ -92,6 +89,25 @@ export interface UploadAttachmentBytesRequest {
 }
 
 export interface UploadMultipartFormRequest {
+  file?: Blob;
+  /** @deprecated Pass file directly to uploadMultipartForm. */
+  inlineObject6?: { file: Blob };
+
+  /** @deprecated Pass file directly to uploadMultipartForm. */
+  inlineObject4?: { file: Blob };
+
+  /** @deprecated Pass file directly to uploadMultipartForm. */
+  inlineObject3?: { file: Blob };
+
+  /** @deprecated Pass file directly to uploadMultipartForm. */
+  inlineObject2?: { file: Blob };
+
+  /** @deprecated Pass file directly to uploadMultipartForm. */
+  inlineObject1?: { file: Blob };
+
+  /** @deprecated Pass file directly to uploadMultipartForm. */
+  inlineObject?: { file: Blob };
+
   contentId?: string;
   contentType?: string;
   filename?: string;
@@ -99,7 +115,6 @@ export interface UploadMultipartFormRequest {
   xFilename?: string;
   xFilenameRaw?: string;
   xFilesize?: number;
-  inlineObject6?: InlineObject6;
 }
 
 /**
@@ -715,6 +730,28 @@ export class AttachmentControllerApi extends runtime.BaseAPI {
     requestParameters: UploadMultipartFormRequest,
     initOverrides?: RequestInit
   ): Promise<runtime.ApiResponse<Array<string>>> {
+    if (requestParameters.file == null) {
+      requestParameters = {
+        ...requestParameters,
+        file:
+          requestParameters.inlineObject6?.file ??
+          requestParameters.inlineObject4?.file ??
+          requestParameters.inlineObject3?.file ??
+          requestParameters.inlineObject2?.file ??
+          requestParameters.inlineObject1?.file ??
+          requestParameters.inlineObject?.file,
+      };
+    }
+    if (
+      requestParameters.file === null ||
+      requestParameters.file === undefined
+    ) {
+      throw new runtime.RequiredError(
+        'file',
+        'Required parameter requestParameters.file was null or undefined when calling uploadMultipartForm.'
+      );
+    }
+
     const queryParameters: any = {};
 
     if (requestParameters.contentId !== undefined) {
@@ -748,10 +785,28 @@ export class AttachmentControllerApi extends runtime.BaseAPI {
 
     const headerParameters: runtime.HTTPHeaders = {};
 
-    headerParameters['Content-Type'] = 'application/json';
-
     if (this.configuration && this.configuration.apiKey) {
       headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+    }
+
+    const consumes: runtime.Consume[] = [
+      { contentType: 'multipart/form-data' },
+    ];
+    // @ts-ignore: canConsumeForm may be unused
+    const canConsumeForm = runtime.canConsumeForm(consumes);
+
+    let formParams: { append(param: string, value: any): any };
+    let useForm = false;
+    // use FormData to transmit files using content-type "multipart/form-data"
+    useForm = canConsumeForm;
+    if (useForm) {
+      formParams = new FormData();
+    } else {
+      formParams = new URLSearchParams();
+    }
+
+    if (requestParameters.file !== undefined) {
+      formParams.append('file', requestParameters.file as any);
     }
 
     const response = await this.request(
@@ -760,7 +815,7 @@ export class AttachmentControllerApi extends runtime.BaseAPI {
         method: 'POST',
         headers: headerParameters,
         query: queryParameters,
-        body: InlineObject6ToJSON(requestParameters.inlineObject6),
+        body: formParams,
       },
       initOverrides
     );

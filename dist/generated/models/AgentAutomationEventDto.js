@@ -41,6 +41,9 @@ var AgentAutomationEventDtoTypeEnum;
     AgentAutomationEventDtoTypeEnum["AGENT_DRAFT_CREATED"] = "AGENT_DRAFT_CREATED";
     AgentAutomationEventDtoTypeEnum["AGENT_DRAFT_SENT"] = "AGENT_DRAFT_SENT";
     AgentAutomationEventDtoTypeEnum["AGENT_ACTION_FAILED"] = "AGENT_ACTION_FAILED";
+    AgentAutomationEventDtoTypeEnum["TRACKED_EMAIL_OPENED"] = "TRACKED_EMAIL_OPENED";
+    AgentAutomationEventDtoTypeEnum["TRACKED_LINK_CLICKED"] = "TRACKED_LINK_CLICKED";
+    AgentAutomationEventDtoTypeEnum["TRACKED_EMAIL_REPLIED"] = "TRACKED_EMAIL_REPLIED";
 })(AgentAutomationEventDtoTypeEnum || (exports.AgentAutomationEventDtoTypeEnum = AgentAutomationEventDtoTypeEnum = {}));
 function AgentAutomationEventDtoFromJSON(json) {
     return AgentAutomationEventDtoFromJSONTyped(json, false);

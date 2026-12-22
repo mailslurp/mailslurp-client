@@ -17,16 +17,16 @@
 export interface ListUnsubscribeRecipientProjection {
     /**
      *
+     * @type {string}
+     * @memberof ListUnsubscribeRecipientProjection
+     */
+    id: string;
+    /**
+     *
      * @type {Date}
      * @memberof ListUnsubscribeRecipientProjection
      */
     createdAt: Date;
-    /**
-     *
-     * @type {string}
-     * @memberof ListUnsubscribeRecipientProjection
-     */
-    emailAddress: string;
     /**
      *
      * @type {string}
@@ -38,7 +38,7 @@ export interface ListUnsubscribeRecipientProjection {
      * @type {string}
      * @memberof ListUnsubscribeRecipientProjection
      */
-    id: string;
+    emailAddress: string;
 }
 export declare function ListUnsubscribeRecipientProjectionFromJSON(json: any): ListUnsubscribeRecipientProjection;
 export declare function ListUnsubscribeRecipientProjectionFromJSONTyped(json: any, ignoreDiscriminator: boolean): ListUnsubscribeRecipientProjection;

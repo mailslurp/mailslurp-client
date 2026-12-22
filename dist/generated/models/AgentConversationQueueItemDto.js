@@ -27,8 +27,7 @@ var AgentConversationQueueItemDtoLatestMessageDirectionEnum;
 (function (AgentConversationQueueItemDtoLatestMessageDirectionEnum) {
     AgentConversationQueueItemDtoLatestMessageDirectionEnum["INBOUND"] = "INBOUND";
     AgentConversationQueueItemDtoLatestMessageDirectionEnum["OUTBOUND"] = "OUTBOUND";
-})(AgentConversationQueueItemDtoLatestMessageDirectionEnum || (exports.AgentConversationQueueItemDtoLatestMessageDirectionEnum = AgentConversationQueueItemDtoLatestMessageDirectionEnum = {}));
-/**
+})(AgentConversationQueueItemDtoLatestMessageDirectionEnum || (exports.AgentConversationQueueItemDtoLatestMessageDirectionEnum = AgentConversationQueueItemDtoLatestMessageDirectionEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -40,8 +39,7 @@ var AgentConversationQueueItemDtoWorkflowStateEnum;
     AgentConversationQueueItemDtoWorkflowStateEnum["WAITING_ON_CUSTOMER"] = "WAITING_ON_CUSTOMER";
     AgentConversationQueueItemDtoWorkflowStateEnum["REVIEW"] = "REVIEW";
     AgentConversationQueueItemDtoWorkflowStateEnum["RESOLVED"] = "RESOLVED";
-})(AgentConversationQueueItemDtoWorkflowStateEnum || (exports.AgentConversationQueueItemDtoWorkflowStateEnum = AgentConversationQueueItemDtoWorkflowStateEnum = {}));
-/**
+})(AgentConversationQueueItemDtoWorkflowStateEnum || (exports.AgentConversationQueueItemDtoWorkflowStateEnum = AgentConversationQueueItemDtoWorkflowStateEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -53,8 +51,7 @@ var AgentConversationQueueItemDtoOutcomeEnum;
     AgentConversationQueueItemDtoOutcomeEnum["REVIEW_REQUESTED"] = "REVIEW_REQUESTED";
     AgentConversationQueueItemDtoOutcomeEnum["FAILED"] = "FAILED";
     AgentConversationQueueItemDtoOutcomeEnum["RESOLVED"] = "RESOLVED";
-})(AgentConversationQueueItemDtoOutcomeEnum || (exports.AgentConversationQueueItemDtoOutcomeEnum = AgentConversationQueueItemDtoOutcomeEnum = {}));
-/**
+})(AgentConversationQueueItemDtoOutcomeEnum || (exports.AgentConversationQueueItemDtoOutcomeEnum = AgentConversationQueueItemDtoOutcomeEnum = {})); /**
  * @export
  * @enum {string}
  */

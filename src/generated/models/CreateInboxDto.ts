@@ -146,8 +146,8 @@ export function CreateInboxDtoFromJSONTyped(
     expiresAt: !exists(json, 'expiresAt')
       ? undefined
       : json['expiresAt'] === null
-      ? null
-      : new Date(json['expiresAt']),
+        ? null
+        : new Date(json['expiresAt']),
     favourite: !exists(json, 'favourite') ? undefined : json['favourite'],
     expiresIn: !exists(json, 'expiresIn') ? undefined : json['expiresIn'],
     allowTeamAccess: !exists(json, 'allowTeamAccess')
@@ -183,8 +183,8 @@ export function CreateInboxDtoToJSON(value?: CreateInboxDto | null): any {
       value.expiresAt === undefined
         ? undefined
         : value.expiresAt === null
-        ? null
-        : value.expiresAt.toISOString(),
+          ? null
+          : value.expiresAt.toISOString(),
     favourite: value.favourite,
     expiresIn: value.expiresIn,
     allowTeamAccess: value.allowTeamAccess,

@@ -106,23 +106,23 @@ export function ImapServerSearchOptionsFromJSONTyped(
     since: !exists(json, 'since')
       ? undefined
       : json['since'] === null
-      ? null
-      : new Date(json['since']),
+        ? null
+        : new Date(json['since']),
     before: !exists(json, 'before')
       ? undefined
       : json['before'] === null
-      ? null
-      : new Date(json['before']),
+        ? null
+        : new Date(json['before']),
     sentSince: !exists(json, 'sentSince')
       ? undefined
       : json['sentSince'] === null
-      ? null
-      : new Date(json['sentSince']),
+        ? null
+        : new Date(json['sentSince']),
     sentBefore: !exists(json, 'sentBefore')
       ? undefined
       : json['sentBefore'] === null
-      ? null
-      : new Date(json['sentBefore']),
+        ? null
+        : new Date(json['sentBefore']),
     header: !exists(json, 'header') ? undefined : json['header'],
     body: !exists(json, 'body') ? undefined : json['body'],
     text: !exists(json, 'text') ? undefined : json['text'],
@@ -149,26 +149,26 @@ export function ImapServerSearchOptionsToJSON(
       value.since === undefined
         ? undefined
         : value.since === null
-        ? null
-        : value.since.toISOString(),
+          ? null
+          : value.since.toISOString(),
     before:
       value.before === undefined
         ? undefined
         : value.before === null
-        ? null
-        : value.before.toISOString(),
+          ? null
+          : value.before.toISOString(),
     sentSince:
       value.sentSince === undefined
         ? undefined
         : value.sentSince === null
-        ? null
-        : value.sentSince.toISOString(),
+          ? null
+          : value.sentSince.toISOString(),
     sentBefore:
       value.sentBefore === undefined
         ? undefined
         : value.sentBefore === null
-        ? null
-        : value.sentBefore.toISOString(),
+          ? null
+          : value.sentBefore.toISOString(),
     header: value.header,
     body: value.body,
     text: value.text,

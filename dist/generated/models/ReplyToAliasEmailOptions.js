@@ -51,7 +51,7 @@ function ReplyToAliasEmailOptionsFromJSONTyped(json, ignoreDiscriminator) {
         useInboxName: !(0, runtime_1.exists)(json, 'useInboxName')
             ? undefined
             : json['useInboxName'],
-        html: !(0, runtime_1.exists)(json, 'html') ? undefined : json['html'],
+        hTML: !(0, runtime_1.exists)(json, 'HTML') ? undefined : json['HTML'],
     };
 }
 function ReplyToAliasEmailOptionsToJSON(value) {
@@ -71,6 +71,6 @@ function ReplyToAliasEmailOptionsToJSON(value) {
         sendStrategy: value.sendStrategy,
         customHeaders: value.customHeaders,
         useInboxName: value.useInboxName,
-        html: value.html,
+        HTML: value.hTML,
     };
 }

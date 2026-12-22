@@ -252,8 +252,7 @@ export declare enum EmailFeatureOverviewFeatureEnum {
     image_svg = "image-svg",
     image_webp = "image-webp",
     unsupported = "unsupported"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -262,8 +261,7 @@ export declare enum EmailFeatureOverviewCategoryEnum {
     html = "html",
     image = "image",
     others = "others"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

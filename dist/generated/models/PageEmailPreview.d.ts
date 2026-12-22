@@ -33,13 +33,13 @@ export interface PageEmailPreview {
      * @type {number}
      * @memberof PageEmailPreview
      */
-    totalPages: number;
+    totalElements: number;
     /**
      *
      * @type {number}
      * @memberof PageEmailPreview
      */
-    totalElements: number;
+    totalPages: number;
     /**
      *
      * @type {boolean}
@@ -51,13 +51,13 @@ export interface PageEmailPreview {
      * @type {number}
      * @memberof PageEmailPreview
      */
-    number?: number;
+    size?: number;
     /**
      *
-     * @type {boolean}
+     * @type {number}
      * @memberof PageEmailPreview
      */
-    first?: boolean;
+    number?: number;
     /**
      *
      * @type {SortObject}
@@ -66,16 +66,16 @@ export interface PageEmailPreview {
     sort?: SortObject;
     /**
      *
-     * @type {number}
+     * @type {boolean}
      * @memberof PageEmailPreview
      */
-    numberOfElements?: number;
+    first?: boolean;
     /**
      *
      * @type {number}
      * @memberof PageEmailPreview
      */
-    size?: number;
+    numberOfElements?: number;
     /**
      *
      * @type {boolean}

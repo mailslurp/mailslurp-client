@@ -9,6 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { DevicePreviewCaptureOptions } from './';
 /**
  *
  * @export
@@ -111,6 +112,12 @@ export interface DevicePreviewSharedRunDto {
      * @memberof DevicePreviewSharedRunDto
      */
     updatedAt: Date;
+    /**
+     *
+     * @type {DevicePreviewCaptureOptions}
+     * @memberof DevicePreviewSharedRunDto
+     */
+    capture?: DevicePreviewCaptureOptions | null;
 }
 /**
  * @export
@@ -122,8 +129,7 @@ export declare enum DevicePreviewSharedRunDtoSourceTypeEnum {
     DEVICE_PREVIEW_INGEST = "DEVICE_PREVIEW_INGEST",
     PUBLIC_FREE_TEST = "PUBLIC_FREE_TEST",
     GUIDED_TOUR = "GUIDED_TOUR"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

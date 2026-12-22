@@ -30,6 +30,18 @@ export interface SpamEmailProjection {
    * @type {string}
    * @memberof SpamEmailProjection
    */
+  id: string;
+  /**
+   *
+   * @type {Date}
+   * @memberof SpamEmailProjection
+   */
+  createdAt: Date;
+  /**
+   *
+   * @type {string}
+   * @memberof SpamEmailProjection
+   */
   userId: string;
   /**
    *
@@ -45,22 +57,10 @@ export interface SpamEmailProjection {
   to: string;
   /**
    *
-   * @type {Date}
-   * @memberof SpamEmailProjection
-   */
-  createdAt: Date;
-  /**
-   *
    * @type {string}
    * @memberof SpamEmailProjection
    */
   subjectSnippet?: string | null;
-  /**
-   *
-   * @type {string}
-   * @memberof SpamEmailProjection
-   */
-  id: string;
 }
 
 export function SpamEmailProjectionFromJSON(json: any): SpamEmailProjection {
@@ -76,14 +76,14 @@ export function SpamEmailProjectionFromJSONTyped(
   }
   return {
     from: !exists(json, 'from') ? undefined : json['from'],
+    id: json['id'],
+    createdAt: new Date(json['createdAt']),
     userId: json['userId'],
     inboxId: json['inboxId'],
     to: json['to'],
-    createdAt: new Date(json['createdAt']),
     subjectSnippet: !exists(json, 'subjectSnippet')
       ? undefined
       : json['subjectSnippet'],
-    id: json['id'],
   };
 }
 
@@ -98,11 +98,11 @@ export function SpamEmailProjectionToJSON(
   }
   return {
     from: value.from,
+    id: value.id,
+    createdAt: value.createdAt.toISOString(),
     userId: value.userId,
     inboxId: value.inboxId,
     to: value.to,
-    createdAt: value.createdAt.toISOString(),
     subjectSnippet: value.subjectSnippet,
-    id: value.id,
   };
 }

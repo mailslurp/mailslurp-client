@@ -52,8 +52,7 @@ export declare enum PhonePlanAvailabilityItemPhoneCountryEnum {
     IL = "IL",
     FI = "FI",
     SE = "SE"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -62,8 +61,7 @@ export declare enum PhonePlanAvailabilityItemAvailabilityStatusEnum {
     NON_MATCHING_SUBSCRIPTION_CURRENCY = "NON_MATCHING_SUBSCRIPTION_CURRENCY",
     NON_MATCHING_SUBSCRIPTION_TYPE = "NON_MATCHING_SUBSCRIPTION_TYPE",
     ALREADY_ASSIGNED = "ALREADY_ASSIGNED"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

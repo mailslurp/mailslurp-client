@@ -26,13 +26,13 @@ export interface UnknownMissedEmailProjection {
      * @type {string}
      * @memberof UnknownMissedEmailProjection
      */
-    subject?: string | null;
+    id: string;
     /**
      *
-     * @type {Array<string>}
+     * @type {string}
      * @memberof UnknownMissedEmailProjection
      */
-    to?: Array<string> | null;
+    subject?: string | null;
     /**
      *
      * @type {Date}
@@ -41,10 +41,10 @@ export interface UnknownMissedEmailProjection {
     createdAt: Date;
     /**
      *
-     * @type {string}
+     * @type {Array<string>}
      * @memberof UnknownMissedEmailProjection
      */
-    id: string;
+    to?: Array<string> | null;
 }
 export declare function UnknownMissedEmailProjectionFromJSON(json: any): UnknownMissedEmailProjection;
 export declare function UnknownMissedEmailProjectionFromJSONTyped(json: any, ignoreDiscriminator: boolean): UnknownMissedEmailProjection;

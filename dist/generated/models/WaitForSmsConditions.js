@@ -27,8 +27,7 @@ var WaitForSmsConditionsCountTypeEnum;
 (function (WaitForSmsConditionsCountTypeEnum) {
     WaitForSmsConditionsCountTypeEnum["EXACTLY"] = "EXACTLY";
     WaitForSmsConditionsCountTypeEnum["ATLEAST"] = "ATLEAST";
-})(WaitForSmsConditionsCountTypeEnum || (exports.WaitForSmsConditionsCountTypeEnum = WaitForSmsConditionsCountTypeEnum = {}));
-/**
+})(WaitForSmsConditionsCountTypeEnum || (exports.WaitForSmsConditionsCountTypeEnum = WaitForSmsConditionsCountTypeEnum = {})); /**
  * @export
  * @enum {string}
  */

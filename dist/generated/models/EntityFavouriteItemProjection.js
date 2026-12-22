@@ -38,11 +38,11 @@ function EntityFavouriteItemProjectionFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        name: json['name'],
+        id: json['id'],
         description: !(0, runtime_1.exists)(json, 'description') ? undefined : json['description'],
         createdAt: new Date(json['createdAt']),
         entityType: json['entityType'],
-        name: json['name'],
-        id: json['id'],
     };
 }
 function EntityFavouriteItemProjectionToJSON(value) {
@@ -53,10 +53,10 @@ function EntityFavouriteItemProjectionToJSON(value) {
         return null;
     }
     return {
+        name: value.name,
+        id: value.id,
         description: value.description,
         createdAt: value.createdAt.toISOString(),
         entityType: value.entityType,
-        name: value.name,
-        id: value.id,
     };
 }

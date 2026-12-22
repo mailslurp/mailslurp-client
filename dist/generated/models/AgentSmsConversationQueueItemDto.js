@@ -27,8 +27,7 @@ var AgentSmsConversationQueueItemDtoLatestMessageDirectionEnum;
 (function (AgentSmsConversationQueueItemDtoLatestMessageDirectionEnum) {
     AgentSmsConversationQueueItemDtoLatestMessageDirectionEnum["INBOUND"] = "INBOUND";
     AgentSmsConversationQueueItemDtoLatestMessageDirectionEnum["OUTBOUND"] = "OUTBOUND";
-})(AgentSmsConversationQueueItemDtoLatestMessageDirectionEnum || (exports.AgentSmsConversationQueueItemDtoLatestMessageDirectionEnum = AgentSmsConversationQueueItemDtoLatestMessageDirectionEnum = {}));
-/**
+})(AgentSmsConversationQueueItemDtoLatestMessageDirectionEnum || (exports.AgentSmsConversationQueueItemDtoLatestMessageDirectionEnum = AgentSmsConversationQueueItemDtoLatestMessageDirectionEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -40,8 +39,7 @@ var AgentSmsConversationQueueItemDtoWorkflowStateEnum;
     AgentSmsConversationQueueItemDtoWorkflowStateEnum["WAITING_ON_CUSTOMER"] = "WAITING_ON_CUSTOMER";
     AgentSmsConversationQueueItemDtoWorkflowStateEnum["REVIEW"] = "REVIEW";
     AgentSmsConversationQueueItemDtoWorkflowStateEnum["RESOLVED"] = "RESOLVED";
-})(AgentSmsConversationQueueItemDtoWorkflowStateEnum || (exports.AgentSmsConversationQueueItemDtoWorkflowStateEnum = AgentSmsConversationQueueItemDtoWorkflowStateEnum = {}));
-/**
+})(AgentSmsConversationQueueItemDtoWorkflowStateEnum || (exports.AgentSmsConversationQueueItemDtoWorkflowStateEnum = AgentSmsConversationQueueItemDtoWorkflowStateEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -53,8 +51,7 @@ var AgentSmsConversationQueueItemDtoOutcomeEnum;
     AgentSmsConversationQueueItemDtoOutcomeEnum["REVIEW_REQUESTED"] = "REVIEW_REQUESTED";
     AgentSmsConversationQueueItemDtoOutcomeEnum["FAILED"] = "FAILED";
     AgentSmsConversationQueueItemDtoOutcomeEnum["RESOLVED"] = "RESOLVED";
-})(AgentSmsConversationQueueItemDtoOutcomeEnum || (exports.AgentSmsConversationQueueItemDtoOutcomeEnum = AgentSmsConversationQueueItemDtoOutcomeEnum = {}));
-/**
+})(AgentSmsConversationQueueItemDtoOutcomeEnum || (exports.AgentSmsConversationQueueItemDtoOutcomeEnum = AgentSmsConversationQueueItemDtoOutcomeEnum = {})); /**
  * @export
  * @enum {string}
  */

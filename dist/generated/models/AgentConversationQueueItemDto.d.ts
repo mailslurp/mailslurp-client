@@ -168,8 +168,7 @@ export interface AgentConversationQueueItemDto {
 export declare enum AgentConversationQueueItemDtoLatestMessageDirectionEnum {
     INBOUND = "INBOUND",
     OUTBOUND = "OUTBOUND"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -180,8 +179,7 @@ export declare enum AgentConversationQueueItemDtoWorkflowStateEnum {
     WAITING_ON_CUSTOMER = "WAITING_ON_CUSTOMER",
     REVIEW = "REVIEW",
     RESOLVED = "RESOLVED"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -192,8 +190,7 @@ export declare enum AgentConversationQueueItemDtoOutcomeEnum {
     REVIEW_REQUESTED = "REVIEW_REQUESTED",
     FAILED = "FAILED",
     RESOLVED = "RESOLVED"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

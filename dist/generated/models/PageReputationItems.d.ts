@@ -33,13 +33,13 @@ export interface PageReputationItems {
      * @type {number}
      * @memberof PageReputationItems
      */
-    totalPages: number;
+    totalElements: number;
     /**
      *
      * @type {number}
      * @memberof PageReputationItems
      */
-    totalElements: number;
+    totalPages: number;
     /**
      *
      * @type {boolean}
@@ -51,13 +51,13 @@ export interface PageReputationItems {
      * @type {number}
      * @memberof PageReputationItems
      */
-    number?: number;
+    size?: number;
     /**
      *
-     * @type {boolean}
+     * @type {number}
      * @memberof PageReputationItems
      */
-    first?: boolean;
+    number?: number;
     /**
      *
      * @type {SortObject}
@@ -66,16 +66,16 @@ export interface PageReputationItems {
     sort?: SortObject;
     /**
      *
-     * @type {number}
+     * @type {boolean}
      * @memberof PageReputationItems
      */
-    numberOfElements?: number;
+    first?: boolean;
     /**
      *
      * @type {number}
      * @memberof PageReputationItems
      */
-    size?: number;
+    numberOfElements?: number;
     /**
      *
      * @type {boolean}

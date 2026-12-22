@@ -26,10 +26,12 @@ function TotpDeviceProjectionFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         algorithm: !(0, runtime_1.exists)(json, 'algorithm') ? undefined : json['algorithm'],
-        digits: !(0, runtime_1.exists)(json, 'digits') ? undefined : json['digits'],
         period: !(0, runtime_1.exists)(json, 'period') ? undefined : json['period'],
-        username: !(0, runtime_1.exists)(json, 'username') ? undefined : json['username'],
+        digits: !(0, runtime_1.exists)(json, 'digits') ? undefined : json['digits'],
+        name: !(0, runtime_1.exists)(json, 'name') ? undefined : json['name'],
+        id: json['id'],
         createdAt: new Date(json['createdAt']),
+        username: !(0, runtime_1.exists)(json, 'username') ? undefined : json['username'],
         updatedAt: new Date(json['updatedAt']),
         expiresAt: !(0, runtime_1.exists)(json, 'expiresAt')
             ? undefined
@@ -37,8 +39,6 @@ function TotpDeviceProjectionFromJSONTyped(json, ignoreDiscriminator) {
                 ? null
                 : new Date(json['expiresAt']),
         issuer: !(0, runtime_1.exists)(json, 'issuer') ? undefined : json['issuer'],
-        name: !(0, runtime_1.exists)(json, 'name') ? undefined : json['name'],
-        id: json['id'],
     };
 }
 function TotpDeviceProjectionToJSON(value) {
@@ -50,10 +50,12 @@ function TotpDeviceProjectionToJSON(value) {
     }
     return {
         algorithm: value.algorithm,
-        digits: value.digits,
         period: value.period,
-        username: value.username,
+        digits: value.digits,
+        name: value.name,
+        id: value.id,
         createdAt: value.createdAt.toISOString(),
+        username: value.username,
         updatedAt: value.updatedAt.toISOString(),
         expiresAt: value.expiresAt === undefined
             ? undefined
@@ -61,7 +63,5 @@ function TotpDeviceProjectionToJSON(value) {
                 ? null
                 : value.expiresAt.toISOString(),
         issuer: value.issuer,
-        name: value.name,
-        id: value.id,
     };
 }

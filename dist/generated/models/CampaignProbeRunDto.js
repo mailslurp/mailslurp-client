@@ -27,8 +27,7 @@ var CampaignProbeRunDtoStatusEnum;
     CampaignProbeRunDtoStatusEnum["HEALTHY"] = "HEALTHY";
     CampaignProbeRunDtoStatusEnum["WARNING"] = "WARNING";
     CampaignProbeRunDtoStatusEnum["FAILED"] = "FAILED";
-})(CampaignProbeRunDtoStatusEnum || (exports.CampaignProbeRunDtoStatusEnum = CampaignProbeRunDtoStatusEnum = {}));
-/**
+})(CampaignProbeRunDtoStatusEnum || (exports.CampaignProbeRunDtoStatusEnum = CampaignProbeRunDtoStatusEnum = {})); /**
  * @export
  * @enum {string}
  */

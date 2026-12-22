@@ -183,8 +183,7 @@ export interface DeliverabilityTestDto {
 export enum DeliverabilityTestDtoScopeEnum {
   INBOX = 'INBOX',
   PHONE = 'PHONE',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -196,8 +195,7 @@ export enum DeliverabilityTestDtoStatusEnum {
   STOPPED = 'STOPPED',
   COMPLETE = 'COMPLETE',
   FAILED = 'FAILED',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -235,13 +233,13 @@ export function DeliverabilityTestDtoFromJSONTyped(
     startedAt: !exists(json, 'startedAt')
       ? undefined
       : json['startedAt'] === null
-      ? null
-      : new Date(json['startedAt']),
+        ? null
+        : new Date(json['startedAt']),
     completedAt: !exists(json, 'completedAt')
       ? undefined
       : json['completedAt'] === null
-      ? null
-      : new Date(json['completedAt']),
+        ? null
+        : new Date(json['completedAt']),
     maxDurationSeconds: !exists(json, 'maxDurationSeconds')
       ? undefined
       : json['maxDurationSeconds'],
@@ -255,8 +253,8 @@ export function DeliverabilityTestDtoFromJSONTyped(
     lastEvaluatedAt: !exists(json, 'lastEvaluatedAt')
       ? undefined
       : json['lastEvaluatedAt'] === null
-      ? null
-      : new Date(json['lastEvaluatedAt']),
+        ? null
+        : new Date(json['lastEvaluatedAt']),
     totalEntities: json['totalEntities'],
     matchedEntities: json['matchedEntities'],
     unmatchedEntities: json['unmatchedEntities'],
@@ -295,14 +293,14 @@ export function DeliverabilityTestDtoToJSON(
       value.startedAt === undefined
         ? undefined
         : value.startedAt === null
-        ? null
-        : value.startedAt.toISOString(),
+          ? null
+          : value.startedAt.toISOString(),
     completedAt:
       value.completedAt === undefined
         ? undefined
         : value.completedAt === null
-        ? null
-        : value.completedAt.toISOString(),
+          ? null
+          : value.completedAt.toISOString(),
     maxDurationSeconds: value.maxDurationSeconds,
     successThresholdPercent: value.successThresholdPercent,
     thresholdStatus: value.thresholdStatus,
@@ -311,8 +309,8 @@ export function DeliverabilityTestDtoToJSON(
       value.lastEvaluatedAt === undefined
         ? undefined
         : value.lastEvaluatedAt === null
-        ? null
-        : value.lastEvaluatedAt.toISOString(),
+          ? null
+          : value.lastEvaluatedAt.toISOString(),
     totalEntities: value.totalEntities,
     matchedEntities: value.matchedEntities,
     unmatchedEntities: value.unmatchedEntities,

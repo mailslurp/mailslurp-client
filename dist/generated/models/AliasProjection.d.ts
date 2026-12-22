@@ -20,6 +20,24 @@ export interface AliasProjection {
      * @type {string}
      * @memberof AliasProjection
      */
+    name?: string | null;
+    /**
+     *
+     * @type {string}
+     * @memberof AliasProjection
+     */
+    id: string;
+    /**
+     *
+     * @type {Date}
+     * @memberof AliasProjection
+     */
+    createdAt: Date;
+    /**
+     *
+     * @type {string}
+     * @memberof AliasProjection
+     */
     userId: string;
     /**
      *
@@ -29,10 +47,10 @@ export interface AliasProjection {
     inboxId: string;
     /**
      *
-     * @type {Date}
+     * @type {string}
      * @memberof AliasProjection
      */
-    createdAt: Date;
+    emailAddress: string;
     /**
      *
      * @type {Date}
@@ -41,28 +59,10 @@ export interface AliasProjection {
     updatedAt: Date;
     /**
      *
-     * @type {string}
-     * @memberof AliasProjection
-     */
-    emailAddress: string;
-    /**
-     *
      * @type {boolean}
      * @memberof AliasProjection
      */
     useThreads?: boolean | null;
-    /**
-     *
-     * @type {string}
-     * @memberof AliasProjection
-     */
-    name?: string | null;
-    /**
-     *
-     * @type {string}
-     * @memberof AliasProjection
-     */
-    id: string;
 }
 export declare function AliasProjectionFromJSON(json: any): AliasProjection;
 export declare function AliasProjectionFromJSONTyped(json: any, ignoreDiscriminator: boolean): AliasProjection;

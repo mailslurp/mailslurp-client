@@ -72,8 +72,7 @@ export interface CreateAITransformerMappingOptions {
 export declare enum CreateAITransformerMappingOptionsEntityTypeEnum {
     INBOX = "INBOX",
     PHONE = "PHONE"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -81,8 +80,7 @@ export declare enum CreateAITransformerMappingOptionsContentSelectorEnum {
     RAW = "RAW",
     BODY = "BODY",
     BODY_ATTACHMENTS = "BODY_ATTACHMENTS"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

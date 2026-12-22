@@ -109,6 +109,56 @@ var ApiAuditLogControllerApi = /** @class */ (function (_super) {
         return _super !== null && _super.apply(this, arguments) || this;
     }
     /**
+     * Download matching audit log events as CSV
+     */
+    ApiAuditLogControllerApi.prototype.exportAuditLogsCsvRaw = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var queryParameters, headerParameters, response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (requestParameters.auditLogCsvExportOptions === null ||
+                            requestParameters.auditLogCsvExportOptions === undefined) {
+                            throw new runtime.RequiredError('auditLogCsvExportOptions', 'Required parameter requestParameters.auditLogCsvExportOptions was null or undefined when calling exportAuditLogsCsv.');
+                        }
+                        queryParameters = {};
+                        headerParameters = {};
+                        headerParameters['Content-Type'] = 'application/json';
+                        if (this.configuration && this.configuration.apiKey) {
+                            headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+                        }
+                        return [4 /*yield*/, this.request({
+                                path: "/audit-logs/export",
+                                method: 'POST',
+                                headers: headerParameters,
+                                query: queryParameters,
+                                body: (0, models_1.AuditLogCsvExportOptionsToJSON)(requestParameters.auditLogCsvExportOptions),
+                            }, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [2 /*return*/, new runtime.BlobApiResponse(response)];
+                }
+            });
+        });
+    };
+    /**
+     * Download matching audit log events as CSV
+     */
+    ApiAuditLogControllerApi.prototype.exportAuditLogsCsv = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.exportAuditLogsCsvRaw(requestParameters, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [4 /*yield*/, response.value()];
+                    case 2: return [2 /*return*/, _a.sent()];
+                }
+            });
+        });
+    };
+    /**
      */
     ApiAuditLogControllerApi.prototype.getAuditLogByEventIdRaw = function (requestParameters, initOverrides) {
         return __awaiter(this, void 0, void 0, function () {

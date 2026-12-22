@@ -33,13 +33,13 @@ export interface PageWebhookResult {
      * @type {number}
      * @memberof PageWebhookResult
      */
-    totalPages: number;
+    totalElements: number;
     /**
      *
      * @type {number}
      * @memberof PageWebhookResult
      */
-    totalElements: number;
+    totalPages: number;
     /**
      *
      * @type {boolean}
@@ -51,13 +51,13 @@ export interface PageWebhookResult {
      * @type {number}
      * @memberof PageWebhookResult
      */
-    number?: number;
+    size?: number;
     /**
      *
-     * @type {boolean}
+     * @type {number}
      * @memberof PageWebhookResult
      */
-    first?: boolean;
+    number?: number;
     /**
      *
      * @type {SortObject}
@@ -66,16 +66,16 @@ export interface PageWebhookResult {
     sort?: SortObject;
     /**
      *
-     * @type {number}
+     * @type {boolean}
      * @memberof PageWebhookResult
      */
-    numberOfElements?: number;
+    first?: boolean;
     /**
      *
      * @type {number}
      * @memberof PageWebhookResult
      */
-    size?: number;
+    numberOfElements?: number;
     /**
      *
      * @type {boolean}

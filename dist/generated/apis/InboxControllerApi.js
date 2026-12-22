@@ -216,6 +216,9 @@ var InboxControllerApi = /** @class */ (function (_super) {
                         if (requestParameters.prefix !== undefined) {
                             queryParameters['prefix'] = requestParameters.prefix;
                         }
+                        if (requestParameters.addWelcomeEmail !== undefined) {
+                            queryParameters['addWelcomeEmail'] = requestParameters.addWelcomeEmail;
+                        }
                         headerParameters = {};
                         if (this.configuration && this.configuration.apiKey) {
                             headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
@@ -403,6 +406,65 @@ var InboxControllerApi = /** @class */ (function (_super) {
             return __generator(this, function (_a) {
                 switch (_a.label) {
                     case 0: return [4 /*yield*/, this.createInboxWithOptionsRaw(requestParameters, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [4 /*yield*/, response.value()];
+                    case 2: return [2 /*return*/, _a.sent()];
+                }
+            });
+        });
+    };
+    /**
+     * Returns a one-time password for implicit TLS. Use a different label for each environment. These credentials cannot relay email.
+     * Create a capture-only SMTP login for a virtual inbox
+     */
+    InboxControllerApi.prototype.createSmtpCaptureCredentialRaw = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var queryParameters, headerParameters, response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (requestParameters.inboxId === null ||
+                            requestParameters.inboxId === undefined) {
+                            throw new runtime.RequiredError('inboxId', 'Required parameter requestParameters.inboxId was null or undefined when calling createSmtpCaptureCredential.');
+                        }
+                        if (requestParameters.label === null ||
+                            requestParameters.label === undefined) {
+                            throw new runtime.RequiredError('label', 'Required parameter requestParameters.label was null or undefined when calling createSmtpCaptureCredential.');
+                        }
+                        queryParameters = {};
+                        if (requestParameters.label !== undefined) {
+                            queryParameters['label'] = requestParameters.label;
+                        }
+                        headerParameters = {};
+                        if (this.configuration && this.configuration.apiKey) {
+                            headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+                        }
+                        return [4 /*yield*/, this.request({
+                                path: "/inboxes/{inboxId}/smtp-capture-credentials".replace("{".concat('inboxId', "}"), encodeURIComponent(String(requestParameters.inboxId))),
+                                method: 'POST',
+                                headers: headerParameters,
+                                query: queryParameters,
+                            }, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [2 /*return*/, new runtime.JSONApiResponse(response, function (jsonValue) {
+                                return (0, models_1.CreatedSmtpCaptureCredentialFromJSON)(jsonValue);
+                            })];
+                }
+            });
+        });
+    };
+    /**
+     * Returns a one-time password for implicit TLS. Use a different label for each environment. These credentials cannot relay email.
+     * Create a capture-only SMTP login for a virtual inbox
+     */
+    InboxControllerApi.prototype.createSmtpCaptureCredential = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.createSmtpCaptureCredentialRaw(requestParameters, initOverrides)];
                     case 1:
                         response = _a.sent();
                         return [4 /*yield*/, response.value()];
@@ -999,6 +1061,13 @@ var InboxControllerApi = /** @class */ (function (_super) {
                         if (requestParameters.domainId !== undefined) {
                             queryParameters['domainId'] = requestParameters.domainId;
                         }
+                        if (requestParameters.sandboxOnly !== undefined) {
+                            queryParameters['sandboxOnly'] = requestParameters.sandboxOnly;
+                        }
+                        if (requestParameters.bounceSimulationOnly !== undefined) {
+                            queryParameters['bounceSimulationOnly'] =
+                                requestParameters.bounceSimulationOnly;
+                        }
                         headerParameters = {};
                         if (this.configuration && this.configuration.apiKey) {
                             headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
@@ -1154,6 +1223,58 @@ var InboxControllerApi = /** @class */ (function (_super) {
             return __generator(this, function (_a) {
                 switch (_a.label) {
                     case 0: return [4 /*yield*/, this.getAllScheduledJobsRaw(requestParameters, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [4 /*yield*/, response.value()];
+                    case 2: return [2 /*return*/, _a.sent()];
+                }
+            });
+        });
+    };
+    /**
+     * Returns up to 100 observed SMTP rejections, newest first. Accepted messages are available through the inbox emails endpoint.
+     * Recent simulated SMTP rejections for this inbox
+     */
+    InboxControllerApi.prototype.getBounceSimulationEventsRaw = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var queryParameters, headerParameters, response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (requestParameters.inboxId === null ||
+                            requestParameters.inboxId === undefined) {
+                            throw new runtime.RequiredError('inboxId', 'Required parameter requestParameters.inboxId was null or undefined when calling getBounceSimulationEvents.');
+                        }
+                        queryParameters = {};
+                        headerParameters = {};
+                        if (this.configuration && this.configuration.apiKey) {
+                            headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+                        }
+                        return [4 /*yield*/, this.request({
+                                path: "/inboxes/{inboxId}/bounce-simulation-events".replace("{".concat('inboxId', "}"), encodeURIComponent(String(requestParameters.inboxId))),
+                                method: 'GET',
+                                headers: headerParameters,
+                                query: queryParameters,
+                            }, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [2 /*return*/, new runtime.JSONApiResponse(response, function (jsonValue) {
+                                return jsonValue.map(models_1.BounceSimulationEventFromJSON);
+                            })];
+                }
+            });
+        });
+    };
+    /**
+     * Returns up to 100 observed SMTP rejections, newest first. Accepted messages are available through the inbox emails endpoint.
+     * Recent simulated SMTP rejections for this inbox
+     */
+    InboxControllerApi.prototype.getBounceSimulationEvents = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.getBounceSimulationEventsRaw(requestParameters, initOverrides)];
                     case 1:
                         response = _a.sent();
                         return [4 /*yield*/, response.value()];
@@ -2742,6 +2863,61 @@ var InboxControllerApi = /** @class */ (function (_super) {
         });
     };
     /**
+     * Creates the default login once and returns it on later visits. Only request replacement after explicitly revoking the login. Named credentials are separate.
+     * Open the capture-only SMTP login for a virtual inbox
+     */
+    InboxControllerApi.prototype.getOrCreateSandboxSmtpAccessRaw = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var queryParameters, headerParameters, response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (requestParameters.inboxId === null ||
+                            requestParameters.inboxId === undefined) {
+                            throw new runtime.RequiredError('inboxId', 'Required parameter requestParameters.inboxId was null or undefined when calling getOrCreateSandboxSmtpAccess.');
+                        }
+                        queryParameters = {};
+                        if (requestParameters.replaceRevoked !== undefined) {
+                            queryParameters['replaceRevoked'] = requestParameters.replaceRevoked;
+                        }
+                        headerParameters = {};
+                        if (this.configuration && this.configuration.apiKey) {
+                            headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+                        }
+                        return [4 /*yield*/, this.request({
+                                path: "/inboxes/{inboxId}/smtp-capture-credentials/setup".replace("{".concat('inboxId', "}"), encodeURIComponent(String(requestParameters.inboxId))),
+                                method: 'POST',
+                                headers: headerParameters,
+                                query: queryParameters,
+                            }, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [2 /*return*/, new runtime.JSONApiResponse(response, function (jsonValue) {
+                                return (0, models_1.CreatedSmtpCaptureCredentialFromJSON)(jsonValue);
+                            })];
+                }
+            });
+        });
+    };
+    /**
+     * Creates the default login once and returns it on later visits. Only request replacement after explicitly revoking the login. Named credentials are separate.
+     * Open the capture-only SMTP login for a virtual inbox
+     */
+    InboxControllerApi.prototype.getOrCreateSandboxSmtpAccess = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.getOrCreateSandboxSmtpAccessRaw(requestParameters, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [4 /*yield*/, response.value()];
+                    case 2: return [2 /*return*/, _a.sent()];
+                }
+            });
+        });
+    };
+    /**
      * List organization inboxes in paginated form. These are inboxes created with `allowTeamAccess` flag enabled. Organization inboxes are `readOnly` for non-admin users. The results are available on the `content` property of the returned object. This method allows for page index (zero based), page size (how many results to return), and a sort direction (based on createdAt time).
      * List Organization Inboxes Paginated
      */
@@ -3291,6 +3467,55 @@ var InboxControllerApi = /** @class */ (function (_super) {
         });
     };
     /**
+     * List receive-only bounce simulators, newest first
+     */
+    InboxControllerApi.prototype.listBounceSimulationInboxesRaw = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var queryParameters, headerParameters, response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        queryParameters = {};
+                        if (requestParameters.page !== undefined) {
+                            queryParameters['page'] = requestParameters.page;
+                        }
+                        headerParameters = {};
+                        if (this.configuration && this.configuration.apiKey) {
+                            headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+                        }
+                        return [4 /*yield*/, this.request({
+                                path: "/inboxes/bounce-simulations",
+                                method: 'GET',
+                                headers: headerParameters,
+                                query: queryParameters,
+                            }, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [2 /*return*/, new runtime.JSONApiResponse(response, function (jsonValue) {
+                                return jsonValue.map(models_1.BounceSimulationInboxFromJSON);
+                            })];
+                }
+            });
+        });
+    };
+    /**
+     * List receive-only bounce simulators, newest first
+     */
+    InboxControllerApi.prototype.listBounceSimulationInboxes = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.listBounceSimulationInboxesRaw(requestParameters, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [4 /*yield*/, response.value()];
+                    case 2: return [2 /*return*/, _a.sent()];
+                }
+            });
+        });
+    };
+    /**
      * List all rulesets attached to an inbox
      * List inbox rulesets
      */
@@ -3426,6 +3651,108 @@ var InboxControllerApi = /** @class */ (function (_super) {
                         response = _a.sent();
                         return [4 /*yield*/, response.value()];
                     case 2: return [2 /*return*/, _a.sent()];
+                }
+            });
+        });
+    };
+    /**
+     * List active capture logins without passwords
+     */
+    InboxControllerApi.prototype.listSmtpCaptureCredentialsRaw = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var queryParameters, headerParameters, response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (requestParameters.inboxId === null ||
+                            requestParameters.inboxId === undefined) {
+                            throw new runtime.RequiredError('inboxId', 'Required parameter requestParameters.inboxId was null or undefined when calling listSmtpCaptureCredentials.');
+                        }
+                        queryParameters = {};
+                        headerParameters = {};
+                        if (this.configuration && this.configuration.apiKey) {
+                            headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+                        }
+                        return [4 /*yield*/, this.request({
+                                path: "/inboxes/{inboxId}/smtp-capture-credentials".replace("{".concat('inboxId', "}"), encodeURIComponent(String(requestParameters.inboxId))),
+                                method: 'GET',
+                                headers: headerParameters,
+                                query: queryParameters,
+                            }, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [2 /*return*/, new runtime.JSONApiResponse(response, function (jsonValue) {
+                                return jsonValue.map(models_1.SmtpCaptureCredentialFromJSON);
+                            })];
+                }
+            });
+        });
+    };
+    /**
+     * List active capture logins without passwords
+     */
+    InboxControllerApi.prototype.listSmtpCaptureCredentials = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.listSmtpCaptureCredentialsRaw(requestParameters, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [4 /*yield*/, response.value()];
+                    case 2: return [2 /*return*/, _a.sent()];
+                }
+            });
+        });
+    };
+    /**
+     * Revoke one capture-only login
+     */
+    InboxControllerApi.prototype.revokeSmtpCaptureCredentialRaw = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var queryParameters, headerParameters, response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (requestParameters.inboxId === null ||
+                            requestParameters.inboxId === undefined) {
+                            throw new runtime.RequiredError('inboxId', 'Required parameter requestParameters.inboxId was null or undefined when calling revokeSmtpCaptureCredential.');
+                        }
+                        if (requestParameters.credentialId === null ||
+                            requestParameters.credentialId === undefined) {
+                            throw new runtime.RequiredError('credentialId', 'Required parameter requestParameters.credentialId was null or undefined when calling revokeSmtpCaptureCredential.');
+                        }
+                        queryParameters = {};
+                        headerParameters = {};
+                        if (this.configuration && this.configuration.apiKey) {
+                            headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+                        }
+                        return [4 /*yield*/, this.request({
+                                path: "/inboxes/{inboxId}/smtp-capture-credentials/{credentialId}"
+                                    .replace("{".concat('inboxId', "}"), encodeURIComponent(String(requestParameters.inboxId)))
+                                    .replace("{".concat('credentialId', "}"), encodeURIComponent(String(requestParameters.credentialId))),
+                                method: 'DELETE',
+                                headers: headerParameters,
+                                query: queryParameters,
+                            }, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [2 /*return*/, new runtime.VoidApiResponse(response)];
+                }
+            });
+        });
+    };
+    /**
+     * Revoke one capture-only login
+     */
+    InboxControllerApi.prototype.revokeSmtpCaptureCredential = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.revokeSmtpCaptureCredentialRaw(requestParameters, initOverrides)];
+                    case 1:
+                        _a.sent();
+                        return [2 /*return*/];
                 }
             });
         });
@@ -4183,6 +4510,142 @@ var InboxControllerApi = /** @class */ (function (_super) {
                     case 1:
                         _a.sent();
                         return [2 /*return*/];
+                }
+            });
+        });
+    };
+    /**
+     * Return the newest matching receipt for this inbox. Only virtual outgoing messages, excluding internal sandbox delivery. Both SMTP and API submissions can match. Use a fresh since timestamp and a unique subject per test. Returns HTTP 408 if no message matches.
+     * Wait for a virtual inbox capture
+     */
+    InboxControllerApi.prototype.waitForCapturedEmailRaw = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var queryParameters, headerParameters, response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (requestParameters.inboxId === null ||
+                            requestParameters.inboxId === undefined) {
+                            throw new runtime.RequiredError('inboxId', 'Required parameter requestParameters.inboxId was null or undefined when calling waitForCapturedEmail.');
+                        }
+                        if (requestParameters.since === null ||
+                            requestParameters.since === undefined) {
+                            throw new runtime.RequiredError('since', 'Required parameter requestParameters.since was null or undefined when calling waitForCapturedEmail.');
+                        }
+                        queryParameters = {};
+                        if (requestParameters.since !== undefined) {
+                            queryParameters['since'] = requestParameters.since.toISOString();
+                        }
+                        if (requestParameters.to !== undefined) {
+                            queryParameters['to'] = requestParameters.to;
+                        }
+                        if (requestParameters.subjectContains !== undefined) {
+                            queryParameters['subjectContains'] = requestParameters.subjectContains;
+                        }
+                        if (requestParameters.timeout !== undefined) {
+                            queryParameters['timeout'] = requestParameters.timeout;
+                        }
+                        headerParameters = {};
+                        if (this.configuration && this.configuration.apiKey) {
+                            headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+                        }
+                        return [4 /*yield*/, this.request({
+                                path: "/inboxes/{inboxId}/sent/wait-for-captured".replace("{".concat('inboxId', "}"), encodeURIComponent(String(requestParameters.inboxId))),
+                                method: 'GET',
+                                headers: headerParameters,
+                                query: queryParameters,
+                            }, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [2 /*return*/, new runtime.JSONApiResponse(response, function (jsonValue) {
+                                return (0, models_1.SentEmailDtoFromJSON)(jsonValue);
+                            })];
+                }
+            });
+        });
+    };
+    /**
+     * Return the newest matching receipt for this inbox. Only virtual outgoing messages, excluding internal sandbox delivery. Both SMTP and API submissions can match. Use a fresh since timestamp and a unique subject per test. Returns HTTP 408 if no message matches.
+     * Wait for a virtual inbox capture
+     */
+    InboxControllerApi.prototype.waitForCapturedEmail = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.waitForCapturedEmailRaw(requestParameters, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [4 /*yield*/, response.value()];
+                    case 2: return [2 /*return*/, _a.sent()];
+                }
+            });
+        });
+    };
+    /**
+     * Return the newest matching receipt for this inbox. Includes real sends, virtual captures and internal sandbox deliveries. A receipt does not prove delivery. Use a fresh since timestamp and a unique subject per test. Returns HTTP 408 if no message matches.
+     * Wait for a matching sent email
+     */
+    InboxControllerApi.prototype.waitForMatchingSentEmailRaw = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var queryParameters, headerParameters, response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (requestParameters.inboxId === null ||
+                            requestParameters.inboxId === undefined) {
+                            throw new runtime.RequiredError('inboxId', 'Required parameter requestParameters.inboxId was null or undefined when calling waitForMatchingSentEmail.');
+                        }
+                        if (requestParameters.since === null ||
+                            requestParameters.since === undefined) {
+                            throw new runtime.RequiredError('since', 'Required parameter requestParameters.since was null or undefined when calling waitForMatchingSentEmail.');
+                        }
+                        queryParameters = {};
+                        if (requestParameters.since !== undefined) {
+                            queryParameters['since'] = requestParameters.since.toISOString();
+                        }
+                        if (requestParameters.to !== undefined) {
+                            queryParameters['to'] = requestParameters.to;
+                        }
+                        if (requestParameters.subjectContains !== undefined) {
+                            queryParameters['subjectContains'] = requestParameters.subjectContains;
+                        }
+                        if (requestParameters.timeout !== undefined) {
+                            queryParameters['timeout'] = requestParameters.timeout;
+                        }
+                        headerParameters = {};
+                        if (this.configuration && this.configuration.apiKey) {
+                            headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+                        }
+                        return [4 /*yield*/, this.request({
+                                path: "/inboxes/{inboxId}/sent/wait-for-matching".replace("{".concat('inboxId', "}"), encodeURIComponent(String(requestParameters.inboxId))),
+                                method: 'GET',
+                                headers: headerParameters,
+                                query: queryParameters,
+                            }, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [2 /*return*/, new runtime.JSONApiResponse(response, function (jsonValue) {
+                                return (0, models_1.SentEmailDtoFromJSON)(jsonValue);
+                            })];
+                }
+            });
+        });
+    };
+    /**
+     * Return the newest matching receipt for this inbox. Includes real sends, virtual captures and internal sandbox deliveries. A receipt does not prove delivery. Use a fresh since timestamp and a unique subject per test. Returns HTTP 408 if no message matches.
+     * Wait for a matching sent email
+     */
+    InboxControllerApi.prototype.waitForMatchingSentEmail = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.waitForMatchingSentEmailRaw(requestParameters, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [4 /*yield*/, response.value()];
+                    case 2: return [2 /*return*/, _a.sent()];
                 }
             });
         });

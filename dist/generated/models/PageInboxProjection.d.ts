@@ -33,13 +33,13 @@ export interface PageInboxProjection {
      * @type {number}
      * @memberof PageInboxProjection
      */
-    totalPages: number;
+    totalElements: number;
     /**
      *
      * @type {number}
      * @memberof PageInboxProjection
      */
-    totalElements: number;
+    totalPages: number;
     /**
      *
      * @type {boolean}
@@ -51,13 +51,13 @@ export interface PageInboxProjection {
      * @type {number}
      * @memberof PageInboxProjection
      */
-    number?: number;
+    size?: number;
     /**
      *
-     * @type {boolean}
+     * @type {number}
      * @memberof PageInboxProjection
      */
-    first?: boolean;
+    number?: number;
     /**
      *
      * @type {SortObject}
@@ -66,16 +66,16 @@ export interface PageInboxProjection {
     sort?: SortObject;
     /**
      *
-     * @type {number}
+     * @type {boolean}
      * @memberof PageInboxProjection
      */
-    numberOfElements?: number;
+    first?: boolean;
     /**
      *
      * @type {number}
      * @memberof PageInboxProjection
      */
-    size?: number;
+    numberOfElements?: number;
     /**
      *
      * @type {boolean}

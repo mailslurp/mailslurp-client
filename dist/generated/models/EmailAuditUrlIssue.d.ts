@@ -22,7 +22,7 @@ export interface EmailAuditUrlIssue {
      */
     url: string;
     /**
-     *
+     * HTTP status the server returned. Null when no request was made or no response arrived.
      * @type {number}
      * @memberof EmailAuditUrlIssue
      */
@@ -33,6 +33,22 @@ export interface EmailAuditUrlIssue {
      * @memberof EmailAuditUrlIssue
      */
     message: string;
+    /**
+     * What an email audit found for a link or image address
+     * @type {string}
+     * @memberof EmailAuditUrlIssue
+     */
+    kind?: EmailAuditUrlIssueKindEnum;
+}
+/**
+ * @export
+ * @enum {string}
+ */
+export declare enum EmailAuditUrlIssueKindEnum {
+    BROKEN = "BROKEN",
+    PLACEHOLDER = "PLACEHOLDER",
+    NOT_CHECKED = "NOT_CHECKED",
+    NOT_VERIFIED = "NOT_VERIFIED"
 }
 export declare function EmailAuditUrlIssueFromJSON(json: any): EmailAuditUrlIssue;
 export declare function EmailAuditUrlIssueFromJSONTyped(json: any, ignoreDiscriminator: boolean): EmailAuditUrlIssue;

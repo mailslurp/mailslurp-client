@@ -99,16 +99,14 @@ export enum CreatePhoneNumberOptionsPhoneCountryEnum {
   IL = 'IL',
   FI = 'FI',
   SE = 'SE',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
 export enum CreatePhoneNumberOptionsScheduleEnum {
   MONTHLY = 'MONTHLY',
   YEARLY = 'YEARLY',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -116,16 +114,14 @@ export enum CreatePhoneNumberOptionsPhoneNumberVariantEnum {
   LOCAL = 'LOCAL',
   MOBILE = 'MOBILE',
   TOLL_FREE = 'TOLL_FREE',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
 export enum CreatePhoneNumberOptionsPhoneProviderEnum {
   T1 = 'T1',
   T2 = 'T2',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

@@ -27,16 +27,16 @@ export interface OptInIdentityProjection {
   id: string;
   /**
    *
-   * @type {Date}
+   * @type {boolean}
    * @memberof OptInIdentityProjection
    */
-  createdAt: Date;
+  verified?: boolean | null;
   /**
    *
    * @type {Date}
    * @memberof OptInIdentityProjection
    */
-  updatedAt: Date;
+  createdAt: Date;
   /**
    *
    * @type {string}
@@ -45,10 +45,10 @@ export interface OptInIdentityProjection {
   emailAddress: string;
   /**
    *
-   * @type {boolean}
+   * @type {Date}
    * @memberof OptInIdentityProjection
    */
-  verified?: boolean | null;
+  updatedAt: Date;
 }
 
 export function OptInIdentityProjectionFromJSON(
@@ -66,10 +66,10 @@ export function OptInIdentityProjectionFromJSONTyped(
   }
   return {
     id: json['id'],
-    createdAt: new Date(json['createdAt']),
-    updatedAt: new Date(json['updatedAt']),
-    emailAddress: json['emailAddress'],
     verified: !exists(json, 'verified') ? undefined : json['verified'],
+    createdAt: new Date(json['createdAt']),
+    emailAddress: json['emailAddress'],
+    updatedAt: new Date(json['updatedAt']),
   };
 }
 
@@ -84,9 +84,9 @@ export function OptInIdentityProjectionToJSON(
   }
   return {
     id: value.id,
-    createdAt: value.createdAt.toISOString(),
-    updatedAt: value.updatedAt.toISOString(),
-    emailAddress: value.emailAddress,
     verified: value.verified,
+    createdAt: value.createdAt.toISOString(),
+    emailAddress: value.emailAddress,
+    updatedAt: value.updatedAt.toISOString(),
   };
 }

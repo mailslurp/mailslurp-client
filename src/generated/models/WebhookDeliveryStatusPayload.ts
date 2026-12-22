@@ -134,6 +134,12 @@ export enum WebhookDeliveryStatusPayloadEventNameEnum {
   BOUNCE_RECIPIENT = 'BOUNCE_RECIPIENT',
   NEW_SMS = 'NEW_SMS',
   NEW_GUEST_USER = 'NEW_GUEST_USER',
+  TRACKED_EMAIL_OPENED = 'TRACKED_EMAIL_OPENED',
+  TRACKED_LINK_CLICKED = 'TRACKED_LINK_CLICKED',
+  TRACKED_EMAIL_REPLIED = 'TRACKED_EMAIL_REPLIED',
+  DEVICE_PREVIEW_COMPLETED = 'DEVICE_PREVIEW_COMPLETED',
+  DEVICE_PREVIEW_REVIEWED = 'DEVICE_PREVIEW_REVIEWED',
+  INBOX_PLACEMENT_COMPLETED = 'INBOX_PLACEMENT_COMPLETED',
 }
 
 export function WebhookDeliveryStatusPayloadFromJSON(
@@ -175,8 +181,8 @@ export function WebhookDeliveryStatusPayloadFromJSONTyped(
     received: !exists(json, 'received')
       ? undefined
       : json['received'] === null
-      ? null
-      : new Date(json['received']),
+        ? null
+        : new Date(json['received']),
     subject: !exists(json, 'subject') ? undefined : json['subject'],
   };
 }
@@ -209,8 +215,8 @@ export function WebhookDeliveryStatusPayloadToJSON(
       value.received === undefined
         ? undefined
         : value.received === null
-        ? null
-        : value.received.toISOString(),
+          ? null
+          : value.received.toISOString(),
     subject: value.subject,
   };
 }

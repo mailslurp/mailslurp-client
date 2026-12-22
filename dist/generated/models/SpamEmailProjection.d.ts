@@ -26,6 +26,18 @@ export interface SpamEmailProjection {
      * @type {string}
      * @memberof SpamEmailProjection
      */
+    id: string;
+    /**
+     *
+     * @type {Date}
+     * @memberof SpamEmailProjection
+     */
+    createdAt: Date;
+    /**
+     *
+     * @type {string}
+     * @memberof SpamEmailProjection
+     */
     userId: string;
     /**
      *
@@ -41,22 +53,10 @@ export interface SpamEmailProjection {
     to: string;
     /**
      *
-     * @type {Date}
-     * @memberof SpamEmailProjection
-     */
-    createdAt: Date;
-    /**
-     *
      * @type {string}
      * @memberof SpamEmailProjection
      */
     subjectSnippet?: string | null;
-    /**
-     *
-     * @type {string}
-     * @memberof SpamEmailProjection
-     */
-    id: string;
 }
 export declare function SpamEmailProjectionFromJSON(json: any): SpamEmailProjection;
 export declare function SpamEmailProjectionFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpamEmailProjection;

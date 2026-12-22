@@ -142,8 +142,8 @@ export function EmailWarmupReadinessDtoFromJSONTyped(
     estimatedReadyAt: !exists(json, 'estimatedReadyAt')
       ? undefined
       : json['estimatedReadyAt'] === null
-      ? null
-      : new Date(json['estimatedReadyAt']),
+        ? null
+        : new Date(json['estimatedReadyAt']),
     today: EmailWarmupTodayDtoFromJSON(json['today']),
     pacing: EmailWarmupPacingDtoFromJSON(json['pacing']),
     placementDeltas: (json['placementDeltas'] as Array<any>).map(
@@ -175,8 +175,8 @@ export function EmailWarmupReadinessDtoToJSON(
       value.estimatedReadyAt === undefined
         ? undefined
         : value.estimatedReadyAt === null
-        ? null
-        : value.estimatedReadyAt.toISOString().substr(0, 10),
+          ? null
+          : value.estimatedReadyAt.toISOString().substr(0, 10),
     today: EmailWarmupTodayDtoToJSON(value.today),
     pacing: EmailWarmupPacingDtoToJSON(value.pacing),
     placementDeltas: (value.placementDeltas as Array<any>).map(

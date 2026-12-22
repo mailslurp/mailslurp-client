@@ -90,8 +90,7 @@ export enum InboxRetentionPolicyRunDtoStatusEnum {
   RUNNING = 'RUNNING',
   COMPLETED = 'COMPLETED',
   FAILED = 'FAILED',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -124,13 +123,13 @@ export function InboxRetentionPolicyRunDtoFromJSONTyped(
     startedAt: !exists(json, 'startedAt')
       ? undefined
       : json['startedAt'] === null
-      ? null
-      : new Date(json['startedAt']),
+        ? null
+        : new Date(json['startedAt']),
     completedAt: !exists(json, 'completedAt')
       ? undefined
       : json['completedAt'] === null
-      ? null
-      : new Date(json['completedAt']),
+        ? null
+        : new Date(json['completedAt']),
     createdAt: new Date(json['createdAt']),
     updatedAt: new Date(json['updatedAt']),
   };
@@ -156,14 +155,14 @@ export function InboxRetentionPolicyRunDtoToJSON(
       value.startedAt === undefined
         ? undefined
         : value.startedAt === null
-        ? null
-        : value.startedAt.toISOString(),
+          ? null
+          : value.startedAt.toISOString(),
     completedAt:
       value.completedAt === undefined
         ? undefined
         : value.completedAt === null
-        ? null
-        : value.completedAt.toISOString(),
+          ? null
+          : value.completedAt.toISOString(),
     createdAt: value.createdAt.toISOString(),
     updatedAt: value.updatedAt.toISOString(),
   };

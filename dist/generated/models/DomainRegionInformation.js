@@ -26,8 +26,7 @@ var DomainRegionInformationDomainTypeEnum;
 (function (DomainRegionInformationDomainTypeEnum) {
     DomainRegionInformationDomainTypeEnum["HTTP_INBOX"] = "HTTP_INBOX";
     DomainRegionInformationDomainTypeEnum["SMTP_DOMAIN"] = "SMTP_DOMAIN";
-})(DomainRegionInformationDomainTypeEnum || (exports.DomainRegionInformationDomainTypeEnum = DomainRegionInformationDomainTypeEnum = {}));
-/**
+})(DomainRegionInformationDomainTypeEnum || (exports.DomainRegionInformationDomainTypeEnum = DomainRegionInformationDomainTypeEnum = {})); /**
  * @export
  * @enum {string}
  */

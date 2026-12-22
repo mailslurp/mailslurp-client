@@ -32,8 +32,7 @@ var WebhookResultDtoHttpMethodEnum;
     WebhookResultDtoHttpMethodEnum["HEAD"] = "HEAD";
     WebhookResultDtoHttpMethodEnum["OPTIONS"] = "OPTIONS";
     WebhookResultDtoHttpMethodEnum["TRACE"] = "TRACE";
-})(WebhookResultDtoHttpMethodEnum || (exports.WebhookResultDtoHttpMethodEnum = WebhookResultDtoHttpMethodEnum = {}));
-/**
+})(WebhookResultDtoHttpMethodEnum || (exports.WebhookResultDtoHttpMethodEnum = WebhookResultDtoHttpMethodEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -51,8 +50,13 @@ var WebhookResultDtoWebhookEventEnum;
     WebhookResultDtoWebhookEventEnum["BOUNCE_RECIPIENT"] = "BOUNCE_RECIPIENT";
     WebhookResultDtoWebhookEventEnum["NEW_SMS"] = "NEW_SMS";
     WebhookResultDtoWebhookEventEnum["NEW_GUEST_USER"] = "NEW_GUEST_USER";
-})(WebhookResultDtoWebhookEventEnum || (exports.WebhookResultDtoWebhookEventEnum = WebhookResultDtoWebhookEventEnum = {}));
-/**
+    WebhookResultDtoWebhookEventEnum["TRACKED_EMAIL_OPENED"] = "TRACKED_EMAIL_OPENED";
+    WebhookResultDtoWebhookEventEnum["TRACKED_LINK_CLICKED"] = "TRACKED_LINK_CLICKED";
+    WebhookResultDtoWebhookEventEnum["TRACKED_EMAIL_REPLIED"] = "TRACKED_EMAIL_REPLIED";
+    WebhookResultDtoWebhookEventEnum["DEVICE_PREVIEW_COMPLETED"] = "DEVICE_PREVIEW_COMPLETED";
+    WebhookResultDtoWebhookEventEnum["DEVICE_PREVIEW_REVIEWED"] = "DEVICE_PREVIEW_REVIEWED";
+    WebhookResultDtoWebhookEventEnum["INBOX_PLACEMENT_COMPLETED"] = "INBOX_PLACEMENT_COMPLETED";
+})(WebhookResultDtoWebhookEventEnum || (exports.WebhookResultDtoWebhookEventEnum = WebhookResultDtoWebhookEventEnum = {})); /**
  * @export
  * @enum {string}
  */

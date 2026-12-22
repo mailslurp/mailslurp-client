@@ -26,6 +26,24 @@ export interface ConnectorEventProjection {
      * @type {string}
      * @memberof ConnectorEventProjection
      */
+    message?: string | null;
+    /**
+     *
+     * @type {string}
+     * @memberof ConnectorEventProjection
+     */
+    id?: string | null;
+    /**
+     *
+     * @type {number}
+     * @memberof ConnectorEventProjection
+     */
+    size: number;
+    /**
+     *
+     * @type {string}
+     * @memberof ConnectorEventProjection
+     */
     status: ConnectorEventProjectionStatusEnum;
     /**
      *
@@ -45,24 +63,6 @@ export interface ConnectorEventProjection {
      * @memberof ConnectorEventProjection
      */
     connectorId: string;
-    /**
-     *
-     * @type {string}
-     * @memberof ConnectorEventProjection
-     */
-    message?: string | null;
-    /**
-     *
-     * @type {string}
-     * @memberof ConnectorEventProjection
-     */
-    id?: string | null;
-    /**
-     *
-     * @type {number}
-     * @memberof ConnectorEventProjection
-     */
-    size: number;
 }
 /**
  * @export
@@ -71,8 +71,7 @@ export interface ConnectorEventProjection {
 export declare enum ConnectorEventProjectionEventTypeEnum {
     SEND = "SEND",
     SYNC = "SYNC"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

@@ -79,13 +79,13 @@ export function SendingConnectionDeliveryProbeDtoFromJSONTyped(
     acceptedAt: !exists(json, 'acceptedAt')
       ? undefined
       : json['acceptedAt'] === null
-      ? null
-      : new Date(json['acceptedAt']),
+        ? null
+        : new Date(json['acceptedAt']),
     deliveredAt: !exists(json, 'deliveredAt')
       ? undefined
       : json['deliveredAt'] === null
-      ? null
-      : new Date(json['deliveredAt']),
+        ? null
+        : new Date(json['deliveredAt']),
     latencyMillis: !exists(json, 'latencyMillis')
       ? undefined
       : json['latencyMillis'],
@@ -108,14 +108,14 @@ export function SendingConnectionDeliveryProbeDtoToJSON(
       value.acceptedAt === undefined
         ? undefined
         : value.acceptedAt === null
-        ? null
-        : value.acceptedAt.toISOString(),
+          ? null
+          : value.acceptedAt.toISOString(),
     deliveredAt:
       value.deliveredAt === undefined
         ? undefined
         : value.deliveredAt === null
-        ? null
-        : value.deliveredAt.toISOString(),
+          ? null
+          : value.deliveredAt.toISOString(),
     latencyMillis: value.latencyMillis,
   };
 }

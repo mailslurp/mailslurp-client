@@ -27,8 +27,7 @@ var WaitForAIMessageOptionsSortDirectionEnum;
 (function (WaitForAIMessageOptionsSortDirectionEnum) {
     WaitForAIMessageOptionsSortDirectionEnum["ASC"] = "ASC";
     WaitForAIMessageOptionsSortDirectionEnum["DESC"] = "DESC";
-})(WaitForAIMessageOptionsSortDirectionEnum || (exports.WaitForAIMessageOptionsSortDirectionEnum = WaitForAIMessageOptionsSortDirectionEnum = {}));
-/**
+})(WaitForAIMessageOptionsSortDirectionEnum || (exports.WaitForAIMessageOptionsSortDirectionEnum = WaitForAIMessageOptionsSortDirectionEnum = {})); /**
  * @export
  * @enum {string}
  */

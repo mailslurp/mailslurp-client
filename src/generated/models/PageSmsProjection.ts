@@ -51,13 +51,13 @@ export interface PageSmsProjection {
    * @type {number}
    * @memberof PageSmsProjection
    */
-  totalPages: number;
+  totalElements: number;
   /**
    *
    * @type {number}
    * @memberof PageSmsProjection
    */
-  totalElements: number;
+  totalPages: number;
   /**
    *
    * @type {boolean}
@@ -69,13 +69,13 @@ export interface PageSmsProjection {
    * @type {number}
    * @memberof PageSmsProjection
    */
-  number?: number;
+  size?: number;
   /**
    *
-   * @type {boolean}
+   * @type {number}
    * @memberof PageSmsProjection
    */
-  first?: boolean;
+  number?: number;
   /**
    *
    * @type {SortObject}
@@ -84,16 +84,16 @@ export interface PageSmsProjection {
   sort?: SortObject;
   /**
    *
-   * @type {number}
+   * @type {boolean}
    * @memberof PageSmsProjection
    */
-  numberOfElements?: number;
+  first?: boolean;
   /**
    *
    * @type {number}
    * @memberof PageSmsProjection
    */
-  size?: number;
+  numberOfElements?: number;
   /**
    *
    * @type {boolean}
@@ -120,16 +120,16 @@ export function PageSmsProjectionFromJSONTyped(
     pageable: !exists(json, 'pageable')
       ? undefined
       : PageableObjectFromJSON(json['pageable']),
-    totalPages: json['totalPages'],
     totalElements: json['totalElements'],
+    totalPages: json['totalPages'],
     last: !exists(json, 'last') ? undefined : json['last'],
+    size: !exists(json, 'size') ? undefined : json['size'],
     number: !exists(json, 'number') ? undefined : json['number'],
-    first: !exists(json, 'first') ? undefined : json['first'],
     sort: !exists(json, 'sort') ? undefined : SortObjectFromJSON(json['sort']),
+    first: !exists(json, 'first') ? undefined : json['first'],
     numberOfElements: !exists(json, 'numberOfElements')
       ? undefined
       : json['numberOfElements'],
-    size: !exists(json, 'size') ? undefined : json['size'],
     empty: !exists(json, 'empty') ? undefined : json['empty'],
   };
 }
@@ -147,14 +147,14 @@ export function PageSmsProjectionToJSON(value?: PageSmsProjection | null): any {
         ? undefined
         : (value.content as Array<any>).map(SmsProjectionToJSON),
     pageable: PageableObjectToJSON(value.pageable),
-    totalPages: value.totalPages,
     totalElements: value.totalElements,
+    totalPages: value.totalPages,
     last: value.last,
-    number: value.number,
-    first: value.first,
-    sort: SortObjectToJSON(value.sort),
-    numberOfElements: value.numberOfElements,
     size: value.size,
+    number: value.number,
+    sort: SortObjectToJSON(value.sort),
+    first: value.first,
+    numberOfElements: value.numberOfElements,
     empty: value.empty,
   };
 }

@@ -26,14 +26,14 @@ function ConnectorProjectionFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         enabled: !(0, runtime_1.exists)(json, 'enabled') ? undefined : json['enabled'],
+        name: !(0, runtime_1.exists)(json, 'name') ? undefined : json['name'],
+        id: json['id'],
+        createdAt: new Date(json['createdAt']),
         userId: json['userId'],
         inboxId: json['inboxId'],
-        createdAt: new Date(json['createdAt']),
         emailAddress: !(0, runtime_1.exists)(json, 'emailAddress')
             ? undefined
             : json['emailAddress'],
-        name: !(0, runtime_1.exists)(json, 'name') ? undefined : json['name'],
-        id: json['id'],
     };
 }
 function ConnectorProjectionToJSON(value) {
@@ -45,11 +45,11 @@ function ConnectorProjectionToJSON(value) {
     }
     return {
         enabled: value.enabled,
-        userId: value.userId,
-        inboxId: value.inboxId,
-        createdAt: value.createdAt.toISOString(),
-        emailAddress: value.emailAddress,
         name: value.name,
         id: value.id,
+        createdAt: value.createdAt.toISOString(),
+        userId: value.userId,
+        inboxId: value.inboxId,
+        emailAddress: value.emailAddress,
     };
 }

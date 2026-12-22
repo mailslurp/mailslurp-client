@@ -23,6 +23,9 @@ import {
   CreateDevicePreviewFeedbackOptions,
   CreateDevicePreviewFeedbackOptionsFromJSON,
   CreateDevicePreviewFeedbackOptionsToJSON,
+  CreateDevicePreviewFolderOptions,
+  CreateDevicePreviewFolderOptionsFromJSON,
+  CreateDevicePreviewFolderOptionsToJSON,
   CreateDevicePreviewHtmlImportOptions,
   CreateDevicePreviewHtmlImportOptionsFromJSON,
   CreateDevicePreviewHtmlImportOptionsToJSON,
@@ -38,12 +41,18 @@ import {
   CreateDevicePreviewProfileOptions,
   CreateDevicePreviewProfileOptionsFromJSON,
   CreateDevicePreviewProfileOptionsToJSON,
+  CreateDevicePreviewReviewDecisionOptions,
+  CreateDevicePreviewReviewDecisionOptionsFromJSON,
+  CreateDevicePreviewReviewDecisionOptionsToJSON,
   CreateDevicePreviewRunResult,
   CreateDevicePreviewRunResultFromJSON,
   CreateDevicePreviewRunResultToJSON,
   CreateDevicePreviewShareLinkOptions,
   CreateDevicePreviewShareLinkOptionsFromJSON,
   CreateDevicePreviewShareLinkOptionsToJSON,
+  DeleteDevicePreviewFolderResult,
+  DeleteDevicePreviewFolderResultFromJSON,
+  DeleteDevicePreviewFolderResultToJSON,
   DeleteDevicePreviewProfileResult,
   DeleteDevicePreviewProfileResultFromJSON,
   DeleteDevicePreviewProfileResultToJSON,
@@ -68,6 +77,9 @@ import {
   DevicePreviewFeedbackListDto,
   DevicePreviewFeedbackListDtoFromJSON,
   DevicePreviewFeedbackListDtoToJSON,
+  DevicePreviewFolderDto,
+  DevicePreviewFolderDtoFromJSON,
+  DevicePreviewFolderDtoToJSON,
   DevicePreviewIngestAddressDto,
   DevicePreviewIngestAddressDtoFromJSON,
   DevicePreviewIngestAddressDtoToJSON,
@@ -86,6 +98,12 @@ import {
   DevicePreviewProviderProgressDto,
   DevicePreviewProviderProgressDtoFromJSON,
   DevicePreviewProviderProgressDtoToJSON,
+  DevicePreviewReviewDecisionDto,
+  DevicePreviewReviewDecisionDtoFromJSON,
+  DevicePreviewReviewDecisionDtoToJSON,
+  DevicePreviewReviewSummaryDto,
+  DevicePreviewReviewSummaryDtoFromJSON,
+  DevicePreviewReviewSummaryDtoToJSON,
   DevicePreviewRunDto,
   DevicePreviewRunDtoFromJSON,
   DevicePreviewRunDtoToJSON,
@@ -104,6 +122,12 @@ import {
   DevicePreviewSourceEmailDto,
   DevicePreviewSourceEmailDtoFromJSON,
   DevicePreviewSourceEmailDtoToJSON,
+  MoveDevicePreviewRunsOptions,
+  MoveDevicePreviewRunsOptionsFromJSON,
+  MoveDevicePreviewRunsOptionsToJSON,
+  MoveDevicePreviewRunsResult,
+  MoveDevicePreviewRunsResultFromJSON,
+  MoveDevicePreviewRunsResultToJSON,
   PageDevicePreviewRunProjection,
   PageDevicePreviewRunProjectionFromJSON,
   PageDevicePreviewRunProjectionToJSON,
@@ -116,6 +140,9 @@ import {
   UpdateDevicePreviewFeedbackOptions,
   UpdateDevicePreviewFeedbackOptionsFromJSON,
   UpdateDevicePreviewFeedbackOptionsToJSON,
+  UpdateDevicePreviewFolderOptions,
+  UpdateDevicePreviewFolderOptionsFromJSON,
+  UpdateDevicePreviewFolderOptionsToJSON,
   UpdateDevicePreviewIngestDomainOptions,
   UpdateDevicePreviewIngestDomainOptionsFromJSON,
   UpdateDevicePreviewIngestDomainOptionsToJSON,
@@ -133,8 +160,16 @@ export interface CreateDevicePreviewFeedbackRequest {
   createDevicePreviewFeedbackOptions: CreateDevicePreviewFeedbackOptions;
 }
 
+export interface CreateDevicePreviewFolderRequest {
+  createDevicePreviewFolderOptions: CreateDevicePreviewFolderOptions;
+}
+
 export interface CreateDevicePreviewImportAddressRequest {
   createDevicePreviewIngestAddressOptions?: CreateDevicePreviewIngestAddressOptions;
+}
+
+export interface CreateDevicePreviewInboxListRunRequest {
+  runId: string;
 }
 
 export interface CreateDevicePreviewProfileRequest {
@@ -159,6 +194,8 @@ export interface CreateDevicePreviewRunFromFileRequest {
   emailAudit?: boolean;
   domainMonitor?: boolean;
   senderDomain?: string;
+  folderId?: string;
+  captureInboxList?: boolean;
 }
 
 export interface CreateDevicePreviewRunFromHtmlImportRequest {
@@ -175,6 +212,8 @@ export interface CreateDevicePreviewRunFromMultipartImportRequest {
   externalId?: string;
   allTargets?: boolean;
   targets?: Array<string>;
+  folderId?: string;
+  captureInboxList?: boolean;
 }
 
 export interface CreateDevicePreviewRunFromRawImportRequest {
@@ -182,11 +221,22 @@ export interface CreateDevicePreviewRunFromRawImportRequest {
   externalId?: string;
   allTargets?: boolean;
   targets?: Array<string>;
+  folderId?: string;
+  captureInboxList?: boolean;
+}
+
+export interface CreateDevicePreviewRunReviewDecisionRequest {
+  runId: string;
+  createDevicePreviewReviewDecisionOptions: CreateDevicePreviewReviewDecisionOptions;
 }
 
 export interface CreateDevicePreviewShareLinkRequest {
   runId: string;
   createDevicePreviewShareLinkOptions?: CreateDevicePreviewShareLinkOptions;
+}
+
+export interface DeleteDevicePreviewFolderRequest {
+  folderId: string;
 }
 
 export interface DeleteDevicePreviewProfileRequest {
@@ -233,6 +283,7 @@ export interface GetDevicePreviewEmailSubmissionsRequest {
   profileId?: string;
   localPart?: string;
   limit?: number;
+  recipientEmailAddress?: string;
 }
 
 export interface GetDevicePreviewFeedbackRequest {
@@ -248,6 +299,10 @@ export interface GetDevicePreviewFeedbackItemsRequest {
   provider?: GetDevicePreviewFeedbackItemsProviderEnum;
   category?: GetDevicePreviewFeedbackItemsCategoryEnum;
   search?: string;
+}
+
+export interface GetDevicePreviewFolderRequest {
+  folderId: string;
 }
 
 export interface GetDevicePreviewImportAddressRequest {
@@ -268,6 +323,10 @@ export interface GetDevicePreviewRunProviderProgressRequest {
 }
 
 export interface GetDevicePreviewRunResultsRequest {
+  runId: string;
+}
+
+export interface GetDevicePreviewRunReviewRequest {
   runId: string;
 }
 
@@ -296,6 +355,9 @@ export interface GetDevicePreviewRunsForAccountOffsetPaginatedRequest {
   size?: number;
   sort?: GetDevicePreviewRunsForAccountOffsetPaginatedSortEnum;
   hydrateThumbnail?: boolean;
+  folderId?: string;
+  unfiledOnly?: boolean;
+  emailId?: string;
 }
 
 export interface GetDevicePreviewRunsOffsetPaginatedRequest {
@@ -317,6 +379,11 @@ export interface GetDevicePreviewSharedResultRequest {
 export interface GetDevicePreviewSharedResultScreenshotRequest {
   shareToken: string;
   screenshotId: string;
+  variant?: string;
+}
+
+export interface MoveDevicePreviewRunsRequest {
+  moveDevicePreviewRunsOptions: MoveDevicePreviewRunsOptions;
 }
 
 export interface RerunDevicePreviewTargetsRequest {
@@ -331,6 +398,11 @@ export interface UpdateDevicePreviewEmailDomainSubdomainRequest {
 export interface UpdateDevicePreviewFeedbackRequest {
   feedbackId: string;
   updateDevicePreviewFeedbackOptions: UpdateDevicePreviewFeedbackOptions;
+}
+
+export interface UpdateDevicePreviewFolderRequest {
+  folderId: string;
+  updateDevicePreviewFolderOptions: UpdateDevicePreviewFolderOptions;
 }
 
 export interface UpdateDevicePreviewProfileRequest {
@@ -357,6 +429,7 @@ export interface WaitForDevicePreviewEmailSubmissionsRequest {
   limit?: number;
   timeoutMillis?: number;
   pollIntervalMillis?: number;
+  recipientEmailAddress?: string;
 }
 
 export interface WaitForDevicePreviewRunRequest {
@@ -491,6 +564,65 @@ export class DevicePreviewsControllerApi extends runtime.BaseAPI {
   }
 
   /**
+   * Create a device preview folder
+   */
+  async createDevicePreviewFolderRaw(
+    requestParameters: CreateDevicePreviewFolderRequest,
+    initOverrides?: RequestInit
+  ): Promise<runtime.ApiResponse<DevicePreviewFolderDto>> {
+    if (
+      requestParameters.createDevicePreviewFolderOptions === null ||
+      requestParameters.createDevicePreviewFolderOptions === undefined
+    ) {
+      throw new runtime.RequiredError(
+        'createDevicePreviewFolderOptions',
+        'Required parameter requestParameters.createDevicePreviewFolderOptions was null or undefined when calling createDevicePreviewFolder.'
+      );
+    }
+
+    const queryParameters: any = {};
+
+    const headerParameters: runtime.HTTPHeaders = {};
+
+    headerParameters['Content-Type'] = 'application/json';
+
+    if (this.configuration && this.configuration.apiKey) {
+      headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+    }
+
+    const response = await this.request(
+      {
+        path: `/emails/device-previews/folders`,
+        method: 'POST',
+        headers: headerParameters,
+        query: queryParameters,
+        body: CreateDevicePreviewFolderOptionsToJSON(
+          requestParameters.createDevicePreviewFolderOptions
+        ),
+      },
+      initOverrides
+    );
+
+    return new runtime.JSONApiResponse(response, (jsonValue) =>
+      DevicePreviewFolderDtoFromJSON(jsonValue)
+    );
+  }
+
+  /**
+   * Create a device preview folder
+   */
+  async createDevicePreviewFolder(
+    requestParameters: CreateDevicePreviewFolderRequest,
+    initOverrides?: RequestInit
+  ): Promise<DevicePreviewFolderDto> {
+    const response = await this.createDevicePreviewFolderRaw(
+      requestParameters,
+      initOverrides
+    );
+    return await response.value();
+  }
+
+  /**
    * Create a temporary email address for device preview import
    */
   async createDevicePreviewImportAddressRaw(
@@ -533,6 +665,65 @@ export class DevicePreviewsControllerApi extends runtime.BaseAPI {
     initOverrides?: RequestInit
   ): Promise<DevicePreviewIngestAddressDto> {
     const response = await this.createDevicePreviewImportAddressRaw(
+      requestParameters,
+      initOverrides
+    );
+    return await response.value();
+  }
+
+  /**
+   * Starts a new run of the same email on this run\'s finished email clients that can capture the inbox list. Only each inbox list capture that succeeds is charged, as one render; the clients\' own renders are free. Returns the existing inbox list run for this run when one has not failed.
+   * Capture the inbox list for a device preview run
+   */
+  async createDevicePreviewInboxListRunRaw(
+    requestParameters: CreateDevicePreviewInboxListRunRequest,
+    initOverrides?: RequestInit
+  ): Promise<runtime.ApiResponse<CreateDevicePreviewRunResult>> {
+    if (
+      requestParameters.runId === null ||
+      requestParameters.runId === undefined
+    ) {
+      throw new runtime.RequiredError(
+        'runId',
+        'Required parameter requestParameters.runId was null or undefined when calling createDevicePreviewInboxListRun.'
+      );
+    }
+
+    const queryParameters: any = {};
+
+    const headerParameters: runtime.HTTPHeaders = {};
+
+    if (this.configuration && this.configuration.apiKey) {
+      headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+    }
+
+    const response = await this.request(
+      {
+        path: `/emails/device-previews/{runId}/inbox-list`.replace(
+          `{${'runId'}}`,
+          encodeURIComponent(String(requestParameters.runId))
+        ),
+        method: 'POST',
+        headers: headerParameters,
+        query: queryParameters,
+      },
+      initOverrides
+    );
+
+    return new runtime.JSONApiResponse(response, (jsonValue) =>
+      CreateDevicePreviewRunResultFromJSON(jsonValue)
+    );
+  }
+
+  /**
+   * Starts a new run of the same email on this run\'s finished email clients that can capture the inbox list. Only each inbox list capture that succeeds is charged, as one render; the clients\' own renders are free. Returns the existing inbox list run for this run when one has not failed.
+   * Capture the inbox list for a device preview run
+   */
+  async createDevicePreviewInboxListRun(
+    requestParameters: CreateDevicePreviewInboxListRunRequest,
+    initOverrides?: RequestInit
+  ): Promise<CreateDevicePreviewRunResult> {
+    const response = await this.createDevicePreviewInboxListRunRaw(
       requestParameters,
       initOverrides
     );
@@ -722,6 +913,14 @@ export class DevicePreviewsControllerApi extends runtime.BaseAPI {
 
     if (requestParameters.senderDomain !== undefined) {
       queryParameters['senderDomain'] = requestParameters.senderDomain;
+    }
+
+    if (requestParameters.folderId !== undefined) {
+      queryParameters['folderId'] = requestParameters.folderId;
+    }
+
+    if (requestParameters.captureInboxList !== undefined) {
+      queryParameters['captureInboxList'] = requestParameters.captureInboxList;
     }
 
     const headerParameters: runtime.HTTPHeaders = {};
@@ -934,6 +1133,14 @@ export class DevicePreviewsControllerApi extends runtime.BaseAPI {
       queryParameters['targets'] = requestParameters.targets;
     }
 
+    if (requestParameters.folderId !== undefined) {
+      queryParameters['folderId'] = requestParameters.folderId;
+    }
+
+    if (requestParameters.captureInboxList !== undefined) {
+      queryParameters['captureInboxList'] = requestParameters.captureInboxList;
+    }
+
     const headerParameters: runtime.HTTPHeaders = {};
 
     if (this.configuration && this.configuration.apiKey) {
@@ -1015,6 +1222,14 @@ export class DevicePreviewsControllerApi extends runtime.BaseAPI {
       queryParameters['targets'] = requestParameters.targets;
     }
 
+    if (requestParameters.folderId !== undefined) {
+      queryParameters['folderId'] = requestParameters.folderId;
+    }
+
+    if (requestParameters.captureInboxList !== undefined) {
+      queryParameters['captureInboxList'] = requestParameters.captureInboxList;
+    }
+
     const headerParameters: runtime.HTTPHeaders = {};
 
     if (this.configuration && this.configuration.apiKey) {
@@ -1044,6 +1259,78 @@ export class DevicePreviewsControllerApi extends runtime.BaseAPI {
     initOverrides?: RequestInit
   ): Promise<CreateDevicePreviewRunResult> {
     const response = await this.createDevicePreviewRunFromRawImportRaw(
+      requestParameters,
+      initOverrides
+    );
+    return await response.value();
+  }
+
+  /**
+   * Approve a device preview run or request changes
+   */
+  async createDevicePreviewRunReviewDecisionRaw(
+    requestParameters: CreateDevicePreviewRunReviewDecisionRequest,
+    initOverrides?: RequestInit
+  ): Promise<runtime.ApiResponse<DevicePreviewReviewDecisionDto>> {
+    if (
+      requestParameters.runId === null ||
+      requestParameters.runId === undefined
+    ) {
+      throw new runtime.RequiredError(
+        'runId',
+        'Required parameter requestParameters.runId was null or undefined when calling createDevicePreviewRunReviewDecision.'
+      );
+    }
+
+    if (
+      requestParameters.createDevicePreviewReviewDecisionOptions === null ||
+      requestParameters.createDevicePreviewReviewDecisionOptions === undefined
+    ) {
+      throw new runtime.RequiredError(
+        'createDevicePreviewReviewDecisionOptions',
+        'Required parameter requestParameters.createDevicePreviewReviewDecisionOptions was null or undefined when calling createDevicePreviewRunReviewDecision.'
+      );
+    }
+
+    const queryParameters: any = {};
+
+    const headerParameters: runtime.HTTPHeaders = {};
+
+    headerParameters['Content-Type'] = 'application/json';
+
+    if (this.configuration && this.configuration.apiKey) {
+      headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+    }
+
+    const response = await this.request(
+      {
+        path: `/emails/device-previews/{runId}/review`.replace(
+          `{${'runId'}}`,
+          encodeURIComponent(String(requestParameters.runId))
+        ),
+        method: 'POST',
+        headers: headerParameters,
+        query: queryParameters,
+        body: CreateDevicePreviewReviewDecisionOptionsToJSON(
+          requestParameters.createDevicePreviewReviewDecisionOptions
+        ),
+      },
+      initOverrides
+    );
+
+    return new runtime.JSONApiResponse(response, (jsonValue) =>
+      DevicePreviewReviewDecisionDtoFromJSON(jsonValue)
+    );
+  }
+
+  /**
+   * Approve a device preview run or request changes
+   */
+  async createDevicePreviewRunReviewDecision(
+    requestParameters: CreateDevicePreviewRunReviewDecisionRequest,
+    initOverrides?: RequestInit
+  ): Promise<DevicePreviewReviewDecisionDto> {
+    const response = await this.createDevicePreviewRunReviewDecisionRaw(
       requestParameters,
       initOverrides
     );
@@ -1106,6 +1393,63 @@ export class DevicePreviewsControllerApi extends runtime.BaseAPI {
     initOverrides?: RequestInit
   ): Promise<DevicePreviewShareLinkDto> {
     const response = await this.createDevicePreviewShareLinkRaw(
+      requestParameters,
+      initOverrides
+    );
+    return await response.value();
+  }
+
+  /**
+   * Delete a folder, preserving renders and child folders
+   */
+  async deleteDevicePreviewFolderRaw(
+    requestParameters: DeleteDevicePreviewFolderRequest,
+    initOverrides?: RequestInit
+  ): Promise<runtime.ApiResponse<DeleteDevicePreviewFolderResult>> {
+    if (
+      requestParameters.folderId === null ||
+      requestParameters.folderId === undefined
+    ) {
+      throw new runtime.RequiredError(
+        'folderId',
+        'Required parameter requestParameters.folderId was null or undefined when calling deleteDevicePreviewFolder.'
+      );
+    }
+
+    const queryParameters: any = {};
+
+    const headerParameters: runtime.HTTPHeaders = {};
+
+    if (this.configuration && this.configuration.apiKey) {
+      headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+    }
+
+    const response = await this.request(
+      {
+        path: `/emails/device-previews/folders/{folderId}`.replace(
+          `{${'folderId'}}`,
+          encodeURIComponent(String(requestParameters.folderId))
+        ),
+        method: 'DELETE',
+        headers: headerParameters,
+        query: queryParameters,
+      },
+      initOverrides
+    );
+
+    return new runtime.JSONApiResponse(response, (jsonValue) =>
+      DeleteDevicePreviewFolderResultFromJSON(jsonValue)
+    );
+  }
+
+  /**
+   * Delete a folder, preserving renders and child folders
+   */
+  async deleteDevicePreviewFolder(
+    requestParameters: DeleteDevicePreviewFolderRequest,
+    initOverrides?: RequestInit
+  ): Promise<DeleteDevicePreviewFolderResult> {
+    const response = await this.deleteDevicePreviewFolderRaw(
       requestParameters,
       initOverrides
     );
@@ -1491,9 +1835,8 @@ export class DevicePreviewsControllerApi extends runtime.BaseAPI {
   async getDevicePreviewEmailDomainOrCreate(
     initOverrides?: RequestInit
   ): Promise<DevicePreviewAccountSettingsDto> {
-    const response = await this.getDevicePreviewEmailDomainOrCreateRaw(
-      initOverrides
-    );
+    const response =
+      await this.getDevicePreviewEmailDomainOrCreateRaw(initOverrides);
     return await response.value();
   }
 
@@ -1671,6 +2014,11 @@ export class DevicePreviewsControllerApi extends runtime.BaseAPI {
       queryParameters['limit'] = requestParameters.limit;
     }
 
+    if (requestParameters.recipientEmailAddress !== undefined) {
+      queryParameters['recipientEmailAddress'] =
+        requestParameters.recipientEmailAddress;
+    }
+
     const headerParameters: runtime.HTTPHeaders = {};
 
     if (this.configuration && this.configuration.apiKey) {
@@ -1840,6 +2188,102 @@ export class DevicePreviewsControllerApi extends runtime.BaseAPI {
   }
 
   /**
+   * Get a device preview folder
+   */
+  async getDevicePreviewFolderRaw(
+    requestParameters: GetDevicePreviewFolderRequest,
+    initOverrides?: RequestInit
+  ): Promise<runtime.ApiResponse<DevicePreviewFolderDto>> {
+    if (
+      requestParameters.folderId === null ||
+      requestParameters.folderId === undefined
+    ) {
+      throw new runtime.RequiredError(
+        'folderId',
+        'Required parameter requestParameters.folderId was null or undefined when calling getDevicePreviewFolder.'
+      );
+    }
+
+    const queryParameters: any = {};
+
+    const headerParameters: runtime.HTTPHeaders = {};
+
+    if (this.configuration && this.configuration.apiKey) {
+      headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+    }
+
+    const response = await this.request(
+      {
+        path: `/emails/device-previews/folders/{folderId}`.replace(
+          `{${'folderId'}}`,
+          encodeURIComponent(String(requestParameters.folderId))
+        ),
+        method: 'GET',
+        headers: headerParameters,
+        query: queryParameters,
+      },
+      initOverrides
+    );
+
+    return new runtime.JSONApiResponse(response, (jsonValue) =>
+      DevicePreviewFolderDtoFromJSON(jsonValue)
+    );
+  }
+
+  /**
+   * Get a device preview folder
+   */
+  async getDevicePreviewFolder(
+    requestParameters: GetDevicePreviewFolderRequest,
+    initOverrides?: RequestInit
+  ): Promise<DevicePreviewFolderDto> {
+    const response = await this.getDevicePreviewFolderRaw(
+      requestParameters,
+      initOverrides
+    );
+    return await response.value();
+  }
+
+  /**
+   * List device preview folders
+   */
+  async getDevicePreviewFoldersRaw(
+    initOverrides?: RequestInit
+  ): Promise<runtime.ApiResponse<Array<DevicePreviewFolderDto>>> {
+    const queryParameters: any = {};
+
+    const headerParameters: runtime.HTTPHeaders = {};
+
+    if (this.configuration && this.configuration.apiKey) {
+      headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+    }
+
+    const response = await this.request(
+      {
+        path: `/emails/device-previews/folders`,
+        method: 'GET',
+        headers: headerParameters,
+        query: queryParameters,
+      },
+      initOverrides
+    );
+
+    return new runtime.JSONApiResponse(response, (jsonValue) =>
+      jsonValue.map(DevicePreviewFolderDtoFromJSON)
+    );
+  }
+
+  /**
+   * List device preview folders
+   */
+  async getDevicePreviewFolders(
+    initOverrides?: RequestInit
+  ): Promise<Array<DevicePreviewFolderDto>> {
+    const response = await this.getDevicePreviewFoldersRaw(initOverrides);
+    return await response.value();
+  }
+
+  /**
    * Get temporary device preview import address status
    */
   async getDevicePreviewImportAddressRaw(
@@ -1935,9 +2379,8 @@ export class DevicePreviewsControllerApi extends runtime.BaseAPI {
   async getDevicePreviewNativeTargetAvailability(
     initOverrides?: RequestInit
   ): Promise<DevicePreviewNativeTargetAvailabilityListDto> {
-    const response = await this.getDevicePreviewNativeTargetAvailabilityRaw(
-      initOverrides
-    );
+    const response =
+      await this.getDevicePreviewNativeTargetAvailabilityRaw(initOverrides);
     return await response.value();
   }
 
@@ -2224,6 +2667,63 @@ export class DevicePreviewsControllerApi extends runtime.BaseAPI {
   }
 
   /**
+   * Get the review status and decision history of a device preview run
+   */
+  async getDevicePreviewRunReviewRaw(
+    requestParameters: GetDevicePreviewRunReviewRequest,
+    initOverrides?: RequestInit
+  ): Promise<runtime.ApiResponse<DevicePreviewReviewSummaryDto>> {
+    if (
+      requestParameters.runId === null ||
+      requestParameters.runId === undefined
+    ) {
+      throw new runtime.RequiredError(
+        'runId',
+        'Required parameter requestParameters.runId was null or undefined when calling getDevicePreviewRunReview.'
+      );
+    }
+
+    const queryParameters: any = {};
+
+    const headerParameters: runtime.HTTPHeaders = {};
+
+    if (this.configuration && this.configuration.apiKey) {
+      headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+    }
+
+    const response = await this.request(
+      {
+        path: `/emails/device-previews/{runId}/review`.replace(
+          `{${'runId'}}`,
+          encodeURIComponent(String(requestParameters.runId))
+        ),
+        method: 'GET',
+        headers: headerParameters,
+        query: queryParameters,
+      },
+      initOverrides
+    );
+
+    return new runtime.JSONApiResponse(response, (jsonValue) =>
+      DevicePreviewReviewSummaryDtoFromJSON(jsonValue)
+    );
+  }
+
+  /**
+   * Get the review status and decision history of a device preview run
+   */
+  async getDevicePreviewRunReview(
+    requestParameters: GetDevicePreviewRunReviewRequest,
+    initOverrides?: RequestInit
+  ): Promise<DevicePreviewReviewSummaryDto> {
+    const response = await this.getDevicePreviewRunReviewRaw(
+      requestParameters,
+      initOverrides
+    );
+    return await response.value();
+  }
+
+  /**
    * Get a device preview screenshot image
    */
   async getDevicePreviewRunScreenshotRaw(
@@ -2492,6 +2992,18 @@ export class DevicePreviewsControllerApi extends runtime.BaseAPI {
       queryParameters['hydrateThumbnail'] = requestParameters.hydrateThumbnail;
     }
 
+    if (requestParameters.folderId !== undefined) {
+      queryParameters['folderId'] = requestParameters.folderId;
+    }
+
+    if (requestParameters.unfiledOnly !== undefined) {
+      queryParameters['unfiledOnly'] = requestParameters.unfiledOnly;
+    }
+
+    if (requestParameters.emailId !== undefined) {
+      queryParameters['emailId'] = requestParameters.emailId;
+    }
+
     const headerParameters: runtime.HTTPHeaders = {};
 
     if (this.configuration && this.configuration.apiKey) {
@@ -2744,6 +3256,10 @@ export class DevicePreviewsControllerApi extends runtime.BaseAPI {
 
     const queryParameters: any = {};
 
+    if (requestParameters.variant !== undefined) {
+      queryParameters['variant'] = requestParameters.variant;
+    }
+
     const headerParameters: runtime.HTTPHeaders = {};
 
     if (this.configuration && this.configuration.apiKey) {
@@ -2823,6 +3339,65 @@ export class DevicePreviewsControllerApi extends runtime.BaseAPI {
     initOverrides?: RequestInit
   ): Promise<DevicePreviewNativeTargetListDto> {
     const response = await this.getDevicePreviewTargetsRaw(initOverrides);
+    return await response.value();
+  }
+
+  /**
+   * Move device preview runs to a folder or Unfiled
+   */
+  async moveDevicePreviewRunsRaw(
+    requestParameters: MoveDevicePreviewRunsRequest,
+    initOverrides?: RequestInit
+  ): Promise<runtime.ApiResponse<MoveDevicePreviewRunsResult>> {
+    if (
+      requestParameters.moveDevicePreviewRunsOptions === null ||
+      requestParameters.moveDevicePreviewRunsOptions === undefined
+    ) {
+      throw new runtime.RequiredError(
+        'moveDevicePreviewRunsOptions',
+        'Required parameter requestParameters.moveDevicePreviewRunsOptions was null or undefined when calling moveDevicePreviewRuns.'
+      );
+    }
+
+    const queryParameters: any = {};
+
+    const headerParameters: runtime.HTTPHeaders = {};
+
+    headerParameters['Content-Type'] = 'application/json';
+
+    if (this.configuration && this.configuration.apiKey) {
+      headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+    }
+
+    const response = await this.request(
+      {
+        path: `/emails/device-previews/folders/runs`,
+        method: 'PUT',
+        headers: headerParameters,
+        query: queryParameters,
+        body: MoveDevicePreviewRunsOptionsToJSON(
+          requestParameters.moveDevicePreviewRunsOptions
+        ),
+      },
+      initOverrides
+    );
+
+    return new runtime.JSONApiResponse(response, (jsonValue) =>
+      MoveDevicePreviewRunsResultFromJSON(jsonValue)
+    );
+  }
+
+  /**
+   * Move device preview runs to a folder or Unfiled
+   */
+  async moveDevicePreviewRuns(
+    requestParameters: MoveDevicePreviewRunsRequest,
+    initOverrides?: RequestInit
+  ): Promise<MoveDevicePreviewRunsResult> {
+    const response = await this.moveDevicePreviewRunsRaw(
+      requestParameters,
+      initOverrides
+    );
     return await response.value();
   }
 
@@ -3025,6 +3600,78 @@ export class DevicePreviewsControllerApi extends runtime.BaseAPI {
     initOverrides?: RequestInit
   ): Promise<DevicePreviewFeedbackDto> {
     const response = await this.updateDevicePreviewFeedbackRaw(
+      requestParameters,
+      initOverrides
+    );
+    return await response.value();
+  }
+
+  /**
+   * Rename or move a device preview folder
+   */
+  async updateDevicePreviewFolderRaw(
+    requestParameters: UpdateDevicePreviewFolderRequest,
+    initOverrides?: RequestInit
+  ): Promise<runtime.ApiResponse<DevicePreviewFolderDto>> {
+    if (
+      requestParameters.folderId === null ||
+      requestParameters.folderId === undefined
+    ) {
+      throw new runtime.RequiredError(
+        'folderId',
+        'Required parameter requestParameters.folderId was null or undefined when calling updateDevicePreviewFolder.'
+      );
+    }
+
+    if (
+      requestParameters.updateDevicePreviewFolderOptions === null ||
+      requestParameters.updateDevicePreviewFolderOptions === undefined
+    ) {
+      throw new runtime.RequiredError(
+        'updateDevicePreviewFolderOptions',
+        'Required parameter requestParameters.updateDevicePreviewFolderOptions was null or undefined when calling updateDevicePreviewFolder.'
+      );
+    }
+
+    const queryParameters: any = {};
+
+    const headerParameters: runtime.HTTPHeaders = {};
+
+    headerParameters['Content-Type'] = 'application/json';
+
+    if (this.configuration && this.configuration.apiKey) {
+      headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+    }
+
+    const response = await this.request(
+      {
+        path: `/emails/device-previews/folders/{folderId}`.replace(
+          `{${'folderId'}}`,
+          encodeURIComponent(String(requestParameters.folderId))
+        ),
+        method: 'PUT',
+        headers: headerParameters,
+        query: queryParameters,
+        body: UpdateDevicePreviewFolderOptionsToJSON(
+          requestParameters.updateDevicePreviewFolderOptions
+        ),
+      },
+      initOverrides
+    );
+
+    return new runtime.JSONApiResponse(response, (jsonValue) =>
+      DevicePreviewFolderDtoFromJSON(jsonValue)
+    );
+  }
+
+  /**
+   * Rename or move a device preview folder
+   */
+  async updateDevicePreviewFolder(
+    requestParameters: UpdateDevicePreviewFolderRequest,
+    initOverrides?: RequestInit
+  ): Promise<DevicePreviewFolderDto> {
+    const response = await this.updateDevicePreviewFolderRaw(
       requestParameters,
       initOverrides
     );
@@ -3236,6 +3883,11 @@ export class DevicePreviewsControllerApi extends runtime.BaseAPI {
     if (requestParameters.pollIntervalMillis !== undefined) {
       queryParameters['pollIntervalMillis'] =
         requestParameters.pollIntervalMillis;
+    }
+
+    if (requestParameters.recipientEmailAddress !== undefined) {
+      queryParameters['recipientEmailAddress'] =
+        requestParameters.recipientEmailAddress;
     }
 
     const headerParameters: runtime.HTTPHeaders = {};

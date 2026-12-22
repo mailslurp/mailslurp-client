@@ -9,6 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { DevicePreviewTargetIncidentDto } from './';
 /**
  *
  * @export
@@ -227,6 +228,18 @@ export interface DevicePreviewNativeTargetAvailabilityDto {
      * @memberof DevicePreviewNativeTargetAvailabilityDto
      */
     zeroCapacityLanes: number;
+    /**
+     *
+     * @type {DevicePreviewTargetIncidentDto}
+     * @memberof DevicePreviewNativeTargetAvailabilityDto
+     */
+    incident?: DevicePreviewTargetIncidentDto | null;
+    /**
+     * Captures this target supports, for example message_open and inbox_list.
+     * @type {Array<string>}
+     * @memberof DevicePreviewNativeTargetAvailabilityDto
+     */
+    supportedCaptures?: Array<string> | null;
 }
 /**
  * @export
@@ -235,8 +248,7 @@ export interface DevicePreviewNativeTargetAvailabilityDto {
 export declare enum DevicePreviewNativeTargetAvailabilityDtoTierEnum {
     STANDARD = "STANDARD",
     PREMIUM = "PREMIUM"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

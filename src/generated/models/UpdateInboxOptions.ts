@@ -69,8 +69,8 @@ export function UpdateInboxOptionsFromJSONTyped(
     expiresAt: !exists(json, 'expiresAt')
       ? undefined
       : json['expiresAt'] === null
-      ? null
-      : new Date(json['expiresAt']),
+        ? null
+        : new Date(json['expiresAt']),
     favourite: !exists(json, 'favourite') ? undefined : json['favourite'],
   };
 }
@@ -92,8 +92,8 @@ export function UpdateInboxOptionsToJSON(
       value.expiresAt === undefined
         ? undefined
         : value.expiresAt === null
-        ? null
-        : value.expiresAt.toISOString(),
+          ? null
+          : value.expiresAt.toISOString(),
     favourite: value.favourite,
   };
 }

@@ -33,13 +33,13 @@ export interface PagePhoneMessageThreadProjection {
      * @type {number}
      * @memberof PagePhoneMessageThreadProjection
      */
-    totalPages: number;
+    totalElements: number;
     /**
      *
      * @type {number}
      * @memberof PagePhoneMessageThreadProjection
      */
-    totalElements: number;
+    totalPages: number;
     /**
      *
      * @type {boolean}
@@ -51,13 +51,13 @@ export interface PagePhoneMessageThreadProjection {
      * @type {number}
      * @memberof PagePhoneMessageThreadProjection
      */
-    number?: number;
+    size?: number;
     /**
      *
-     * @type {boolean}
+     * @type {number}
      * @memberof PagePhoneMessageThreadProjection
      */
-    first?: boolean;
+    number?: number;
     /**
      *
      * @type {SortObject}
@@ -66,16 +66,16 @@ export interface PagePhoneMessageThreadProjection {
     sort?: SortObject;
     /**
      *
-     * @type {number}
+     * @type {boolean}
      * @memberof PagePhoneMessageThreadProjection
      */
-    numberOfElements?: number;
+    first?: boolean;
     /**
      *
      * @type {number}
      * @memberof PagePhoneMessageThreadProjection
      */
-    size?: number;
+    numberOfElements?: number;
     /**
      *
      * @type {boolean}

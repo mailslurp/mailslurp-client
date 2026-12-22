@@ -26,8 +26,7 @@ var AutomatedInboxPlacementExecutionDtoTriggerSourceEnum;
 (function (AutomatedInboxPlacementExecutionDtoTriggerSourceEnum) {
     AutomatedInboxPlacementExecutionDtoTriggerSourceEnum["SCHEDULE"] = "SCHEDULE";
     AutomatedInboxPlacementExecutionDtoTriggerSourceEnum["API"] = "API";
-})(AutomatedInboxPlacementExecutionDtoTriggerSourceEnum || (exports.AutomatedInboxPlacementExecutionDtoTriggerSourceEnum = AutomatedInboxPlacementExecutionDtoTriggerSourceEnum = {}));
-/**
+})(AutomatedInboxPlacementExecutionDtoTriggerSourceEnum || (exports.AutomatedInboxPlacementExecutionDtoTriggerSourceEnum = AutomatedInboxPlacementExecutionDtoTriggerSourceEnum = {})); /**
  * @export
  * @enum {string}
  */

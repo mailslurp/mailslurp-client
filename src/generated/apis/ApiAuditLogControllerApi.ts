@@ -14,6 +14,9 @@
 
 import * as runtime from '../runtime';
 import {
+  AuditLogCsvExportOptions,
+  AuditLogCsvExportOptionsFromJSON,
+  AuditLogCsvExportOptionsToJSON,
   AuditLogEventDto,
   AuditLogEventDtoFromJSON,
   AuditLogEventDtoToJSON,
@@ -24,6 +27,10 @@ import {
   AuditLogSearchOptionsFromJSON,
   AuditLogSearchOptionsToJSON,
 } from '../models';
+
+export interface ExportAuditLogsCsvRequest {
+  auditLogCsvExportOptions: AuditLogCsvExportOptions;
+}
 
 export interface GetAuditLogByEventIdRequest {
   eventId: string;
@@ -55,6 +62,63 @@ export interface SearchAuditLogsRequest {
  *
  */
 export class ApiAuditLogControllerApi extends runtime.BaseAPI {
+  /**
+   * Download matching audit log events as CSV
+   */
+  async exportAuditLogsCsvRaw(
+    requestParameters: ExportAuditLogsCsvRequest,
+    initOverrides?: RequestInit
+  ): Promise<runtime.ApiResponse<Blob>> {
+    if (
+      requestParameters.auditLogCsvExportOptions === null ||
+      requestParameters.auditLogCsvExportOptions === undefined
+    ) {
+      throw new runtime.RequiredError(
+        'auditLogCsvExportOptions',
+        'Required parameter requestParameters.auditLogCsvExportOptions was null or undefined when calling exportAuditLogsCsv.'
+      );
+    }
+
+    const queryParameters: any = {};
+
+    const headerParameters: runtime.HTTPHeaders = {};
+
+    headerParameters['Content-Type'] = 'application/json';
+
+    if (this.configuration && this.configuration.apiKey) {
+      headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+    }
+
+    const response = await this.request(
+      {
+        path: `/audit-logs/export`,
+        method: 'POST',
+        headers: headerParameters,
+        query: queryParameters,
+        body: AuditLogCsvExportOptionsToJSON(
+          requestParameters.auditLogCsvExportOptions
+        ),
+      },
+      initOverrides
+    );
+
+    return new runtime.BlobApiResponse(response);
+  }
+
+  /**
+   * Download matching audit log events as CSV
+   */
+  async exportAuditLogsCsv(
+    requestParameters: ExportAuditLogsCsvRequest,
+    initOverrides?: RequestInit
+  ): Promise<Blob> {
+    const response = await this.exportAuditLogsCsvRaw(
+      requestParameters,
+      initOverrides
+    );
+    return await response.value();
+  }
+
   /**
    */
   async getAuditLogByEventIdRaw(

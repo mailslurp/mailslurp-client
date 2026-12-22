@@ -95,8 +95,7 @@ export interface DomainMonitorRunEvidenceDto {
 export enum DomainMonitorRunEvidenceDtoScoreScopeEnum {
   POSTURE = 'CONFIGURATION_POSTURE',
   AND_OBSERVED_MESSAGE = 'CONFIGURATION_AND_OBSERVED_MESSAGE',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -105,8 +104,7 @@ export enum DomainMonitorRunEvidenceDtoObservedSpfStatusEnum {
   FAIL = 'FAIL',
   WARNING = 'WARNING',
   NOT_CHECKED = 'NOT_CHECKED',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -115,8 +113,7 @@ export enum DomainMonitorRunEvidenceDtoObservedDkimStatusEnum {
   FAIL = 'FAIL',
   WARNING = 'WARNING',
   NOT_CHECKED = 'NOT_CHECKED',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -146,8 +143,8 @@ export function DomainMonitorRunEvidenceDtoFromJSONTyped(
     observedMessageReceivedAt: !exists(json, 'observedMessageReceivedAt')
       ? undefined
       : json['observedMessageReceivedAt'] === null
-      ? null
-      : new Date(json['observedMessageReceivedAt']),
+        ? null
+        : new Date(json['observedMessageReceivedAt']),
     outboundIp: !exists(json, 'outboundIp') ? undefined : json['outboundIp'],
     outboundIpSource: !exists(json, 'outboundIpSource')
       ? undefined
@@ -186,8 +183,8 @@ export function DomainMonitorRunEvidenceDtoToJSON(
       value.observedMessageReceivedAt === undefined
         ? undefined
         : value.observedMessageReceivedAt === null
-        ? null
-        : value.observedMessageReceivedAt.toISOString(),
+          ? null
+          : value.observedMessageReceivedAt.toISOString(),
     outboundIp: value.outboundIp,
     outboundIpSource: value.outboundIpSource,
     observedDkimSelector: value.observedDkimSelector,

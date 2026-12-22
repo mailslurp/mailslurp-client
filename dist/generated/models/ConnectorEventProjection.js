@@ -26,8 +26,7 @@ var ConnectorEventProjectionEventTypeEnum;
 (function (ConnectorEventProjectionEventTypeEnum) {
     ConnectorEventProjectionEventTypeEnum["SEND"] = "SEND";
     ConnectorEventProjectionEventTypeEnum["SYNC"] = "SYNC";
-})(ConnectorEventProjectionEventTypeEnum || (exports.ConnectorEventProjectionEventTypeEnum = ConnectorEventProjectionEventTypeEnum = {}));
-/**
+})(ConnectorEventProjectionEventTypeEnum || (exports.ConnectorEventProjectionEventTypeEnum = ConnectorEventProjectionEventTypeEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -48,13 +47,13 @@ function ConnectorEventProjectionFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         eventType: json['eventType'],
+        message: !(0, runtime_1.exists)(json, 'message') ? undefined : json['message'],
+        id: !(0, runtime_1.exists)(json, 'id') ? undefined : json['id'],
+        size: json['size'],
         status: json['status'],
         createdAt: new Date(json['createdAt']),
         seen: !(0, runtime_1.exists)(json, 'seen') ? undefined : json['seen'],
         connectorId: json['connectorId'],
-        message: !(0, runtime_1.exists)(json, 'message') ? undefined : json['message'],
-        id: !(0, runtime_1.exists)(json, 'id') ? undefined : json['id'],
-        size: json['size'],
     };
 }
 function ConnectorEventProjectionToJSON(value) {
@@ -66,12 +65,12 @@ function ConnectorEventProjectionToJSON(value) {
     }
     return {
         eventType: value.eventType,
+        message: value.message,
+        id: value.id,
+        size: value.size,
         status: value.status,
         createdAt: value.createdAt.toISOString(),
         seen: value.seen,
         connectorId: value.connectorId,
-        message: value.message,
-        id: value.id,
-        size: value.size,
     };
 }

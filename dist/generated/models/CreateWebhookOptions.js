@@ -37,6 +37,12 @@ var CreateWebhookOptionsEventNameEnum;
     CreateWebhookOptionsEventNameEnum["BOUNCE_RECIPIENT"] = "BOUNCE_RECIPIENT";
     CreateWebhookOptionsEventNameEnum["NEW_SMS"] = "NEW_SMS";
     CreateWebhookOptionsEventNameEnum["NEW_GUEST_USER"] = "NEW_GUEST_USER";
+    CreateWebhookOptionsEventNameEnum["TRACKED_EMAIL_OPENED"] = "TRACKED_EMAIL_OPENED";
+    CreateWebhookOptionsEventNameEnum["TRACKED_LINK_CLICKED"] = "TRACKED_LINK_CLICKED";
+    CreateWebhookOptionsEventNameEnum["TRACKED_EMAIL_REPLIED"] = "TRACKED_EMAIL_REPLIED";
+    CreateWebhookOptionsEventNameEnum["DEVICE_PREVIEW_COMPLETED"] = "DEVICE_PREVIEW_COMPLETED";
+    CreateWebhookOptionsEventNameEnum["DEVICE_PREVIEW_REVIEWED"] = "DEVICE_PREVIEW_REVIEWED";
+    CreateWebhookOptionsEventNameEnum["INBOX_PLACEMENT_COMPLETED"] = "INBOX_PLACEMENT_COMPLETED";
 })(CreateWebhookOptionsEventNameEnum || (exports.CreateWebhookOptionsEventNameEnum = CreateWebhookOptionsEventNameEnum = {}));
 function CreateWebhookOptionsFromJSON(json) {
     return CreateWebhookOptionsFromJSONTyped(json, false);
@@ -68,6 +74,7 @@ function CreateWebhookOptionsFromJSONTyped(json, ignoreDiscriminator) {
             ? undefined
             : json['ignoreInsecureSslCertificates'],
         tags: !(0, runtime_1.exists)(json, 'tags') ? undefined : json['tags'],
+        entityId: !(0, runtime_1.exists)(json, 'entityId') ? undefined : json['entityId'],
     };
 }
 function CreateWebhookOptionsToJSON(value) {
@@ -88,5 +95,6 @@ function CreateWebhookOptionsToJSON(value) {
         useStaticIpRange: value.useStaticIpRange,
         ignoreInsecureSslCertificates: value.ignoreInsecureSslCertificates,
         tags: value.tags,
+        entityId: value.entityId,
     };
 }

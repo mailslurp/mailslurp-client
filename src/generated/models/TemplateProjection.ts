@@ -21,24 +21,6 @@ import { exists, mapValues } from '../runtime';
 export interface TemplateProjection {
   /**
    *
-   * @type {Date}
-   * @memberof TemplateProjection
-   */
-  createdAt: Date;
-  /**
-   *
-   * @type {Date}
-   * @memberof TemplateProjection
-   */
-  updatedAt: Date;
-  /**
-   *
-   * @type {Array<string>}
-   * @memberof TemplateProjection
-   */
-  variables: Array<string>;
-  /**
-   *
    * @type {string}
    * @memberof TemplateProjection
    */
@@ -49,6 +31,24 @@ export interface TemplateProjection {
    * @memberof TemplateProjection
    */
   id: string;
+  /**
+   *
+   * @type {Array<string>}
+   * @memberof TemplateProjection
+   */
+  variables: Array<string>;
+  /**
+   *
+   * @type {Date}
+   * @memberof TemplateProjection
+   */
+  createdAt: Date;
+  /**
+   *
+   * @type {Date}
+   * @memberof TemplateProjection
+   */
+  updatedAt: Date;
 }
 
 export function TemplateProjectionFromJSON(json: any): TemplateProjection {
@@ -63,11 +63,11 @@ export function TemplateProjectionFromJSONTyped(
     return json;
   }
   return {
-    createdAt: new Date(json['createdAt']),
-    updatedAt: new Date(json['updatedAt']),
-    variables: json['variables'],
     name: json['name'],
     id: json['id'],
+    variables: json['variables'],
+    createdAt: new Date(json['createdAt']),
+    updatedAt: new Date(json['updatedAt']),
   };
 }
 
@@ -81,10 +81,10 @@ export function TemplateProjectionToJSON(
     return null;
   }
   return {
-    createdAt: value.createdAt.toISOString(),
-    updatedAt: value.updatedAt.toISOString(),
-    variables: value.variables,
     name: value.name,
     id: value.id,
+    variables: value.variables,
+    createdAt: value.createdAt.toISOString(),
+    updatedAt: value.updatedAt.toISOString(),
   };
 }

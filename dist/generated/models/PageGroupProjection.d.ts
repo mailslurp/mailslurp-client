@@ -33,13 +33,13 @@ export interface PageGroupProjection {
      * @type {number}
      * @memberof PageGroupProjection
      */
-    totalPages: number;
+    totalElements: number;
     /**
      *
      * @type {number}
      * @memberof PageGroupProjection
      */
-    totalElements: number;
+    totalPages: number;
     /**
      *
      * @type {boolean}
@@ -51,13 +51,13 @@ export interface PageGroupProjection {
      * @type {number}
      * @memberof PageGroupProjection
      */
-    number?: number;
+    size?: number;
     /**
      *
-     * @type {boolean}
+     * @type {number}
      * @memberof PageGroupProjection
      */
-    first?: boolean;
+    number?: number;
     /**
      *
      * @type {SortObject}
@@ -66,16 +66,16 @@ export interface PageGroupProjection {
     sort?: SortObject;
     /**
      *
-     * @type {number}
+     * @type {boolean}
      * @memberof PageGroupProjection
      */
-    numberOfElements?: number;
+    first?: boolean;
     /**
      *
      * @type {number}
      * @memberof PageGroupProjection
      */
-    size?: number;
+    numberOfElements?: number;
     /**
      *
      * @type {boolean}

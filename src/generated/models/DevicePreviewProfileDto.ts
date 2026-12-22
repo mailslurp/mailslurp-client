@@ -13,6 +13,13 @@
  */
 
 import { exists, mapValues } from '../runtime';
+import {
+  DevicePreviewCaptureOptions,
+  DevicePreviewCaptureOptionsFromJSON,
+  DevicePreviewCaptureOptionsFromJSONTyped,
+  DevicePreviewCaptureOptionsToJSON,
+} from './';
+
 /**
  *
  * @export
@@ -73,6 +80,12 @@ export interface DevicePreviewProfileDto {
    * @memberof DevicePreviewProfileDto
    */
   updatedAt: Date;
+  /**
+   *
+   * @type {DevicePreviewCaptureOptions}
+   * @memberof DevicePreviewProfileDto
+   */
+  capture?: DevicePreviewCaptureOptions | null;
 }
 
 export function DevicePreviewProfileDtoFromJSON(
@@ -98,6 +111,9 @@ export function DevicePreviewProfileDtoFromJSONTyped(
     enabled: json['enabled'],
     createdAt: new Date(json['createdAt']),
     updatedAt: new Date(json['updatedAt']),
+    capture: !exists(json, 'capture')
+      ? undefined
+      : DevicePreviewCaptureOptionsFromJSON(json['capture']),
   };
 }
 
@@ -120,5 +136,6 @@ export function DevicePreviewProfileDtoToJSON(
     enabled: value.enabled,
     createdAt: value.createdAt.toISOString(),
     updatedAt: value.updatedAt.toISOString(),
+    capture: DevicePreviewCaptureOptionsToJSON(value.capture),
   };
 }

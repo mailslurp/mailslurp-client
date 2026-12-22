@@ -33,13 +33,13 @@ export interface PageRulesetDto {
      * @type {number}
      * @memberof PageRulesetDto
      */
-    totalPages: number;
+    totalElements: number;
     /**
      *
      * @type {number}
      * @memberof PageRulesetDto
      */
-    totalElements: number;
+    totalPages: number;
     /**
      *
      * @type {boolean}
@@ -51,13 +51,13 @@ export interface PageRulesetDto {
      * @type {number}
      * @memberof PageRulesetDto
      */
-    number?: number;
+    size?: number;
     /**
      *
-     * @type {boolean}
+     * @type {number}
      * @memberof PageRulesetDto
      */
-    first?: boolean;
+    number?: number;
     /**
      *
      * @type {SortObject}
@@ -66,16 +66,16 @@ export interface PageRulesetDto {
     sort?: SortObject;
     /**
      *
-     * @type {number}
+     * @type {boolean}
      * @memberof PageRulesetDto
      */
-    numberOfElements?: number;
+    first?: boolean;
     /**
      *
      * @type {number}
      * @memberof PageRulesetDto
      */
-    size?: number;
+    numberOfElements?: number;
     /**
      *
      * @type {boolean}

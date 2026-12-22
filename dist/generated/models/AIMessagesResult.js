@@ -50,8 +50,8 @@ function AIMessagesResultFromJSONTyped(json, ignoreDiscriminator) {
         usage: (0, _1.AIMessageUsageFromJSON)(json['usage']),
         elapsedMs: json['elapsedMs'],
         summary: json['summary'],
-        unsatisfiedExpectationIds: json['unsatisfiedExpectationIds'],
         successful: json['successful'],
+        unsatisfiedExpectationIds: json['unsatisfiedExpectationIds'],
     };
 }
 function AIMessagesResultToJSON(value) {

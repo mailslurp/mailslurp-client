@@ -63,18 +63,18 @@ export function EmailRecipientsProjectionFromJSONTyped(
     to: !exists(json, 'to')
       ? undefined
       : json['to'] === null
-      ? null
-      : (json['to'] as Array<any>).map(RecipientProjectionFromJSON),
+        ? null
+        : (json['to'] as Array<any>).map(RecipientProjectionFromJSON),
     cc: !exists(json, 'cc')
       ? undefined
       : json['cc'] === null
-      ? null
-      : (json['cc'] as Array<any>).map(RecipientProjectionFromJSON),
+        ? null
+        : (json['cc'] as Array<any>).map(RecipientProjectionFromJSON),
     bcc: !exists(json, 'bcc')
       ? undefined
       : json['bcc'] === null
-      ? null
-      : (json['bcc'] as Array<any>).map(RecipientProjectionFromJSON),
+        ? null
+        : (json['bcc'] as Array<any>).map(RecipientProjectionFromJSON),
   };
 }
 
@@ -92,19 +92,19 @@ export function EmailRecipientsProjectionToJSON(
       value.to === undefined
         ? undefined
         : value.to === null
-        ? null
-        : (value.to as Array<any>).map(RecipientProjectionToJSON),
+          ? null
+          : (value.to as Array<any>).map(RecipientProjectionToJSON),
     cc:
       value.cc === undefined
         ? undefined
         : value.cc === null
-        ? null
-        : (value.cc as Array<any>).map(RecipientProjectionToJSON),
+          ? null
+          : (value.cc as Array<any>).map(RecipientProjectionToJSON),
     bcc:
       value.bcc === undefined
         ? undefined
         : value.bcc === null
-        ? null
-        : (value.bcc as Array<any>).map(RecipientProjectionToJSON),
+          ? null
+          : (value.bcc as Array<any>).map(RecipientProjectionToJSON),
   };
 }

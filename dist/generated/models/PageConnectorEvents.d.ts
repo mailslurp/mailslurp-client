@@ -33,13 +33,13 @@ export interface PageConnectorEvents {
      * @type {number}
      * @memberof PageConnectorEvents
      */
-    totalPages: number;
+    totalElements: number;
     /**
      *
      * @type {number}
      * @memberof PageConnectorEvents
      */
-    totalElements: number;
+    totalPages: number;
     /**
      *
      * @type {boolean}
@@ -51,13 +51,13 @@ export interface PageConnectorEvents {
      * @type {number}
      * @memberof PageConnectorEvents
      */
-    number?: number;
+    size?: number;
     /**
      *
-     * @type {boolean}
+     * @type {number}
      * @memberof PageConnectorEvents
      */
-    first?: boolean;
+    number?: number;
     /**
      *
      * @type {SortObject}
@@ -66,16 +66,16 @@ export interface PageConnectorEvents {
     sort?: SortObject;
     /**
      *
-     * @type {number}
+     * @type {boolean}
      * @memberof PageConnectorEvents
      */
-    numberOfElements?: number;
+    first?: boolean;
     /**
      *
      * @type {number}
      * @memberof PageConnectorEvents
      */
-    size?: number;
+    numberOfElements?: number;
     /**
      *
      * @type {boolean}

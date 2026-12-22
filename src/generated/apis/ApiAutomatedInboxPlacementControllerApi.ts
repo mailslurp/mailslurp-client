@@ -439,9 +439,8 @@ export class ApiAutomatedInboxPlacementControllerApi extends runtime.BaseAPI {
   async getAutomatedInboxPlacementConnections(
     initOverrides?: RequestInit
   ): Promise<Array<AutomatedInboxPlacementConnectionDto>> {
-    const response = await this.getAutomatedInboxPlacementConnectionsRaw(
-      initOverrides
-    );
+    const response =
+      await this.getAutomatedInboxPlacementConnectionsRaw(initOverrides);
     return await response.value();
   }
 
@@ -613,9 +612,8 @@ export class ApiAutomatedInboxPlacementControllerApi extends runtime.BaseAPI {
   async getAutomatedInboxPlacementProviders(
     initOverrides?: RequestInit
   ): Promise<Array<AutomatedInboxPlacementProviderDto>> {
-    const response = await this.getAutomatedInboxPlacementProvidersRaw(
-      initOverrides
-    );
+    const response =
+      await this.getAutomatedInboxPlacementProvidersRaw(initOverrides);
     return await response.value();
   }
 
@@ -789,9 +787,8 @@ export class ApiAutomatedInboxPlacementControllerApi extends runtime.BaseAPI {
   async getAutomatedInboxPlacementSchedules(
     initOverrides?: RequestInit
   ): Promise<Array<AutomatedInboxPlacementScheduleDto>> {
-    const response = await this.getAutomatedInboxPlacementSchedulesRaw(
-      initOverrides
-    );
+    const response =
+      await this.getAutomatedInboxPlacementSchedulesRaw(initOverrides);
     return await response.value();
   }
 

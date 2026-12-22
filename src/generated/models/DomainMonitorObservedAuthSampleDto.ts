@@ -181,8 +181,7 @@ export enum DomainMonitorObservedAuthSampleDtoSpfStatusEnum {
   FAIL = 'FAIL',
   WARNING = 'WARNING',
   NOT_CHECKED = 'NOT_CHECKED',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -191,8 +190,7 @@ export enum DomainMonitorObservedAuthSampleDtoDkimStatusEnum {
   FAIL = 'FAIL',
   WARNING = 'WARNING',
   NOT_CHECKED = 'NOT_CHECKED',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

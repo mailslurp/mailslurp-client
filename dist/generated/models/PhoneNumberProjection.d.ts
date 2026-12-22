@@ -17,10 +17,34 @@
 export interface PhoneNumberProjection {
     /**
      *
+     * @type {string}
+     * @memberof PhoneNumberProjection
+     */
+    name?: string | null;
+    /**
+     *
+     * @type {string}
+     * @memberof PhoneNumberProjection
+     */
+    id: string;
+    /**
+     *
      * @type {Array<string>}
      * @memberof PhoneNumberProjection
      */
     tags?: Array<string> | null;
+    /**
+     *
+     * @type {string}
+     * @memberof PhoneNumberProjection
+     */
+    phoneCountry: PhoneNumberProjectionPhoneCountryEnum;
+    /**
+     *
+     * @type {Date}
+     * @memberof PhoneNumberProjection
+     */
+    createdAt: Date;
     /**
      *
      * @type {string}
@@ -32,19 +56,7 @@ export interface PhoneNumberProjection {
      * @type {string}
      * @memberof PhoneNumberProjection
      */
-    phoneCountry: PhoneNumberProjectionPhoneCountryEnum;
-    /**
-     *
-     * @type {string}
-     * @memberof PhoneNumberProjection
-     */
     phoneNumber: string;
-    /**
-     *
-     * @type {Date}
-     * @memberof PhoneNumberProjection
-     */
-    createdAt: Date;
     /**
      *
      * @type {string}
@@ -75,18 +87,6 @@ export interface PhoneNumberProjection {
      * @memberof PhoneNumberProjection
      */
     mobileNetworkCode?: string | null;
-    /**
-     *
-     * @type {string}
-     * @memberof PhoneNumberProjection
-     */
-    name?: string | null;
-    /**
-     *
-     * @type {string}
-     * @memberof PhoneNumberProjection
-     */
-    id: string;
 }
 /**
  * @export

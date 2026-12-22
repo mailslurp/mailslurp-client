@@ -58,8 +58,7 @@ export interface GenerateMtaStsRecordOptions {
  */
 export declare enum GenerateMtaStsRecordOptionsVersionEnum {
     STSv1 = "STSv1"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

@@ -51,8 +51,7 @@ export declare enum AutomatedInboxPlacementProviderDtoProviderEnum {
     RESEND = "RESEND",
     MAILGUN = "MAILGUN",
     POSTMARK = "POSTMARK"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

@@ -27,8 +27,7 @@ var InboxPlacementAnalyticsSeriesDtoBucketEnum;
 (function (InboxPlacementAnalyticsSeriesDtoBucketEnum) {
     InboxPlacementAnalyticsSeriesDtoBucketEnum["HOUR"] = "HOUR";
     InboxPlacementAnalyticsSeriesDtoBucketEnum["DAY"] = "DAY";
-})(InboxPlacementAnalyticsSeriesDtoBucketEnum || (exports.InboxPlacementAnalyticsSeriesDtoBucketEnum = InboxPlacementAnalyticsSeriesDtoBucketEnum = {}));
-/**
+})(InboxPlacementAnalyticsSeriesDtoBucketEnum || (exports.InboxPlacementAnalyticsSeriesDtoBucketEnum = InboxPlacementAnalyticsSeriesDtoBucketEnum = {})); /**
  * @export
  * @enum {string}
  */

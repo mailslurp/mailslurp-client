@@ -137,8 +137,7 @@ export interface CreateEmailWarmupProgramOptions {
 export enum CreateEmailWarmupProgramOptionsCustomerIntentEnum {
   NEW_SENDER_WARMUP = 'NEW_SENDER_WARMUP',
   EXISTING_SENDER_REPAIR = 'EXISTING_SENDER_REPAIR',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -147,8 +146,7 @@ export enum CreateEmailWarmupProgramOptionsSchedulePresetEnum {
   STANDARD = 'STANDARD',
   REPAIR = 'REPAIR',
   CUSTOM = 'CUSTOM',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

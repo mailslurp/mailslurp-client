@@ -26,8 +26,7 @@ var PlanSummaryDtoSubscriptionScheduleEnum;
 (function (PlanSummaryDtoSubscriptionScheduleEnum) {
     PlanSummaryDtoSubscriptionScheduleEnum["MONTHLY"] = "MONTHLY";
     PlanSummaryDtoSubscriptionScheduleEnum["YEARLY"] = "YEARLY";
-})(PlanSummaryDtoSubscriptionScheduleEnum || (exports.PlanSummaryDtoSubscriptionScheduleEnum = PlanSummaryDtoSubscriptionScheduleEnum = {}));
-/**
+})(PlanSummaryDtoSubscriptionScheduleEnum || (exports.PlanSummaryDtoSubscriptionScheduleEnum = PlanSummaryDtoSubscriptionScheduleEnum = {})); /**
  * @export
  * @enum {string}
  */

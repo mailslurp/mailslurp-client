@@ -24,13 +24,13 @@ function PlusAddressProjectionFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        id: json['id'],
+        createdAt: new Date(json['createdAt']),
         userId: json['userId'],
         inboxId: json['inboxId'],
-        createdAt: new Date(json['createdAt']),
         updatedAt: new Date(json['updatedAt']),
         plusAddress: json['plusAddress'],
         fullAddress: json['fullAddress'],
-        id: json['id'],
     };
 }
 function PlusAddressProjectionToJSON(value) {
@@ -41,12 +41,12 @@ function PlusAddressProjectionToJSON(value) {
         return null;
     }
     return {
+        id: value.id,
+        createdAt: value.createdAt.toISOString(),
         userId: value.userId,
         inboxId: value.inboxId,
-        createdAt: value.createdAt.toISOString(),
         updatedAt: value.updatedAt.toISOString(),
         plusAddress: value.plusAddress,
         fullAddress: value.fullAddress,
-        id: value.id,
     };
 }

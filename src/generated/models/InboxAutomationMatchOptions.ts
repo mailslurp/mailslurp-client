@@ -73,13 +73,17 @@ export function InboxAutomationMatchOptionsFromJSONTyped(
     matches: !exists(json, 'matches')
       ? undefined
       : json['matches'] === null
-      ? null
-      : (json['matches'] as Array<any>).map(InboxAutomationMatchOptionFromJSON),
+        ? null
+        : (json['matches'] as Array<any>).map(
+            InboxAutomationMatchOptionFromJSON
+          ),
     groups: !exists(json, 'groups')
       ? undefined
       : json['groups'] === null
-      ? null
-      : (json['groups'] as Array<any>).map(InboxAutomationMatchOptionsFromJSON),
+        ? null
+        : (json['groups'] as Array<any>).map(
+            InboxAutomationMatchOptionsFromJSON
+          ),
   };
 }
 
@@ -98,13 +102,13 @@ export function InboxAutomationMatchOptionsToJSON(
       value.matches === undefined
         ? undefined
         : value.matches === null
-        ? null
-        : (value.matches as Array<any>).map(InboxAutomationMatchOptionToJSON),
+          ? null
+          : (value.matches as Array<any>).map(InboxAutomationMatchOptionToJSON),
     groups:
       value.groups === undefined
         ? undefined
         : value.groups === null
-        ? null
-        : (value.groups as Array<any>).map(InboxAutomationMatchOptionsToJSON),
+          ? null
+          : (value.groups as Array<any>).map(InboxAutomationMatchOptionsToJSON),
   };
 }

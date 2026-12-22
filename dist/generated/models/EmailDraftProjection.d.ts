@@ -27,13 +27,7 @@ export interface EmailDraftProjection {
      * @type {string}
      * @memberof EmailDraftProjection
      */
-    userId: string;
-    /**
-     *
-     * @type {string}
-     * @memberof EmailDraftProjection
-     */
-    inboxId: string;
+    id: string;
     /**
      *
      * @type {EmailRecipients}
@@ -54,6 +48,30 @@ export interface EmailDraftProjection {
     subject?: string | null;
     /**
      *
+     * @type {Date}
+     * @memberof EmailDraftProjection
+     */
+    createdAt: Date;
+    /**
+     *
+     * @type {string}
+     * @memberof EmailDraftProjection
+     */
+    userId: string;
+    /**
+     *
+     * @type {string}
+     * @memberof EmailDraftProjection
+     */
+    inboxId: string;
+    /**
+     *
+     * @type {Array<string>}
+     * @memberof EmailDraftProjection
+     */
+    to?: Array<string> | null;
+    /**
+     *
      * @type {string}
      * @memberof EmailDraftProjection
      */
@@ -64,18 +82,6 @@ export interface EmailDraftProjection {
      * @memberof EmailDraftProjection
      */
     bodyExcerpt?: string | null;
-    /**
-     *
-     * @type {Array<string>}
-     * @memberof EmailDraftProjection
-     */
-    to?: Array<string> | null;
-    /**
-     *
-     * @type {Date}
-     * @memberof EmailDraftProjection
-     */
-    createdAt: Date;
     /**
      *
      * @type {Array<string>}
@@ -100,12 +106,6 @@ export interface EmailDraftProjection {
      * @memberof EmailDraftProjection
      */
     sender?: Sender | null;
-    /**
-     *
-     * @type {string}
-     * @memberof EmailDraftProjection
-     */
-    id: string;
 }
 export declare function EmailDraftProjectionFromJSON(json: any): EmailDraftProjection;
 export declare function EmailDraftProjectionFromJSONTyped(json: any, ignoreDiscriminator: boolean): EmailDraftProjection;

@@ -101,8 +101,7 @@ export interface DeliverabilityAnalyticsRunDto {
 export declare enum DeliverabilityAnalyticsRunDtoScopeEnum {
     INBOX = "INBOX",
     PHONE = "PHONE"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -114,8 +113,7 @@ export declare enum DeliverabilityAnalyticsRunDtoStatusEnum {
     STOPPED = "STOPPED",
     COMPLETE = "COMPLETE",
     FAILED = "FAILED"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

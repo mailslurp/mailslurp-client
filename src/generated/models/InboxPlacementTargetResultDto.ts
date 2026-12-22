@@ -109,8 +109,8 @@ export function InboxPlacementTargetResultDtoFromJSONTyped(
     receivedAt: !exists(json, 'receivedAt')
       ? undefined
       : json['receivedAt'] === null
-      ? null
-      : new Date(json['receivedAt']),
+        ? null
+        : new Date(json['receivedAt']),
     latencyMs: !exists(json, 'latencyMs') ? undefined : json['latencyMs'],
     evidence: json['evidence'],
   };
@@ -137,8 +137,8 @@ export function InboxPlacementTargetResultDtoToJSON(
       value.receivedAt === undefined
         ? undefined
         : value.receivedAt === null
-        ? null
-        : value.receivedAt.toISOString(),
+          ? null
+          : value.receivedAt.toISOString(),
     latencyMs: value.latencyMs,
     evidence: value.evidence,
   };

@@ -34,13 +34,13 @@ function PhoneMessageThreadItemProjectionFromJSONTyped(json, ignoreDiscriminator
         return json;
     }
     return {
-        fromPhoneNumber: json['fromPhoneNumber'],
         toPhoneNumber: json['toPhoneNumber'],
+        fromPhoneNumber: json['fromPhoneNumber'],
         body: json['body'],
-        created: new Date(json['created']),
-        phoneNumberId: json['phoneNumberId'],
-        messageDirection: json['messageDirection'],
         id: json['id'],
+        phoneNumberId: json['phoneNumberId'],
+        created: new Date(json['created']),
+        messageDirection: json['messageDirection'],
     };
 }
 function PhoneMessageThreadItemProjectionToJSON(value) {
@@ -51,12 +51,12 @@ function PhoneMessageThreadItemProjectionToJSON(value) {
         return null;
     }
     return {
-        fromPhoneNumber: value.fromPhoneNumber,
         toPhoneNumber: value.toPhoneNumber,
+        fromPhoneNumber: value.fromPhoneNumber,
         body: value.body,
-        created: value.created.toISOString(),
-        phoneNumberId: value.phoneNumberId,
-        messageDirection: value.messageDirection,
         id: value.id,
+        phoneNumberId: value.phoneNumberId,
+        created: value.created.toISOString(),
+        messageDirection: value.messageDirection,
     };
 }

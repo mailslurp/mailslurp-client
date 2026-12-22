@@ -263,8 +263,7 @@ export interface EmailWarmupProgramDto {
 export enum EmailWarmupProgramDtoCustomerIntentEnum {
   NEW_SENDER_WARMUP = 'NEW_SENDER_WARMUP',
   EXISTING_SENDER_REPAIR = 'EXISTING_SENDER_REPAIR',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -272,16 +271,14 @@ export enum EmailWarmupProgramDtoExecutionPolicyEnum {
   LOW_VOLUME_MAILBOX_RAMP = 'LOW_VOLUME_MAILBOX_RAMP',
   HIGH_VOLUME_INFRASTRUCTURE_RAMP = 'HIGH_VOLUME_INFRASTRUCTURE_RAMP',
   ASSISTED_CAMPAIGN_RAMP = 'ASSISTED_CAMPAIGN_RAMP',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
 export enum EmailWarmupProgramDtoProgramModeEnum {
   ASSISTED = 'ASSISTED',
   NATIVE_SEND = 'NATIVE_SEND',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -299,8 +296,7 @@ export enum EmailWarmupProgramDtoStatusEnum {
   COMPLETED = 'COMPLETED',
   MONITORING = 'MONITORING',
   STOPPED = 'STOPPED',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -315,8 +311,7 @@ export enum EmailWarmupProgramDtoBlockersEnum {
   PREMIUM_COVERAGE_REQUIRED = 'PREMIUM_COVERAGE_REQUIRED',
   EXECUTION_DISABLED = 'EXECUTION_DISABLED',
   BILLING_NOT_READY = 'BILLING_NOT_READY',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -325,8 +320,7 @@ export enum EmailWarmupProgramDtoSchedulePresetEnum {
   STANDARD = 'STANDARD',
   REPAIR = 'REPAIR',
   CUSTOM = 'CUSTOM',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -335,8 +329,7 @@ export enum EmailWarmupProgramDtoRequestedCoverageEnum {
   CONTROLLED = 'CONTROLLED',
   CORE = 'CORE',
   EXPANDED = 'EXPANDED',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -345,8 +338,7 @@ export enum EmailWarmupProgramDtoResolvedCoverageEnum {
   CONTROLLED = 'CONTROLLED',
   CORE = 'CORE',
   EXPANDED = 'EXPANDED',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -354,8 +346,7 @@ export enum EmailWarmupProgramDtoBaselineSourceEnum {
   SUPPLIED = 'SUPPLIED',
   PROGRAM_CHECKPOINT = 'PROGRAM_CHECKPOINT',
   NONE = 'NONE',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -417,18 +408,18 @@ export function EmailWarmupProgramDtoFromJSONTyped(
     nextActionAt: !exists(json, 'nextActionAt')
       ? undefined
       : json['nextActionAt'] === null
-      ? null
-      : new Date(json['nextActionAt']),
+        ? null
+        : new Date(json['nextActionAt']),
     startedAt: !exists(json, 'startedAt')
       ? undefined
       : json['startedAt'] === null
-      ? null
-      : new Date(json['startedAt']),
+        ? null
+        : new Date(json['startedAt']),
     completedAt: !exists(json, 'completedAt')
       ? undefined
       : json['completedAt'] === null
-      ? null
-      : new Date(json['completedAt']),
+        ? null
+        : new Date(json['completedAt']),
     completionCode: !exists(json, 'completionCode')
       ? undefined
       : json['completionCode'],
@@ -484,20 +475,20 @@ export function EmailWarmupProgramDtoToJSON(
       value.nextActionAt === undefined
         ? undefined
         : value.nextActionAt === null
-        ? null
-        : value.nextActionAt.toISOString(),
+          ? null
+          : value.nextActionAt.toISOString(),
     startedAt:
       value.startedAt === undefined
         ? undefined
         : value.startedAt === null
-        ? null
-        : value.startedAt.toISOString(),
+          ? null
+          : value.startedAt.toISOString(),
     completedAt:
       value.completedAt === undefined
         ? undefined
         : value.completedAt === null
-        ? null
-        : value.completedAt.toISOString(),
+          ? null
+          : value.completedAt.toISOString(),
     completionCode: value.completionCode,
     version: value.version,
     createdAt: value.createdAt.toISOString(),

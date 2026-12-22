@@ -9,7 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { CreateDevicePreviewQaOptions } from './';
+import { CreateDevicePreviewQaOptions, DevicePreviewCaptureOptions } from './';
 /**
  *
  * @export
@@ -34,6 +34,18 @@ export interface CreateDevicePreviewOptions {
      * @memberof CreateDevicePreviewOptions
      */
     qa?: CreateDevicePreviewQaOptions | null;
+    /**
+     * Optional folder for organizing the render. Missing folders leave the render unfiled.
+     * @type {string}
+     * @memberof CreateDevicePreviewOptions
+     */
+    folderId?: string | null;
+    /**
+     *
+     * @type {DevicePreviewCaptureOptions}
+     * @memberof CreateDevicePreviewOptions
+     */
+    capture?: DevicePreviewCaptureOptions | null;
 }
 export declare function CreateDevicePreviewOptionsFromJSON(json: any): CreateDevicePreviewOptions;
 export declare function CreateDevicePreviewOptionsFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateDevicePreviewOptions;

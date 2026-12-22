@@ -164,8 +164,7 @@ export enum AgentActivityDtoAgentRoleEnum {
   INBOX_MANAGER = 'AGENT_INBOX_MANAGER',
   SUPPORT = 'AGENT_SUPPORT',
   TOTP_MANAGER = 'AGENT_TOTP_MANAGER',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -202,8 +201,7 @@ export enum AgentActivityDtoEventTypeEnum {
   REQUEST_SMS_CONVERSATION_HANDOFF = 'REQUEST_SMS_CONVERSATION_HANDOFF',
   SEND_SMS = 'SEND_SMS',
   REPLY_SMS = 'REPLY_SMS',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

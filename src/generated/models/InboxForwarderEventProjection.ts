@@ -24,7 +24,31 @@ export interface InboxForwarderEventProjection {
    * @type {string}
    * @memberof InboxForwarderEventProjection
    */
+  message?: string | null;
+  /**
+   *
+   * @type {string}
+   * @memberof InboxForwarderEventProjection
+   */
+  id?: string | null;
+  /**
+   *
+   * @type {string}
+   * @memberof InboxForwarderEventProjection
+   */
   status?: InboxForwarderEventProjectionStatusEnum;
+  /**
+   *
+   * @type {string}
+   * @memberof InboxForwarderEventProjection
+   */
+  emailId?: string | null;
+  /**
+   *
+   * @type {Date}
+   * @memberof InboxForwarderEventProjection
+   */
+  createdAt: Date;
   /**
    *
    * @type {string}
@@ -39,18 +63,6 @@ export interface InboxForwarderEventProjection {
   inboxId?: string | null;
   /**
    *
-   * @type {Date}
-   * @memberof InboxForwarderEventProjection
-   */
-  createdAt: Date;
-  /**
-   *
-   * @type {string}
-   * @memberof InboxForwarderEventProjection
-   */
-  emailId?: string | null;
-  /**
-   *
    * @type {string}
    * @memberof InboxForwarderEventProjection
    */
@@ -61,18 +73,6 @@ export interface InboxForwarderEventProjection {
    * @memberof InboxForwarderEventProjection
    */
   forwarderId?: string | null;
-  /**
-   *
-   * @type {string}
-   * @memberof InboxForwarderEventProjection
-   */
-  message?: string | null;
-  /**
-   *
-   * @type {string}
-   * @memberof InboxForwarderEventProjection
-   */
-  id?: string | null;
 }
 
 /**
@@ -98,15 +98,15 @@ export function InboxForwarderEventProjectionFromJSONTyped(
     return json;
   }
   return {
-    status: !exists(json, 'status') ? undefined : json['status'],
-    userId: !exists(json, 'userId') ? undefined : json['userId'],
-    inboxId: !exists(json, 'inboxId') ? undefined : json['inboxId'],
-    createdAt: new Date(json['createdAt']),
-    emailId: !exists(json, 'emailId') ? undefined : json['emailId'],
-    sentId: !exists(json, 'sentId') ? undefined : json['sentId'],
-    forwarderId: !exists(json, 'forwarderId') ? undefined : json['forwarderId'],
     message: !exists(json, 'message') ? undefined : json['message'],
     id: !exists(json, 'id') ? undefined : json['id'],
+    status: !exists(json, 'status') ? undefined : json['status'],
+    emailId: !exists(json, 'emailId') ? undefined : json['emailId'],
+    createdAt: new Date(json['createdAt']),
+    userId: !exists(json, 'userId') ? undefined : json['userId'],
+    inboxId: !exists(json, 'inboxId') ? undefined : json['inboxId'],
+    sentId: !exists(json, 'sentId') ? undefined : json['sentId'],
+    forwarderId: !exists(json, 'forwarderId') ? undefined : json['forwarderId'],
   };
 }
 
@@ -120,14 +120,14 @@ export function InboxForwarderEventProjectionToJSON(
     return null;
   }
   return {
-    status: value.status,
-    userId: value.userId,
-    inboxId: value.inboxId,
-    createdAt: value.createdAt.toISOString(),
-    emailId: value.emailId,
-    sentId: value.sentId,
-    forwarderId: value.forwarderId,
     message: value.message,
     id: value.id,
+    status: value.status,
+    emailId: value.emailId,
+    createdAt: value.createdAt.toISOString(),
+    userId: value.userId,
+    inboxId: value.inboxId,
+    sentId: value.sentId,
+    forwarderId: value.forwarderId,
   };
 }

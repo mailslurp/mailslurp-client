@@ -25,11 +25,11 @@ function ImapEmailProjectionFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        id: json['id'],
         read: !(0, runtime_1.exists)(json, 'read') ? undefined : json['read'],
         createdAt: new Date(json['createdAt']),
         uid: json['uid'],
         seqNum: json['seqNum'],
-        id: json['id'],
     };
 }
 function ImapEmailProjectionToJSON(value) {
@@ -40,10 +40,10 @@ function ImapEmailProjectionToJSON(value) {
         return null;
     }
     return {
+        id: value.id,
         read: value.read,
         createdAt: value.createdAt.toISOString(),
         uid: value.uid,
         seqNum: value.seqNum,
-        id: value.id,
     };
 }

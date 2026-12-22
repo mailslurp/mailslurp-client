@@ -47,8 +47,7 @@ export declare enum AIMappingMatchOptionFieldEnum {
     HEADERS = "HEADERS",
     FILENAME = "FILENAME",
     SMS = "SMS"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

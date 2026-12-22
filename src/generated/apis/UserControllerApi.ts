@@ -35,9 +35,6 @@ import {
   InboxRetentionPolicyRunDto,
   InboxRetentionPolicyRunDtoFromJSON,
   InboxRetentionPolicyRunDtoToJSON,
-  JsonNode,
-  JsonNodeFromJSON,
-  JsonNodeToJSON,
   PageEntityAutomationItems,
   PageEntityAutomationItemsFromJSON,
   PageEntityAutomationItemsToJSON,
@@ -123,7 +120,7 @@ export interface GetInboxRetentionPolicyRunsRequest {
 
 export interface GetJsonPropertyAsStringRequest {
   property: string;
-  jsonNode: JsonNode;
+  body: object;
 }
 
 export interface GetUserStorageInsightsRequest {
@@ -389,9 +386,8 @@ export class UserControllerApi extends runtime.BaseAPI {
   async deleteInboxRetentionPolicyForAccount(
     initOverrides?: RequestInit
   ): Promise<EmptyResponseDto> {
-    const response = await this.deleteInboxRetentionPolicyForAccountRaw(
-      initOverrides
-    );
+    const response =
+      await this.deleteInboxRetentionPolicyForAccountRaw(initOverrides);
     return await response.value();
   }
 
@@ -719,9 +715,8 @@ export class UserControllerApi extends runtime.BaseAPI {
   async getInboxRetentionPolicyForAccount(
     initOverrides?: RequestInit
   ): Promise<InboxRetentionPolicyOptionalDto> {
-    const response = await this.getInboxRetentionPolicyForAccountRaw(
-      initOverrides
-    );
+    const response =
+      await this.getInboxRetentionPolicyForAccountRaw(initOverrides);
     return await response.value();
   }
 
@@ -856,12 +851,12 @@ export class UserControllerApi extends runtime.BaseAPI {
     }
 
     if (
-      requestParameters.jsonNode === null ||
-      requestParameters.jsonNode === undefined
+      requestParameters.body === null ||
+      requestParameters.body === undefined
     ) {
       throw new runtime.RequiredError(
-        'jsonNode',
-        'Required parameter requestParameters.jsonNode was null or undefined when calling getJsonPropertyAsString.'
+        'body',
+        'Required parameter requestParameters.body was null or undefined when calling getJsonPropertyAsString.'
       );
     }
 
@@ -885,7 +880,7 @@ export class UserControllerApi extends runtime.BaseAPI {
         method: 'POST',
         headers: headerParameters,
         query: queryParameters,
-        body: JsonNodeToJSON(requestParameters.jsonNode),
+        body: requestParameters.body as any,
       },
       initOverrides
     );

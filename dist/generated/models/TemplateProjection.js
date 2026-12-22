@@ -24,11 +24,11 @@ function TemplateProjectionFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        createdAt: new Date(json['createdAt']),
-        updatedAt: new Date(json['updatedAt']),
-        variables: json['variables'],
         name: json['name'],
         id: json['id'],
+        variables: json['variables'],
+        createdAt: new Date(json['createdAt']),
+        updatedAt: new Date(json['updatedAt']),
     };
 }
 function TemplateProjectionToJSON(value) {
@@ -39,10 +39,10 @@ function TemplateProjectionToJSON(value) {
         return null;
     }
     return {
-        createdAt: value.createdAt.toISOString(),
-        updatedAt: value.updatedAt.toISOString(),
-        variables: value.variables,
         name: value.name,
         id: value.id,
+        variables: value.variables,
+        createdAt: value.createdAt.toISOString(),
+        updatedAt: value.updatedAt.toISOString(),
     };
 }

@@ -25,10 +25,10 @@ function GroupProjectionFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        description: !(0, runtime_1.exists)(json, 'description') ? undefined : json['description'],
-        createdAt: new Date(json['createdAt']),
         name: json['name'],
         id: json['id'],
+        description: !(0, runtime_1.exists)(json, 'description') ? undefined : json['description'],
+        createdAt: new Date(json['createdAt']),
     };
 }
 function GroupProjectionToJSON(value) {
@@ -39,9 +39,9 @@ function GroupProjectionToJSON(value) {
         return null;
     }
     return {
-        description: value.description,
-        createdAt: value.createdAt.toISOString(),
         name: value.name,
         id: value.id,
+        description: value.description,
+        createdAt: value.createdAt.toISOString(),
     };
 }

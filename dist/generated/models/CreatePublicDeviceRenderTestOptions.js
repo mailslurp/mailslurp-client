@@ -26,6 +26,7 @@ var CreatePublicDeviceRenderTestOptionsPreviewModeEnum;
 (function (CreatePublicDeviceRenderTestOptionsPreviewModeEnum) {
     CreatePublicDeviceRenderTestOptionsPreviewModeEnum["DEVICE_RENDER"] = "DEVICE_RENDER";
     CreatePublicDeviceRenderTestOptionsPreviewModeEnum["LIGHT_DARK"] = "LIGHT_DARK";
+    CreatePublicDeviceRenderTestOptionsPreviewModeEnum["INBOX_LIST"] = "INBOX_LIST";
 })(CreatePublicDeviceRenderTestOptionsPreviewModeEnum || (exports.CreatePublicDeviceRenderTestOptionsPreviewModeEnum = CreatePublicDeviceRenderTestOptionsPreviewModeEnum = {}));
 function CreatePublicDeviceRenderTestOptionsFromJSON(json) {
     return CreatePublicDeviceRenderTestOptionsFromJSONTyped(json, false);

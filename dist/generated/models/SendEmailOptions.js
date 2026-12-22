@@ -26,8 +26,7 @@ var _1 = require("./");
 var SendEmailOptionsSendStrategyEnum;
 (function (SendEmailOptionsSendStrategyEnum) {
     SendEmailOptionsSendStrategyEnum["SINGLE_MESSAGE"] = "SINGLE_MESSAGE";
-})(SendEmailOptionsSendStrategyEnum || (exports.SendEmailOptionsSendStrategyEnum = SendEmailOptionsSendStrategyEnum = {}));
-/**
+})(SendEmailOptionsSendStrategyEnum || (exports.SendEmailOptionsSendStrategyEnum = SendEmailOptionsSendStrategyEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -91,6 +90,7 @@ function SendEmailOptionsFromJSONTyped(json, ignoreDiscriminator) {
                 ? null
                 : json['bodyParts'].map(_1.SendEmailBodyPartFromJSON),
         inboxId: !(0, runtime_1.exists)(json, 'inboxId') ? undefined : json['inboxId'],
+        hTML: !(0, runtime_1.exists)(json, 'HTML') ? undefined : json['HTML'],
     };
 }
 function SendEmailOptionsToJSON(value) {
@@ -131,5 +131,6 @@ function SendEmailOptionsToJSON(value) {
                 ? null
                 : value.bodyParts.map(_1.SendEmailBodyPartToJSON),
         inboxId: value.inboxId,
+        HTML: value.hTML,
     };
 }

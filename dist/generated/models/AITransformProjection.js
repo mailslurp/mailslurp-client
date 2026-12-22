@@ -26,6 +26,8 @@ function AITransformProjectionFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        name: !(0, runtime_1.exists)(json, 'name') ? undefined : json['name'],
+        id: json['id'],
         createdAt: new Date(json['createdAt']),
         instructions: !(0, runtime_1.exists)(json, 'instructions')
             ? undefined
@@ -34,8 +36,6 @@ function AITransformProjectionFromJSONTyped(json, ignoreDiscriminator) {
             ? undefined
             : (0, _1.StructuredOutputSchemaFromJSON)(json['outputSchema']),
         conditions: !(0, runtime_1.exists)(json, 'conditions') ? undefined : json['conditions'],
-        name: !(0, runtime_1.exists)(json, 'name') ? undefined : json['name'],
-        id: json['id'],
     };
 }
 function AITransformProjectionToJSON(value) {
@@ -46,11 +46,11 @@ function AITransformProjectionToJSON(value) {
         return null;
     }
     return {
+        name: value.name,
+        id: value.id,
         createdAt: value.createdAt.toISOString(),
         instructions: value.instructions,
         outputSchema: (0, _1.StructuredOutputSchemaToJSON)(value.outputSchema),
         conditions: value.conditions,
-        name: value.name,
-        id: value.id,
     };
 }

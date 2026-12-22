@@ -52,8 +52,7 @@ var SendingConnectionProviderDtoProviderPresetEnum;
     SendingConnectionProviderDtoProviderPresetEnum["MAILERSEND"] = "MAILERSEND";
     SendingConnectionProviderDtoProviderPresetEnum["MANDRILL"] = "MANDRILL";
     SendingConnectionProviderDtoProviderPresetEnum["ELASTIC_EMAIL"] = "ELASTIC_EMAIL";
-})(SendingConnectionProviderDtoProviderPresetEnum || (exports.SendingConnectionProviderDtoProviderPresetEnum = SendingConnectionProviderDtoProviderPresetEnum = {}));
-/**
+})(SendingConnectionProviderDtoProviderPresetEnum || (exports.SendingConnectionProviderDtoProviderPresetEnum = SendingConnectionProviderDtoProviderPresetEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -65,8 +64,7 @@ var SendingConnectionProviderDtoProviderEnum;
     SendingConnectionProviderDtoProviderEnum["RESEND"] = "RESEND";
     SendingConnectionProviderDtoProviderEnum["MAILGUN"] = "MAILGUN";
     SendingConnectionProviderDtoProviderEnum["POSTMARK"] = "POSTMARK";
-})(SendingConnectionProviderDtoProviderEnum || (exports.SendingConnectionProviderDtoProviderEnum = SendingConnectionProviderDtoProviderEnum = {}));
-/**
+})(SendingConnectionProviderDtoProviderEnum || (exports.SendingConnectionProviderDtoProviderEnum = SendingConnectionProviderDtoProviderEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -75,8 +73,7 @@ var SendingConnectionProviderDtoCategoryEnum;
     SendingConnectionProviderDtoCategoryEnum["CUSTOM"] = "CUSTOM";
     SendingConnectionProviderDtoCategoryEnum["MAILBOX"] = "MAILBOX";
     SendingConnectionProviderDtoCategoryEnum["TRANSACTIONAL"] = "TRANSACTIONAL";
-})(SendingConnectionProviderDtoCategoryEnum || (exports.SendingConnectionProviderDtoCategoryEnum = SendingConnectionProviderDtoCategoryEnum = {}));
-/**
+})(SendingConnectionProviderDtoCategoryEnum || (exports.SendingConnectionProviderDtoCategoryEnum = SendingConnectionProviderDtoCategoryEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -84,8 +81,7 @@ var SendingConnectionProviderDtoAvailabilityEnum;
 (function (SendingConnectionProviderDtoAvailabilityEnum) {
     SendingConnectionProviderDtoAvailabilityEnum["AVAILABLE"] = "AVAILABLE";
     SendingConnectionProviderDtoAvailabilityEnum["PLANNED"] = "PLANNED";
-})(SendingConnectionProviderDtoAvailabilityEnum || (exports.SendingConnectionProviderDtoAvailabilityEnum = SendingConnectionProviderDtoAvailabilityEnum = {}));
-/**
+})(SendingConnectionProviderDtoAvailabilityEnum || (exports.SendingConnectionProviderDtoAvailabilityEnum = SendingConnectionProviderDtoAvailabilityEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -96,8 +92,7 @@ var SendingConnectionProviderDtoSetupTypeEnum;
     SendingConnectionProviderDtoSetupTypeEnum["AWS_CREDENTIALS"] = "AWS_CREDENTIALS";
     SendingConnectionProviderDtoSetupTypeEnum["OAUTH"] = "OAUTH";
     SendingConnectionProviderDtoSetupTypeEnum["UNAVAILABLE"] = "UNAVAILABLE";
-})(SendingConnectionProviderDtoSetupTypeEnum || (exports.SendingConnectionProviderDtoSetupTypeEnum = SendingConnectionProviderDtoSetupTypeEnum = {}));
-/**
+})(SendingConnectionProviderDtoSetupTypeEnum || (exports.SendingConnectionProviderDtoSetupTypeEnum = SendingConnectionProviderDtoSetupTypeEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -105,8 +100,7 @@ var SendingConnectionProviderDtoSupportedApiRegionsEnum;
 (function (SendingConnectionProviderDtoSupportedApiRegionsEnum) {
     SendingConnectionProviderDtoSupportedApiRegionsEnum["US"] = "US";
     SendingConnectionProviderDtoSupportedApiRegionsEnum["EU"] = "EU";
-})(SendingConnectionProviderDtoSupportedApiRegionsEnum || (exports.SendingConnectionProviderDtoSupportedApiRegionsEnum = SendingConnectionProviderDtoSupportedApiRegionsEnum = {}));
-/**
+})(SendingConnectionProviderDtoSupportedApiRegionsEnum || (exports.SendingConnectionProviderDtoSupportedApiRegionsEnum = SendingConnectionProviderDtoSupportedApiRegionsEnum = {})); /**
  * @export
  * @enum {string}
  */

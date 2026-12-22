@@ -132,8 +132,7 @@ export enum AgentConversationHandoffDtoPriorityEnum {
   NORMAL = 'NORMAL',
   HIGH = 'HIGH',
   URGENT = 'URGENT',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -184,8 +183,8 @@ export function AgentConversationHandoffDtoFromJSONTyped(
     completedAt: !exists(json, 'completedAt')
       ? undefined
       : json['completedAt'] === null
-      ? null
-      : new Date(json['completedAt']),
+        ? null
+        : new Date(json['completedAt']),
     sourceSmsId: !exists(json, 'sourceSmsId') ? undefined : json['sourceSmsId'],
     conversationVersion: !exists(json, 'conversationVersion')
       ? undefined
@@ -221,8 +220,8 @@ export function AgentConversationHandoffDtoToJSON(
       value.completedAt === undefined
         ? undefined
         : value.completedAt === null
-        ? null
-        : value.completedAt.toISOString(),
+          ? null
+          : value.completedAt.toISOString(),
     sourceSmsId: value.sourceSmsId,
     conversationVersion: value.conversationVersion,
   };

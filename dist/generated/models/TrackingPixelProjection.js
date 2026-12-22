@@ -25,10 +25,12 @@ function TrackingPixelProjectionFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        userId: json['userId'],
-        inboxId: !(0, runtime_1.exists)(json, 'inboxId') ? undefined : json['inboxId'],
+        name: !(0, runtime_1.exists)(json, 'name') ? undefined : json['name'],
+        id: json['id'],
         createdAt: new Date(json['createdAt']),
         recipient: !(0, runtime_1.exists)(json, 'recipient') ? undefined : json['recipient'],
+        userId: json['userId'],
+        inboxId: !(0, runtime_1.exists)(json, 'inboxId') ? undefined : json['inboxId'],
         sentEmailId: !(0, runtime_1.exists)(json, 'sentEmailId') ? undefined : json['sentEmailId'],
         seen: json['seen'],
         seenAt: !(0, runtime_1.exists)(json, 'seenAt')
@@ -36,8 +38,6 @@ function TrackingPixelProjectionFromJSONTyped(json, ignoreDiscriminator) {
             : json['seenAt'] === null
                 ? null
                 : new Date(json['seenAt']),
-        name: !(0, runtime_1.exists)(json, 'name') ? undefined : json['name'],
-        id: json['id'],
     };
 }
 function TrackingPixelProjectionToJSON(value) {
@@ -48,10 +48,12 @@ function TrackingPixelProjectionToJSON(value) {
         return null;
     }
     return {
-        userId: value.userId,
-        inboxId: value.inboxId,
+        name: value.name,
+        id: value.id,
         createdAt: value.createdAt.toISOString(),
         recipient: value.recipient,
+        userId: value.userId,
+        inboxId: value.inboxId,
         sentEmailId: value.sentEmailId,
         seen: value.seen,
         seenAt: value.seenAt === undefined
@@ -59,7 +61,5 @@ function TrackingPixelProjectionToJSON(value) {
             : value.seenAt === null
                 ? null
                 : value.seenAt.toISOString(),
-        name: value.name,
-        id: value.id,
     };
 }

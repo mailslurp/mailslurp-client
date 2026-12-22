@@ -21,16 +21,16 @@ import { exists, mapValues } from '../runtime';
 export interface ListUnsubscribeRecipientProjection {
   /**
    *
+   * @type {string}
+   * @memberof ListUnsubscribeRecipientProjection
+   */
+  id: string;
+  /**
+   *
    * @type {Date}
    * @memberof ListUnsubscribeRecipientProjection
    */
   createdAt: Date;
-  /**
-   *
-   * @type {string}
-   * @memberof ListUnsubscribeRecipientProjection
-   */
-  emailAddress: string;
   /**
    *
    * @type {string}
@@ -42,7 +42,7 @@ export interface ListUnsubscribeRecipientProjection {
    * @type {string}
    * @memberof ListUnsubscribeRecipientProjection
    */
-  id: string;
+  emailAddress: string;
 }
 
 export function ListUnsubscribeRecipientProjectionFromJSON(
@@ -59,10 +59,10 @@ export function ListUnsubscribeRecipientProjectionFromJSONTyped(
     return json;
   }
   return {
-    createdAt: new Date(json['createdAt']),
-    emailAddress: json['emailAddress'],
-    domainId: !exists(json, 'domainId') ? undefined : json['domainId'],
     id: json['id'],
+    createdAt: new Date(json['createdAt']),
+    domainId: !exists(json, 'domainId') ? undefined : json['domainId'],
+    emailAddress: json['emailAddress'],
   };
 }
 
@@ -76,9 +76,9 @@ export function ListUnsubscribeRecipientProjectionToJSON(
     return null;
   }
   return {
-    createdAt: value.createdAt.toISOString(),
-    emailAddress: value.emailAddress,
-    domainId: value.domainId,
     id: value.id,
+    createdAt: value.createdAt.toISOString(),
+    domainId: value.domainId,
+    emailAddress: value.emailAddress,
   };
 }

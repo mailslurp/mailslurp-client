@@ -30,6 +30,18 @@ export interface SentSmsProjection {
    * @type {string}
    * @memberof SentSmsProjection
    */
+  id: string;
+  /**
+   *
+   * @type {Date}
+   * @memberof SentSmsProjection
+   */
+  createdAt: Date;
+  /**
+   *
+   * @type {string}
+   * @memberof SentSmsProjection
+   */
   userId: string;
   /**
    *
@@ -37,12 +49,6 @@ export interface SentSmsProjection {
    * @memberof SentSmsProjection
    */
   phoneNumber: string;
-  /**
-   *
-   * @type {Date}
-   * @memberof SentSmsProjection
-   */
-  createdAt: Date;
   /**
    *
    * @type {string}
@@ -61,12 +67,6 @@ export interface SentSmsProjection {
    * @memberof SentSmsProjection
    */
   replyToId?: string | null;
-  /**
-   *
-   * @type {string}
-   * @memberof SentSmsProjection
-   */
-  id: string;
 }
 
 export function SentSmsProjectionFromJSON(json: any): SentSmsProjection {
@@ -82,13 +82,13 @@ export function SentSmsProjectionFromJSONTyped(
   }
   return {
     body: json['body'],
+    id: json['id'],
+    createdAt: new Date(json['createdAt']),
     userId: json['userId'],
     phoneNumber: json['phoneNumber'],
-    createdAt: new Date(json['createdAt']),
     fromNumber: json['fromNumber'],
     toNumber: json['toNumber'],
     replyToId: !exists(json, 'replyToId') ? undefined : json['replyToId'],
-    id: json['id'],
   };
 }
 
@@ -101,12 +101,12 @@ export function SentSmsProjectionToJSON(value?: SentSmsProjection | null): any {
   }
   return {
     body: value.body,
+    id: value.id,
+    createdAt: value.createdAt.toISOString(),
     userId: value.userId,
     phoneNumber: value.phoneNumber,
-    createdAt: value.createdAt.toISOString(),
     fromNumber: value.fromNumber,
     toNumber: value.toNumber,
     replyToId: value.replyToId,
-    id: value.id,
   };
 }

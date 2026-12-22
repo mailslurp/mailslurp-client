@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import { CreateDomainOptions, DomainDto, DomainGroupsDto, DomainHealthEventDto, DomainIssuesDto, DomainPreview, DomainRegionGroupsDto, InboxDto, UpdateDomainOptions } from '../models';
+import { CreateDomainOptions, DomainDto, DomainGroupsDto, DomainHealthEventDto, DomainInformation, DomainIssuesDto, DomainPreview, DomainRegionGroupsDto, InboxDto, UpdateDomainOptions } from '../models';
 export interface AddDomainWildcardCatchAllRequest {
     id: string;
 }
@@ -97,6 +97,16 @@ export declare class DomainControllerApi extends runtime.BaseAPI {
      * Get all usable domains
      */
     getAvailableDomains(requestParameters: GetAvailableDomainsRequest, initOverrides?: RequestInit): Promise<DomainGroupsDto>;
+    /**
+     * Pass the returned domainName and SMTP_INBOX to createInboxWithOptions. Add a RECEIVING_EMAILS bounce simulation ruleset and send from an external provider. These inboxes cannot send. Returns 404 when unavailable.
+     * Get a receive-only domain for SMTP bounce simulation
+     */
+    getBounceSimulationDomainRaw(initOverrides?: RequestInit): Promise<runtime.ApiResponse<DomainInformation>>;
+    /**
+     * Pass the returned domainName and SMTP_INBOX to createInboxWithOptions. Add a RECEIVING_EMAILS bounce simulation ruleset and send from an external provider. These inboxes cannot send. Returns 404 when unavailable.
+     * Get a receive-only domain for SMTP bounce simulation
+     */
+    getBounceSimulationDomain(initOverrides?: RequestInit): Promise<DomainInformation>;
     /**
      * Returns domain verification status and tokens for a given domain
      * Get a domain

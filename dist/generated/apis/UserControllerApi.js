@@ -776,9 +776,9 @@ var UserControllerApi = /** @class */ (function (_super) {
                             requestParameters.property === undefined) {
                             throw new runtime.RequiredError('property', 'Required parameter requestParameters.property was null or undefined when calling getJsonPropertyAsString.');
                         }
-                        if (requestParameters.jsonNode === null ||
-                            requestParameters.jsonNode === undefined) {
-                            throw new runtime.RequiredError('jsonNode', 'Required parameter requestParameters.jsonNode was null or undefined when calling getJsonPropertyAsString.');
+                        if (requestParameters.body === null ||
+                            requestParameters.body === undefined) {
+                            throw new runtime.RequiredError('body', 'Required parameter requestParameters.body was null or undefined when calling getJsonPropertyAsString.');
                         }
                         queryParameters = {};
                         if (requestParameters.property !== undefined) {
@@ -794,7 +794,7 @@ var UserControllerApi = /** @class */ (function (_super) {
                                 method: 'POST',
                                 headers: headerParameters,
                                 query: queryParameters,
-                                body: (0, models_1.JsonNodeToJSON)(requestParameters.jsonNode),
+                                body: requestParameters.body,
                             }, initOverrides)];
                     case 1:
                         response = _a.sent();

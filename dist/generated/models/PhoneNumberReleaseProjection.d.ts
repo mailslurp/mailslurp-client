@@ -20,7 +20,13 @@ export interface PhoneNumberReleaseProjection {
      * @type {string}
      * @memberof PhoneNumberReleaseProjection
      */
-    userId: string;
+    name?: string | null;
+    /**
+     *
+     * @type {string}
+     * @memberof PhoneNumberReleaseProjection
+     */
+    id: string;
     /**
      *
      * @type {string}
@@ -41,12 +47,6 @@ export interface PhoneNumberReleaseProjection {
     phoneCountry: PhoneNumberReleaseProjectionPhoneCountryEnum;
     /**
      *
-     * @type {string}
-     * @memberof PhoneNumberReleaseProjection
-     */
-    phoneNumber?: string | null;
-    /**
-     *
      * @type {Date}
      * @memberof PhoneNumberReleaseProjection
      */
@@ -56,13 +56,13 @@ export interface PhoneNumberReleaseProjection {
      * @type {string}
      * @memberof PhoneNumberReleaseProjection
      */
-    name?: string | null;
+    userId: string;
     /**
      *
      * @type {string}
      * @memberof PhoneNumberReleaseProjection
      */
-    id: string;
+    phoneNumber?: string | null;
 }
 /**
  * @export
@@ -71,8 +71,7 @@ export interface PhoneNumberReleaseProjection {
 export declare enum PhoneNumberReleaseProjectionSubscriptionScheduleEnum {
     MONTHLY = "MONTHLY",
     YEARLY = "YEARLY"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -87,8 +86,7 @@ export declare enum PhoneNumberReleaseProjectionPlanCurrencyEnum {
     CNY = "CNY",
     INR = "INR",
     NZD = "NZD"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

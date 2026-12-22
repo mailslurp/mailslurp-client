@@ -131,8 +131,7 @@ export interface InboxDto {
 export declare enum InboxDtoInboxTypeEnum {
     HTTP_INBOX = "HTTP_INBOX",
     SMTP_INBOX = "SMTP_INBOX"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -145,8 +144,7 @@ export declare enum InboxDtoFunctionsAsEnum {
     GUIDED_TOUR = "GUIDED_TOUR",
     GUEST = "GUEST",
     OAUTH_CONNECTION_GMAIL = "OAUTH_CONNECTION_GMAIL"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

@@ -105,16 +105,14 @@ export declare enum AutomatedInboxPlacementConnectionDtoProviderEnum {
     RESEND = "RESEND",
     MAILGUN = "MAILGUN",
     POSTMARK = "POSTMARK"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
 export declare enum AutomatedInboxPlacementConnectionDtoSmtpSecurityEnum {
     START_TLS = "START_TLS",
     TLS = "TLS"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

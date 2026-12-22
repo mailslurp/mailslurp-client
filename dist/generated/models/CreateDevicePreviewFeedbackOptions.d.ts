@@ -111,8 +111,7 @@ export declare enum CreateDevicePreviewFeedbackOptionsSourceEnum {
     LAB_USER = "LAB_USER",
     END_USER = "END_USER",
     SYSTEM = "SYSTEM"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -124,8 +123,7 @@ export declare enum CreateDevicePreviewFeedbackOptionsCategoryEnum {
     BUG_REPORT = "BUG_REPORT",
     FEATURE_REQUEST = "FEATURE_REQUEST",
     NOTE = "NOTE"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -134,8 +132,7 @@ export declare enum CreateDevicePreviewFeedbackOptionsStatusEnum {
     ACKNOWLEDGED = "ACKNOWLEDGED",
     RESOLVED = "RESOLVED",
     DISMISSED = "DISMISSED"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

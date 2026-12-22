@@ -37,8 +37,7 @@ var SearchAvailablePhoneNumbersOptionsPhoneCountryEnum;
     SearchAvailablePhoneNumbersOptionsPhoneCountryEnum["IL"] = "IL";
     SearchAvailablePhoneNumbersOptionsPhoneCountryEnum["FI"] = "FI";
     SearchAvailablePhoneNumbersOptionsPhoneCountryEnum["SE"] = "SE";
-})(SearchAvailablePhoneNumbersOptionsPhoneCountryEnum || (exports.SearchAvailablePhoneNumbersOptionsPhoneCountryEnum = SearchAvailablePhoneNumbersOptionsPhoneCountryEnum = {}));
-/**
+})(SearchAvailablePhoneNumbersOptionsPhoneCountryEnum || (exports.SearchAvailablePhoneNumbersOptionsPhoneCountryEnum = SearchAvailablePhoneNumbersOptionsPhoneCountryEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -47,8 +46,7 @@ var SearchAvailablePhoneNumbersOptionsPhoneVariantEnum;
     SearchAvailablePhoneNumbersOptionsPhoneVariantEnum["LOCAL"] = "LOCAL";
     SearchAvailablePhoneNumbersOptionsPhoneVariantEnum["MOBILE"] = "MOBILE";
     SearchAvailablePhoneNumbersOptionsPhoneVariantEnum["TOLL_FREE"] = "TOLL_FREE";
-})(SearchAvailablePhoneNumbersOptionsPhoneVariantEnum || (exports.SearchAvailablePhoneNumbersOptionsPhoneVariantEnum = SearchAvailablePhoneNumbersOptionsPhoneVariantEnum = {}));
-/**
+})(SearchAvailablePhoneNumbersOptionsPhoneVariantEnum || (exports.SearchAvailablePhoneNumbersOptionsPhoneVariantEnum = SearchAvailablePhoneNumbersOptionsPhoneVariantEnum = {})); /**
  * @export
  * @enum {string}
  */

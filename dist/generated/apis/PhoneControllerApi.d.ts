@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import { AcquirePhonePoolLeaseOptions, AddPhonePoolNumbersOptions, AvailablePhoneNumbersResult, ConsentStatusDto, CreateEmergencyAddressOptions, CreatePhoneNumberOptions, CreatePhonePoolOptions, CreatePhoneProvisioningJobOptions, EmergencyAddress, EmergencyAddressDto, EmptyResponseDto, GetOrCreatePhonePoolOptions, PagePhoneMessageThreadItemProjection, PagePhoneMessageThreadProjection, PagePhoneNumberProjection, PagePhoneNumberReleaseProjection, PageSentSmsProjection, PageSmsMessageMedia, PageSmsProjection, PhoneNumberDto, PhoneNumberLineTypeLookupDto, PhoneNumberReleaseProjection, PhoneNumberTagsOptions, PhoneNumberValidationDto, PhonePlanAvailability, PhonePlanDto, PhonePoolDetailDto, PhonePoolDto, PhonePoolLeaseDto, PhoneProviderCapabilitiesResult, PhoneProvisioningJobDto, PhoneSmsPrepaidCreditDto, PhoneSmsPrepaidCreditsDto, PhoneSummaryDto, SearchAvailablePhoneNumbersOptions, SentSmsDto, SetPhoneFavouritedOptions, SmsMessageMediaDto, SmsSendOptions, TestPhoneNumberOptions, UpdatePhoneNumberOptions, UpdatePhonePoolOptions, ValidatePhoneNumberOptions } from '../models';
+import { AcquirePhonePoolLeaseOptions, AddPhonePoolNumbersOptions, AvailablePhoneNumbersResult, ConsentStatusDto, CreateEmergencyAddressOptions, CreatePhoneNumberOptions, CreatePhonePoolOptions, CreatePhoneProvisioningJobOptions, EmergencyAddress, EmergencyAddressDto, EmptyResponseDto, GetOrCreatePhonePoolOptions, OptionalPhoneNumberDto, PagePhoneMessageThreadItemProjection, PagePhoneMessageThreadProjection, PagePhoneNumberProjection, PagePhoneNumberReleaseProjection, PageSentSmsProjection, PageSmsMessageMedia, PageSmsProjection, PhoneNumberDto, PhoneNumberLineTypeLookupDto, PhoneNumberReleaseProjection, PhoneNumberTagsOptions, PhoneNumberValidationDto, PhonePlanAvailability, PhonePlanDto, PhonePoolDetailDto, PhonePoolDto, PhonePoolLeaseDto, PhoneProviderCapabilitiesResult, PhoneProvisioningJobDto, PhoneSmsPrepaidCreditDto, PhoneSmsPrepaidCreditsDto, PhoneSummaryDto, SearchAvailablePhoneNumbersOptions, SentSmsDto, SetPhoneFavouritedOptions, SmsMessageMediaDto, SmsSendOptions, TestPhoneNumberOptions, UpdatePhoneNumberOptions, UpdatePhonePoolOptions, ValidatePhoneNumberOptions } from '../models';
 export interface AcquirePhonePoolLeaseRequest {
     poolId: string;
     acquirePhonePoolLeaseOptions: AcquirePhonePoolLeaseOptions;
@@ -56,6 +56,14 @@ export interface DownloadPhoneNumberMediaRequest {
 }
 export interface DownloadPhoneNumberMediaBase64Request {
     mediaId: string;
+}
+export interface FindFirstPhoneNumberRequest {
+    phoneCountry?: FindFirstPhoneNumberPhoneCountryEnum;
+    phoneVariant?: FindFirstPhoneNumberPhoneVariantEnum;
+    lineType?: string;
+    providerLabel?: string;
+    tag?: Array<string>;
+    excludeLeased?: boolean;
 }
 export interface GetAllPhoneMessageThreadsRequest {
     page?: number;
@@ -281,12 +289,12 @@ export declare class PhoneControllerApi extends runtime.BaseAPI {
      */
     createEmergencyAddress(requestParameters: CreateEmergencyAddressRequest, initOverrides?: RequestInit): Promise<EmergencyAddress>;
     /**
-     * Create new phone number
+     * Create a phone number. For accounts using prepaid API rentals, supply a UUID Idempotency-Key and X-Phone-Max-Amount in billing currency minor units. Retry the same request with the same key. A new key requests another purchase. Insufficient credit never triggers a card charge.
      * Add phone number to your account. Only works if you have already added a plan and an initial phone number in your account and acknowledged the pricing and terms of service by enabling API phone creation.
      */
     createPhoneNumberRaw(requestParameters: CreatePhoneNumberRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<PhoneNumberDto>>;
     /**
-     * Create new phone number
+     * Create a phone number. For accounts using prepaid API rentals, supply a UUID Idempotency-Key and X-Phone-Max-Amount in billing currency minor units. Retry the same request with the same key. A new key requests another purchase. Insufficient credit never triggers a card charge.
      * Add phone number to your account. Only works if you have already added a plan and an initial phone number in your account and acknowledged the pricing and terms of service by enabling API phone creation.
      */
     createPhoneNumber(requestParameters: CreatePhoneNumberRequest, initOverrides?: RequestInit): Promise<PhoneNumberDto>;
@@ -382,6 +390,16 @@ export declare class PhoneControllerApi extends runtime.BaseAPI {
      * Export phone numbers CSV
      */
     exportPhoneNumbersCsv(initOverrides?: RequestInit): Promise<void>;
+    /**
+     * Get the oldest phone number in your account that matches the optional filters. Instead of a 404, the result has present=false when no phone number matches. Set excludeLeased to skip phone numbers that hold an active phone pool lease.
+     * Find the first matching phone number
+     */
+    findFirstPhoneNumberRaw(requestParameters: FindFirstPhoneNumberRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<OptionalPhoneNumberDto>>;
+    /**
+     * Get the oldest phone number in your account that matches the optional filters. Instead of a 404, the result has present=false when no phone number matches. Set excludeLeased to skip phone numbers that hold an active phone pool lease.
+     * Find the first matching phone number
+     */
+    findFirstPhoneNumber(requestParameters: FindFirstPhoneNumberRequest, initOverrides?: RequestInit): Promise<OptionalPhoneNumberDto>;
     /**
      * List all message threads for all phones
      * Get the latest messages for all phones
@@ -808,6 +826,34 @@ export declare class PhoneControllerApi extends runtime.BaseAPI {
      * Verify validity of a phone number
      */
     validatePhoneNumber(requestParameters: ValidatePhoneNumberRequest, initOverrides?: RequestInit): Promise<PhoneNumberValidationDto>;
+}
+/**
+ * @export
+ * @enum {string}
+ */
+export declare enum FindFirstPhoneNumberPhoneCountryEnum {
+    US = "US",
+    GB = "GB",
+    AU = "AU",
+    CA = "CA",
+    EE = "EE",
+    HK = "HK",
+    PL = "PL",
+    CH = "CH",
+    PT = "PT",
+    NL = "NL",
+    IL = "IL",
+    FI = "FI",
+    SE = "SE"
+}
+/**
+ * @export
+ * @enum {string}
+ */
+export declare enum FindFirstPhoneNumberPhoneVariantEnum {
+    LOCAL = "LOCAL",
+    MOBILE = "MOBILE",
+    TOLL_FREE = "TOLL_FREE"
 }
 /**
  * @export

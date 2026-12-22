@@ -52,8 +52,7 @@ var CreateSendingConnectionOptionsProviderPresetEnum;
     CreateSendingConnectionOptionsProviderPresetEnum["MAILERSEND"] = "MAILERSEND";
     CreateSendingConnectionOptionsProviderPresetEnum["MANDRILL"] = "MANDRILL";
     CreateSendingConnectionOptionsProviderPresetEnum["ELASTIC_EMAIL"] = "ELASTIC_EMAIL";
-})(CreateSendingConnectionOptionsProviderPresetEnum || (exports.CreateSendingConnectionOptionsProviderPresetEnum = CreateSendingConnectionOptionsProviderPresetEnum = {}));
-/**
+})(CreateSendingConnectionOptionsProviderPresetEnum || (exports.CreateSendingConnectionOptionsProviderPresetEnum = CreateSendingConnectionOptionsProviderPresetEnum = {})); /**
  * @export
  * @enum {string}
  */

@@ -37,8 +37,7 @@ var PhonePlanAvailabilityItemPhoneCountryEnum;
     PhonePlanAvailabilityItemPhoneCountryEnum["IL"] = "IL";
     PhonePlanAvailabilityItemPhoneCountryEnum["FI"] = "FI";
     PhonePlanAvailabilityItemPhoneCountryEnum["SE"] = "SE";
-})(PhonePlanAvailabilityItemPhoneCountryEnum || (exports.PhonePlanAvailabilityItemPhoneCountryEnum = PhonePlanAvailabilityItemPhoneCountryEnum = {}));
-/**
+})(PhonePlanAvailabilityItemPhoneCountryEnum || (exports.PhonePlanAvailabilityItemPhoneCountryEnum = PhonePlanAvailabilityItemPhoneCountryEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -48,8 +47,7 @@ var PhonePlanAvailabilityItemAvailabilityStatusEnum;
     PhonePlanAvailabilityItemAvailabilityStatusEnum["NON_MATCHING_SUBSCRIPTION_CURRENCY"] = "NON_MATCHING_SUBSCRIPTION_CURRENCY";
     PhonePlanAvailabilityItemAvailabilityStatusEnum["NON_MATCHING_SUBSCRIPTION_TYPE"] = "NON_MATCHING_SUBSCRIPTION_TYPE";
     PhonePlanAvailabilityItemAvailabilityStatusEnum["ALREADY_ASSIGNED"] = "ALREADY_ASSIGNED";
-})(PhonePlanAvailabilityItemAvailabilityStatusEnum || (exports.PhonePlanAvailabilityItemAvailabilityStatusEnum = PhonePlanAvailabilityItemAvailabilityStatusEnum = {}));
-/**
+})(PhonePlanAvailabilityItemAvailabilityStatusEnum || (exports.PhonePlanAvailabilityItemAvailabilityStatusEnum = PhonePlanAvailabilityItemAvailabilityStatusEnum = {})); /**
  * @export
  * @enum {string}
  */

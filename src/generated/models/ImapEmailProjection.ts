@@ -21,6 +21,12 @@ import { exists, mapValues } from '../runtime';
 export interface ImapEmailProjection {
   /**
    *
+   * @type {string}
+   * @memberof ImapEmailProjection
+   */
+  id: string;
+  /**
+   *
    * @type {boolean}
    * @memberof ImapEmailProjection
    */
@@ -43,12 +49,6 @@ export interface ImapEmailProjection {
    * @memberof ImapEmailProjection
    */
   seqNum: number;
-  /**
-   *
-   * @type {string}
-   * @memberof ImapEmailProjection
-   */
-  id: string;
 }
 
 export function ImapEmailProjectionFromJSON(json: any): ImapEmailProjection {
@@ -63,11 +63,11 @@ export function ImapEmailProjectionFromJSONTyped(
     return json;
   }
   return {
+    id: json['id'],
     read: !exists(json, 'read') ? undefined : json['read'],
     createdAt: new Date(json['createdAt']),
     uid: json['uid'],
     seqNum: json['seqNum'],
-    id: json['id'],
   };
 }
 
@@ -81,10 +81,10 @@ export function ImapEmailProjectionToJSON(
     return null;
   }
   return {
+    id: value.id,
     read: value.read,
     createdAt: value.createdAt.toISOString(),
     uid: value.uid,
     seqNum: value.seqNum,
-    id: value.id,
   };
 }

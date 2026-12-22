@@ -35,8 +35,8 @@ function PhoneMessageThreadProjectionFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        phoneNumber: !(0, runtime_1.exists)(json, 'phoneNumber') ? undefined : json['phoneNumber'],
         phoneNumberId: json['phoneNumberId'],
+        phoneNumber: !(0, runtime_1.exists)(json, 'phoneNumber') ? undefined : json['phoneNumber'],
         otherPhoneNumber: !(0, runtime_1.exists)(json, 'otherPhoneNumber')
             ? undefined
             : json['otherPhoneNumber'],
@@ -53,8 +53,8 @@ function PhoneMessageThreadProjectionToJSON(value) {
         return null;
     }
     return {
-        phoneNumber: value.phoneNumber,
         phoneNumberId: value.phoneNumberId,
+        phoneNumber: value.phoneNumber,
         otherPhoneNumber: value.otherPhoneNumber,
         lastMessageDirection: value.lastMessageDirection,
         lastBody: value.lastBody,

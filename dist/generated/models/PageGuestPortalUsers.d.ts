@@ -33,13 +33,13 @@ export interface PageGuestPortalUsers {
      * @type {number}
      * @memberof PageGuestPortalUsers
      */
-    totalPages: number;
+    totalElements: number;
     /**
      *
      * @type {number}
      * @memberof PageGuestPortalUsers
      */
-    totalElements: number;
+    totalPages: number;
     /**
      *
      * @type {boolean}
@@ -51,13 +51,13 @@ export interface PageGuestPortalUsers {
      * @type {number}
      * @memberof PageGuestPortalUsers
      */
-    number?: number;
+    size?: number;
     /**
      *
-     * @type {boolean}
+     * @type {number}
      * @memberof PageGuestPortalUsers
      */
-    first?: boolean;
+    number?: number;
     /**
      *
      * @type {SortObject}
@@ -66,16 +66,16 @@ export interface PageGuestPortalUsers {
     sort?: SortObject;
     /**
      *
-     * @type {number}
+     * @type {boolean}
      * @memberof PageGuestPortalUsers
      */
-    numberOfElements?: number;
+    first?: boolean;
     /**
      *
      * @type {number}
      * @memberof PageGuestPortalUsers
      */
-    size?: number;
+    numberOfElements?: number;
     /**
      *
      * @type {boolean}

@@ -135,8 +135,7 @@ export declare enum SendingConnectionDtoProviderEnum {
     RESEND = "RESEND",
     MAILGUN = "MAILGUN",
     POSTMARK = "POSTMARK"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -168,8 +167,7 @@ export declare enum SendingConnectionDtoProviderPresetEnum {
     MAILERSEND = "MAILERSEND",
     MANDRILL = "MANDRILL",
     ELASTIC_EMAIL = "ELASTIC_EMAIL"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -178,24 +176,21 @@ export declare enum SendingConnectionDtoCapabilitiesEnum {
     VERIFY_CONNECTION = "VERIFY_CONNECTION",
     ROTATE_CREDENTIALS = "ROTATE_CREDENTIALS",
     DELIVERY_PROBE = "DELIVERY_PROBE"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
 export declare enum SendingConnectionDtoSmtpSecurityEnum {
     START_TLS = "START_TLS",
     TLS = "TLS"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
 export declare enum SendingConnectionDtoApiRegionEnum {
     US = "US",
     EU = "EU"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

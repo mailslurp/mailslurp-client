@@ -33,13 +33,13 @@ export interface PageSpamEmailProjection {
      * @type {number}
      * @memberof PageSpamEmailProjection
      */
-    totalPages: number;
+    totalElements: number;
     /**
      *
      * @type {number}
      * @memberof PageSpamEmailProjection
      */
-    totalElements: number;
+    totalPages: number;
     /**
      *
      * @type {boolean}
@@ -51,13 +51,13 @@ export interface PageSpamEmailProjection {
      * @type {number}
      * @memberof PageSpamEmailProjection
      */
-    number?: number;
+    size?: number;
     /**
      *
-     * @type {boolean}
+     * @type {number}
      * @memberof PageSpamEmailProjection
      */
-    first?: boolean;
+    number?: number;
     /**
      *
      * @type {SortObject}
@@ -66,16 +66,16 @@ export interface PageSpamEmailProjection {
     sort?: SortObject;
     /**
      *
-     * @type {number}
+     * @type {boolean}
      * @memberof PageSpamEmailProjection
      */
-    numberOfElements?: number;
+    first?: boolean;
     /**
      *
      * @type {number}
      * @memberof PageSpamEmailProjection
      */
-    size?: number;
+    numberOfElements?: number;
     /**
      *
      * @type {boolean}

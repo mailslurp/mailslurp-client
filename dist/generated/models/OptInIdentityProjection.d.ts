@@ -23,16 +23,16 @@ export interface OptInIdentityProjection {
     id: string;
     /**
      *
-     * @type {Date}
+     * @type {boolean}
      * @memberof OptInIdentityProjection
      */
-    createdAt: Date;
+    verified?: boolean | null;
     /**
      *
      * @type {Date}
      * @memberof OptInIdentityProjection
      */
-    updatedAt: Date;
+    createdAt: Date;
     /**
      *
      * @type {string}
@@ -41,10 +41,10 @@ export interface OptInIdentityProjection {
     emailAddress: string;
     /**
      *
-     * @type {boolean}
+     * @type {Date}
      * @memberof OptInIdentityProjection
      */
-    verified?: boolean | null;
+    updatedAt: Date;
 }
 export declare function OptInIdentityProjectionFromJSON(json: any): OptInIdentityProjection;
 export declare function OptInIdentityProjectionFromJSONTyped(json: any, ignoreDiscriminator: boolean): OptInIdentityProjection;

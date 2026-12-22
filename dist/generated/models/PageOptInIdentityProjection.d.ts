@@ -33,13 +33,13 @@ export interface PageOptInIdentityProjection {
      * @type {number}
      * @memberof PageOptInIdentityProjection
      */
-    totalPages: number;
+    totalElements: number;
     /**
      *
      * @type {number}
      * @memberof PageOptInIdentityProjection
      */
-    totalElements: number;
+    totalPages: number;
     /**
      *
      * @type {boolean}
@@ -51,13 +51,13 @@ export interface PageOptInIdentityProjection {
      * @type {number}
      * @memberof PageOptInIdentityProjection
      */
-    number?: number;
+    size?: number;
     /**
      *
-     * @type {boolean}
+     * @type {number}
      * @memberof PageOptInIdentityProjection
      */
-    first?: boolean;
+    number?: number;
     /**
      *
      * @type {SortObject}
@@ -66,16 +66,16 @@ export interface PageOptInIdentityProjection {
     sort?: SortObject;
     /**
      *
-     * @type {number}
+     * @type {boolean}
      * @memberof PageOptInIdentityProjection
      */
-    numberOfElements?: number;
+    first?: boolean;
     /**
      *
      * @type {number}
      * @memberof PageOptInIdentityProjection
      */
-    size?: number;
+    numberOfElements?: number;
     /**
      *
      * @type {boolean}

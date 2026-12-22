@@ -26,8 +26,7 @@ var UserInfoDtoAccountStateEnum;
 (function (UserInfoDtoAccountStateEnum) {
     UserInfoDtoAccountStateEnum["FROZEN"] = "FROZEN";
     UserInfoDtoAccountStateEnum["ACTIVE"] = "ACTIVE";
-})(UserInfoDtoAccountStateEnum || (exports.UserInfoDtoAccountStateEnum = UserInfoDtoAccountStateEnum = {}));
-/**
+})(UserInfoDtoAccountStateEnum || (exports.UserInfoDtoAccountStateEnum = UserInfoDtoAccountStateEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -38,8 +37,8 @@ var UserInfoDtoSubscriptionTypeEnum;
     UserInfoDtoSubscriptionTypeEnum["PRO"] = "PRO";
     UserInfoDtoSubscriptionTypeEnum["TEAM"] = "TEAM";
     UserInfoDtoSubscriptionTypeEnum["ENTERPRISE"] = "ENTERPRISE";
-})(UserInfoDtoSubscriptionTypeEnum || (exports.UserInfoDtoSubscriptionTypeEnum = UserInfoDtoSubscriptionTypeEnum = {}));
-/**
+    UserInfoDtoSubscriptionTypeEnum["WORKFLOW"] = "WORKFLOW";
+})(UserInfoDtoSubscriptionTypeEnum || (exports.UserInfoDtoSubscriptionTypeEnum = UserInfoDtoSubscriptionTypeEnum = {})); /**
  * @export
  * @enum {string}
  */

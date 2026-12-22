@@ -124,8 +124,7 @@ export interface InboxPreview {
 export enum InboxPreviewInboxTypeEnum {
   HTTP_INBOX = 'HTTP_INBOX',
   SMTP_INBOX = 'SMTP_INBOX',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -138,8 +137,7 @@ export enum InboxPreviewFunctionsAsEnum {
   GUIDED_TOUR = 'GUIDED_TOUR',
   GUEST = 'GUEST',
   OAUTH_CONNECTION_GMAIL = 'OAUTH_CONNECTION_GMAIL',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -185,8 +183,8 @@ export function InboxPreviewFromJSONTyped(
     expiresAt: !exists(json, 'expiresAt')
       ? undefined
       : json['expiresAt'] === null
-      ? null
-      : new Date(json['expiresAt']),
+        ? null
+        : new Date(json['expiresAt']),
     functionsAs: !exists(json, 'functionsAs') ? undefined : json['functionsAs'],
     userId: json['userId'],
     description: !exists(json, 'description') ? undefined : json['description'],
@@ -221,8 +219,8 @@ export function InboxPreviewToJSON(value?: InboxPreview | null): any {
       value.expiresAt === undefined
         ? undefined
         : value.expiresAt === null
-        ? null
-        : value.expiresAt.toISOString(),
+          ? null
+          : value.expiresAt.toISOString(),
     functionsAs: value.functionsAs,
     userId: value.userId,
     description: value.description,

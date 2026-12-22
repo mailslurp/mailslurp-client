@@ -26,19 +26,13 @@ export interface SmsProjection {
      * @type {string}
      * @memberof SmsProjection
      */
-    userId: string;
+    id: string;
     /**
      *
      * @type {boolean}
      * @memberof SmsProjection
      */
     read: boolean;
-    /**
-     *
-     * @type {string}
-     * @memberof SmsProjection
-     */
-    phoneNumber: string;
     /**
      *
      * @type {Date}
@@ -50,13 +44,19 @@ export interface SmsProjection {
      * @type {string}
      * @memberof SmsProjection
      */
-    fromNumber: string;
+    userId: string;
     /**
      *
      * @type {string}
      * @memberof SmsProjection
      */
-    id: string;
+    phoneNumber: string;
+    /**
+     *
+     * @type {string}
+     * @memberof SmsProjection
+     */
+    fromNumber: string;
 }
 export declare function SmsProjectionFromJSON(json: any): SmsProjection;
 export declare function SmsProjectionFromJSONTyped(json: any, ignoreDiscriminator: boolean): SmsProjection;

@@ -28,8 +28,7 @@ var RulesetDtoScopeEnum;
     RulesetDtoScopeEnum["SENDING_EMAILS"] = "SENDING_EMAILS";
     RulesetDtoScopeEnum["RECEIVING_SMS"] = "RECEIVING_SMS";
     RulesetDtoScopeEnum["SENDING_SMS"] = "SENDING_SMS";
-})(RulesetDtoScopeEnum || (exports.RulesetDtoScopeEnum = RulesetDtoScopeEnum = {}));
-/**
+})(RulesetDtoScopeEnum || (exports.RulesetDtoScopeEnum = RulesetDtoScopeEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -40,8 +39,11 @@ var RulesetDtoActionEnum;
     RulesetDtoActionEnum["FILTER_REMOVE"] = "FILTER_REMOVE";
     RulesetDtoActionEnum["BOUNCE_SOFT"] = "BOUNCE_SOFT";
     RulesetDtoActionEnum["BOUNCE_HARD"] = "BOUNCE_HARD";
-})(RulesetDtoActionEnum || (exports.RulesetDtoActionEnum = RulesetDtoActionEnum = {}));
-/**
+    RulesetDtoActionEnum["BOUNCE_MAILBOX_FULL"] = "BOUNCE_MAILBOX_FULL";
+    RulesetDtoActionEnum["BOUNCE_POLICY_REJECTED"] = "BOUNCE_POLICY_REJECTED";
+    RulesetDtoActionEnum["BOUNCE_MESSAGE_TOO_LARGE"] = "BOUNCE_MESSAGE_TOO_LARGE";
+    RulesetDtoActionEnum["BOUNCE_TEMPORARILY_UNAVAILABLE"] = "BOUNCE_TEMPORARILY_UNAVAILABLE";
+})(RulesetDtoActionEnum || (exports.RulesetDtoActionEnum = RulesetDtoActionEnum = {})); /**
  * @export
  * @enum {string}
  */

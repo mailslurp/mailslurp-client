@@ -24,8 +24,7 @@ exports.GenerateMtaStsRecordOptionsToJSON = GenerateMtaStsRecordOptionsToJSON;
 var GenerateMtaStsRecordOptionsVersionEnum;
 (function (GenerateMtaStsRecordOptionsVersionEnum) {
     GenerateMtaStsRecordOptionsVersionEnum["STSv1"] = "STSv1";
-})(GenerateMtaStsRecordOptionsVersionEnum || (exports.GenerateMtaStsRecordOptionsVersionEnum = GenerateMtaStsRecordOptionsVersionEnum = {}));
-/**
+})(GenerateMtaStsRecordOptionsVersionEnum || (exports.GenerateMtaStsRecordOptionsVersionEnum = GenerateMtaStsRecordOptionsVersionEnum = {})); /**
  * @export
  * @enum {string}
  */

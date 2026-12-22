@@ -25,8 +25,7 @@ var SmsMatchOptionFieldEnum;
 (function (SmsMatchOptionFieldEnum) {
     SmsMatchOptionFieldEnum["BODY"] = "BODY";
     SmsMatchOptionFieldEnum["FROM"] = "FROM";
-})(SmsMatchOptionFieldEnum || (exports.SmsMatchOptionFieldEnum = SmsMatchOptionFieldEnum = {}));
-/**
+})(SmsMatchOptionFieldEnum || (exports.SmsMatchOptionFieldEnum = SmsMatchOptionFieldEnum = {})); /**
  * @export
  * @enum {string}
  */

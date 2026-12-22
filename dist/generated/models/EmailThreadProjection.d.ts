@@ -23,17 +23,11 @@ export interface EmailThreadProjection {
      */
     from?: string | null;
     /**
-     * User ID
+     * ID of email thread
      * @type {string}
      * @memberof EmailThreadProjection
      */
-    userId: string;
-    /**
-     * Inbox ID
-     * @type {string}
-     * @memberof EmailThreadProjection
-     */
-    inboxId?: string | null;
+    id: string;
     /**
      *
      * @type {EmailRecipientsProjection}
@@ -47,17 +41,35 @@ export interface EmailThreadProjection {
      */
     subject?: string | null;
     /**
-     * To recipients
-     * @type {Array<string>}
-     * @memberof EmailThreadProjection
-     */
-    to: Array<string>;
-    /**
      * Created at DateTime
      * @type {Date}
      * @memberof EmailThreadProjection
      */
     createdAt: Date;
+    /**
+     * User ID
+     * @type {string}
+     * @memberof EmailThreadProjection
+     */
+    userId: string;
+    /**
+     * Inbox ID
+     * @type {string}
+     * @memberof EmailThreadProjection
+     */
+    inboxId?: string | null;
+    /**
+     * Last email created time
+     * @type {Date}
+     * @memberof EmailThreadProjection
+     */
+    lastCreatedAt?: Date | null;
+    /**
+     * To recipients
+     * @type {Array<string>}
+     * @memberof EmailThreadProjection
+     */
+    to: Array<string>;
     /**
      * CC recipients
      * @type {Array<string>}
@@ -83,17 +95,17 @@ export interface EmailThreadProjection {
      */
     sender?: SenderProjection | null;
     /**
-     * Last email created time
-     * @type {Date}
-     * @memberof EmailThreadProjection
-     */
-    lastCreatedAt?: Date | null;
-    /**
      * Has attachments
      * @type {boolean}
      * @memberof EmailThreadProjection
      */
     hasAttachments: boolean;
+    /**
+     * Has unread
+     * @type {boolean}
+     * @memberof EmailThreadProjection
+     */
+    unread: boolean;
     /**
      *
      * @type {SenderProjection}
@@ -106,12 +118,6 @@ export interface EmailThreadProjection {
      * @memberof EmailThreadProjection
      */
     lastFrom?: string | null;
-    /**
-     * Has unread
-     * @type {boolean}
-     * @memberof EmailThreadProjection
-     */
-    unread: boolean;
     /**
      * Number of messages in the thread
      * @type {number}
@@ -130,12 +136,6 @@ export interface EmailThreadProjection {
      * @memberof EmailThreadProjection
      */
     lastTextExcerpt?: string | null;
-    /**
-     * ID of email thread
-     * @type {string}
-     * @memberof EmailThreadProjection
-     */
-    id: string;
 }
 export declare function EmailThreadProjectionFromJSON(json: any): EmailThreadProjection;
 export declare function EmailThreadProjectionFromJSONTyped(json: any, ignoreDiscriminator: boolean): EmailThreadProjection;

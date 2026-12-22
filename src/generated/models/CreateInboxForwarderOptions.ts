@@ -75,8 +75,7 @@ export enum CreateInboxForwarderOptionsFieldEnum {
   ATTACHMENTS = 'ATTACHMENTS',
   ATTACHMENT_FILENAME = 'ATTACHMENT_FILENAME',
   ATTACHMENT_TEXT = 'ATTACHMENT_TEXT',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -85,8 +84,7 @@ export enum CreateInboxForwarderOptionsShouldEnum {
   MATCH = 'MATCH',
   CONTAIN = 'CONTAIN',
   EQUAL = 'EQUAL',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

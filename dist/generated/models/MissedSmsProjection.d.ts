@@ -20,6 +20,18 @@ export interface MissedSmsProjection {
      * @type {string}
      * @memberof MissedSmsProjection
      */
+    id: string;
+    /**
+     *
+     * @type {Date}
+     * @memberof MissedSmsProjection
+     */
+    createdAt: Date;
+    /**
+     *
+     * @type {string}
+     * @memberof MissedSmsProjection
+     */
     userId: string;
     /**
      *
@@ -27,12 +39,6 @@ export interface MissedSmsProjection {
      * @memberof MissedSmsProjection
      */
     phoneNumber: string;
-    /**
-     *
-     * @type {Date}
-     * @memberof MissedSmsProjection
-     */
-    createdAt: Date;
     /**
      *
      * @type {string}
@@ -45,12 +51,6 @@ export interface MissedSmsProjection {
      * @memberof MissedSmsProjection
      */
     sid: string;
-    /**
-     *
-     * @type {string}
-     * @memberof MissedSmsProjection
-     */
-    id: string;
 }
 export declare function MissedSmsProjectionFromJSON(json: any): MissedSmsProjection;
 export declare function MissedSmsProjectionFromJSONTyped(json: any, ignoreDiscriminator: boolean): MissedSmsProjection;

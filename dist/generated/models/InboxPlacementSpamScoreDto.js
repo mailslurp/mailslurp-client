@@ -27,8 +27,7 @@ var InboxPlacementSpamScoreDtoSegmentEnum;
     InboxPlacementSpamScoreDtoSegmentEnum["ALL_INBOXES"] = "ALL_INBOXES";
     InboxPlacementSpamScoreDtoSegmentEnum["PERSONAL_INBOXES"] = "PERSONAL_INBOXES";
     InboxPlacementSpamScoreDtoSegmentEnum["PROFESSIONAL_INBOXES"] = "PROFESSIONAL_INBOXES";
-})(InboxPlacementSpamScoreDtoSegmentEnum || (exports.InboxPlacementSpamScoreDtoSegmentEnum = InboxPlacementSpamScoreDtoSegmentEnum = {}));
-/**
+})(InboxPlacementSpamScoreDtoSegmentEnum || (exports.InboxPlacementSpamScoreDtoSegmentEnum = InboxPlacementSpamScoreDtoSegmentEnum = {})); /**
  * @export
  * @enum {string}
  */

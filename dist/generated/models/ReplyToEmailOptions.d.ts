@@ -90,7 +90,7 @@ export interface ReplyToEmailOptions {
      * @type {boolean}
      * @memberof ReplyToEmailOptions
      */
-    html?: boolean;
+    hTML?: boolean;
 }
 /**
  * @export

@@ -138,8 +138,7 @@ export enum DevicePreviewFeedbackDtoSourceEnum {
   LAB_USER = 'LAB_USER',
   END_USER = 'END_USER',
   SYSTEM = 'SYSTEM',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -151,8 +150,7 @@ export enum DevicePreviewFeedbackDtoCategoryEnum {
   BUG_REPORT = 'BUG_REPORT',
   FEATURE_REQUEST = 'FEATURE_REQUEST',
   NOTE = 'NOTE',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -161,8 +159,7 @@ export enum DevicePreviewFeedbackDtoStatusEnum {
   ACKNOWLEDGED = 'ACKNOWLEDGED',
   RESOLVED = 'RESOLVED',
   DISMISSED = 'DISMISSED',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -209,13 +206,13 @@ export function DevicePreviewFeedbackDtoFromJSONTyped(
     createdAt: !exists(json, 'createdAt')
       ? undefined
       : json['createdAt'] === null
-      ? null
-      : new Date(json['createdAt']),
+        ? null
+        : new Date(json['createdAt']),
     updatedAt: !exists(json, 'updatedAt')
       ? undefined
       : json['updatedAt'] === null
-      ? null
-      : new Date(json['updatedAt']),
+        ? null
+        : new Date(json['updatedAt']),
   };
 }
 
@@ -249,13 +246,13 @@ export function DevicePreviewFeedbackDtoToJSON(
       value.createdAt === undefined
         ? undefined
         : value.createdAt === null
-        ? null
-        : value.createdAt.toISOString(),
+          ? null
+          : value.createdAt.toISOString(),
     updatedAt:
       value.updatedAt === undefined
         ? undefined
         : value.updatedAt === null
-        ? null
-        : value.updatedAt.toISOString(),
+          ? null
+          : value.updatedAt.toISOString(),
   };
 }

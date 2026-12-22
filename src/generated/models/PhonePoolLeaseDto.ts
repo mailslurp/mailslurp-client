@@ -125,8 +125,8 @@ export function PhonePoolLeaseDtoFromJSONTyped(
     expiresAt: !exists(json, 'expiresAt')
       ? undefined
       : json['expiresAt'] === null
-      ? null
-      : new Date(json['expiresAt']),
+        ? null
+        : new Date(json['expiresAt']),
   };
 }
 
@@ -151,7 +151,7 @@ export function PhonePoolLeaseDtoToJSON(value?: PhonePoolLeaseDto | null): any {
       value.expiresAt === undefined
         ? undefined
         : value.expiresAt === null
-        ? null
-        : value.expiresAt.toISOString(),
+          ? null
+          : value.expiresAt.toISOString(),
   };
 }

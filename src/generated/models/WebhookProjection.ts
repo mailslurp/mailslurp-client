@@ -24,19 +24,37 @@ export interface WebhookProjection {
    * @type {string}
    * @memberof WebhookProjection
    */
+  name?: string | null;
+  /**
+   *
+   * @type {string}
+   * @memberof WebhookProjection
+   */
+  id: string;
+  /**
+   *
+   * @type {string}
+   * @memberof WebhookProjection
+   */
   eventName?: WebhookProjectionEventNameEnum;
   /**
    *
    * @type {string}
    * @memberof WebhookProjection
    */
-  url: string;
+  password?: string | null;
+  /**
+   *
+   * @type {Date}
+   * @memberof WebhookProjection
+   */
+  createdAt: Date;
   /**
    *
    * @type {string}
    * @memberof WebhookProjection
    */
-  password?: string | null;
+  url: string;
   /**
    *
    * @type {string}
@@ -57,16 +75,16 @@ export interface WebhookProjection {
   inboxId?: string | null;
   /**
    *
+   * @type {string}
+   * @memberof WebhookProjection
+   */
+  phoneNumberId?: string | null;
+  /**
+   *
    * @type {boolean}
    * @memberof WebhookProjection
    */
   enabled?: boolean | null;
-  /**
-   *
-   * @type {Date}
-   * @memberof WebhookProjection
-   */
-  createdAt: Date;
   /**
    *
    * @type {Date}
@@ -84,12 +102,6 @@ export interface WebhookProjection {
    * @type {string}
    * @memberof WebhookProjection
    */
-  phoneNumberId?: string | null;
-  /**
-   *
-   * @type {string}
-   * @memberof WebhookProjection
-   */
   aiTransformId?: string | null;
   /**
    *
@@ -97,18 +109,6 @@ export interface WebhookProjection {
    * @memberof WebhookProjection
    */
   healthStatus?: WebhookProjectionHealthStatusEnum;
-  /**
-   *
-   * @type {string}
-   * @memberof WebhookProjection
-   */
-  name?: string | null;
-  /**
-   *
-   * @type {string}
-   * @memberof WebhookProjection
-   */
-  id: string;
 }
 
 /**
@@ -128,8 +128,13 @@ export enum WebhookProjectionEventNameEnum {
   BOUNCE_RECIPIENT = 'BOUNCE_RECIPIENT',
   NEW_SMS = 'NEW_SMS',
   NEW_GUEST_USER = 'NEW_GUEST_USER',
-}
-/**
+  TRACKED_EMAIL_OPENED = 'TRACKED_EMAIL_OPENED',
+  TRACKED_LINK_CLICKED = 'TRACKED_LINK_CLICKED',
+  TRACKED_EMAIL_REPLIED = 'TRACKED_EMAIL_REPLIED',
+  DEVICE_PREVIEW_COMPLETED = 'DEVICE_PREVIEW_COMPLETED',
+  DEVICE_PREVIEW_REVIEWED = 'DEVICE_PREVIEW_REVIEWED',
+  INBOX_PLACEMENT_COMPLETED = 'INBOX_PLACEMENT_COMPLETED',
+} /**
  * @export
  * @enum {string}
  */
@@ -150,29 +155,29 @@ export function WebhookProjectionFromJSONTyped(
     return json;
   }
   return {
+    name: !exists(json, 'name') ? undefined : json['name'],
+    id: json['id'],
     eventName: !exists(json, 'eventName') ? undefined : json['eventName'],
-    url: json['url'],
     password: !exists(json, 'password') ? undefined : json['password'],
+    createdAt: new Date(json['createdAt']),
+    url: json['url'],
     username: !exists(json, 'username') ? undefined : json['username'],
     userId: json['userId'],
     inboxId: !exists(json, 'inboxId') ? undefined : json['inboxId'],
+    phoneNumberId: !exists(json, 'phoneNumberId')
+      ? undefined
+      : json['phoneNumberId'],
     enabled: !exists(json, 'enabled') ? undefined : json['enabled'],
-    createdAt: new Date(json['createdAt']),
     updatedAt: new Date(json['updatedAt']),
     aiTransformerId: !exists(json, 'aiTransformerId')
       ? undefined
       : json['aiTransformerId'],
-    phoneNumberId: !exists(json, 'phoneNumberId')
-      ? undefined
-      : json['phoneNumberId'],
     aiTransformId: !exists(json, 'aiTransformId')
       ? undefined
       : json['aiTransformId'],
     healthStatus: !exists(json, 'healthStatus')
       ? undefined
       : json['healthStatus'],
-    name: !exists(json, 'name') ? undefined : json['name'],
-    id: json['id'],
   };
 }
 
@@ -184,20 +189,20 @@ export function WebhookProjectionToJSON(value?: WebhookProjection | null): any {
     return null;
   }
   return {
+    name: value.name,
+    id: value.id,
     eventName: value.eventName,
-    url: value.url,
     password: value.password,
+    createdAt: value.createdAt.toISOString(),
+    url: value.url,
     username: value.username,
     userId: value.userId,
     inboxId: value.inboxId,
+    phoneNumberId: value.phoneNumberId,
     enabled: value.enabled,
-    createdAt: value.createdAt.toISOString(),
     updatedAt: value.updatedAt.toISOString(),
     aiTransformerId: value.aiTransformerId,
-    phoneNumberId: value.phoneNumberId,
     aiTransformId: value.aiTransformId,
     healthStatus: value.healthStatus,
-    name: value.name,
-    id: value.id,
   };
 }

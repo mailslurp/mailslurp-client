@@ -261,8 +261,7 @@ export enum EmailFeatureOverviewFeatureEnum {
   image_svg = 'image-svg',
   image_webp = 'image-webp',
   unsupported = 'unsupported',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -271,8 +270,7 @@ export enum EmailFeatureOverviewCategoryEnum {
   html = 'html',
   image = 'image',
   others = 'others',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -306,10 +304,10 @@ export function EmailFeatureOverviewFromJSONTyped(
     featureStatistics: !exists(json, 'featureStatistics')
       ? undefined
       : json['featureStatistics'] === null
-      ? null
-      : (json['featureStatistics'] as Array<any>).map(
-          EmailFeatureFamilyStatisticsFromJSON
-        ),
+        ? null
+        : (json['featureStatistics'] as Array<any>).map(
+            EmailFeatureFamilyStatisticsFromJSON
+          ),
     statuses: json['statuses'],
   };
 }
@@ -334,10 +332,10 @@ export function EmailFeatureOverviewToJSON(
       value.featureStatistics === undefined
         ? undefined
         : value.featureStatistics === null
-        ? null
-        : (value.featureStatistics as Array<any>).map(
-            EmailFeatureFamilyStatisticsToJSON
-          ),
+          ? null
+          : (value.featureStatistics as Array<any>).map(
+              EmailFeatureFamilyStatisticsToJSON
+            ),
     statuses: value.statuses,
   };
 }

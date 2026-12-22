@@ -105,8 +105,7 @@ export interface WaitForConditions {
 export enum WaitForConditionsCountTypeEnum {
   EXACTLY = 'EXACTLY',
   ATLEAST = 'ATLEAST',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -138,21 +137,21 @@ export function WaitForConditionsFromJSONTyped(
     matches: !exists(json, 'matches')
       ? undefined
       : json['matches'] === null
-      ? null
-      : (json['matches'] as Array<any>).map(MatchOptionFromJSON),
+        ? null
+        : (json['matches'] as Array<any>).map(MatchOptionFromJSON),
     sortDirection: !exists(json, 'sortDirection')
       ? undefined
       : json['sortDirection'],
     since: !exists(json, 'since')
       ? undefined
       : json['since'] === null
-      ? null
-      : new Date(json['since']),
+        ? null
+        : new Date(json['since']),
     before: !exists(json, 'before')
       ? undefined
       : json['before'] === null
-      ? null
-      : new Date(json['before']),
+        ? null
+        : new Date(json['before']),
     ai: !exists(json, 'ai')
       ? undefined
       : AIMessageMatchOptionsFromJSON(json['ai']),
@@ -177,21 +176,21 @@ export function WaitForConditionsToJSON(value?: WaitForConditions | null): any {
       value.matches === undefined
         ? undefined
         : value.matches === null
-        ? null
-        : (value.matches as Array<any>).map(MatchOptionToJSON),
+          ? null
+          : (value.matches as Array<any>).map(MatchOptionToJSON),
     sortDirection: value.sortDirection,
     since:
       value.since === undefined
         ? undefined
         : value.since === null
-        ? null
-        : value.since.toISOString(),
+          ? null
+          : value.since.toISOString(),
     before:
       value.before === undefined
         ? undefined
         : value.before === null
-        ? null
-        : value.before.toISOString(),
+          ? null
+          : value.before.toISOString(),
     ai: AIMessageMatchOptionsToJSON(value.ai),
   };
 }

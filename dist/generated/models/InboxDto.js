@@ -26,8 +26,7 @@ var InboxDtoInboxTypeEnum;
 (function (InboxDtoInboxTypeEnum) {
     InboxDtoInboxTypeEnum["HTTP_INBOX"] = "HTTP_INBOX";
     InboxDtoInboxTypeEnum["SMTP_INBOX"] = "SMTP_INBOX";
-})(InboxDtoInboxTypeEnum || (exports.InboxDtoInboxTypeEnum = InboxDtoInboxTypeEnum = {}));
-/**
+})(InboxDtoInboxTypeEnum || (exports.InboxDtoInboxTypeEnum = InboxDtoInboxTypeEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -41,8 +40,7 @@ var InboxDtoFunctionsAsEnum;
     InboxDtoFunctionsAsEnum["GUIDED_TOUR"] = "GUIDED_TOUR";
     InboxDtoFunctionsAsEnum["GUEST"] = "GUEST";
     InboxDtoFunctionsAsEnum["OAUTH_CONNECTION_GMAIL"] = "OAUTH_CONNECTION_GMAIL";
-})(InboxDtoFunctionsAsEnum || (exports.InboxDtoFunctionsAsEnum = InboxDtoFunctionsAsEnum = {}));
-/**
+})(InboxDtoFunctionsAsEnum || (exports.InboxDtoFunctionsAsEnum = InboxDtoFunctionsAsEnum = {})); /**
  * @export
  * @enum {string}
  */

@@ -126,8 +126,7 @@ export declare enum CreateInboxReplierOptionsFieldEnum {
     ATTACHMENTS = "ATTACHMENTS",
     ATTACHMENT_FILENAME = "ATTACHMENT_FILENAME",
     ATTACHMENT_TEXT = "ATTACHMENT_TEXT"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

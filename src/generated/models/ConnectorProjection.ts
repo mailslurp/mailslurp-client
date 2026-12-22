@@ -30,13 +30,13 @@ export interface ConnectorProjection {
    * @type {string}
    * @memberof ConnectorProjection
    */
-  userId: string;
+  name?: string | null;
   /**
    *
    * @type {string}
    * @memberof ConnectorProjection
    */
-  inboxId: string;
+  id: string;
   /**
    *
    * @type {Date}
@@ -48,19 +48,19 @@ export interface ConnectorProjection {
    * @type {string}
    * @memberof ConnectorProjection
    */
+  userId: string;
+  /**
+   *
+   * @type {string}
+   * @memberof ConnectorProjection
+   */
+  inboxId: string;
+  /**
+   *
+   * @type {string}
+   * @memberof ConnectorProjection
+   */
   emailAddress?: string | null;
-  /**
-   *
-   * @type {string}
-   * @memberof ConnectorProjection
-   */
-  name?: string | null;
-  /**
-   *
-   * @type {string}
-   * @memberof ConnectorProjection
-   */
-  id: string;
 }
 
 export function ConnectorProjectionFromJSON(json: any): ConnectorProjection {
@@ -76,14 +76,14 @@ export function ConnectorProjectionFromJSONTyped(
   }
   return {
     enabled: !exists(json, 'enabled') ? undefined : json['enabled'],
+    name: !exists(json, 'name') ? undefined : json['name'],
+    id: json['id'],
+    createdAt: new Date(json['createdAt']),
     userId: json['userId'],
     inboxId: json['inboxId'],
-    createdAt: new Date(json['createdAt']),
     emailAddress: !exists(json, 'emailAddress')
       ? undefined
       : json['emailAddress'],
-    name: !exists(json, 'name') ? undefined : json['name'],
-    id: json['id'],
   };
 }
 
@@ -98,11 +98,11 @@ export function ConnectorProjectionToJSON(
   }
   return {
     enabled: value.enabled,
-    userId: value.userId,
-    inboxId: value.inboxId,
-    createdAt: value.createdAt.toISOString(),
-    emailAddress: value.emailAddress,
     name: value.name,
     id: value.id,
+    createdAt: value.createdAt.toISOString(),
+    userId: value.userId,
+    inboxId: value.inboxId,
+    emailAddress: value.emailAddress,
   };
 }

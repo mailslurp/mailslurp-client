@@ -29,8 +29,7 @@ var DomainMonitorObservedAuthSampleDtoSpfStatusEnum;
     DomainMonitorObservedAuthSampleDtoSpfStatusEnum["FAIL"] = "FAIL";
     DomainMonitorObservedAuthSampleDtoSpfStatusEnum["WARNING"] = "WARNING";
     DomainMonitorObservedAuthSampleDtoSpfStatusEnum["NOT_CHECKED"] = "NOT_CHECKED";
-})(DomainMonitorObservedAuthSampleDtoSpfStatusEnum || (exports.DomainMonitorObservedAuthSampleDtoSpfStatusEnum = DomainMonitorObservedAuthSampleDtoSpfStatusEnum = {}));
-/**
+})(DomainMonitorObservedAuthSampleDtoSpfStatusEnum || (exports.DomainMonitorObservedAuthSampleDtoSpfStatusEnum = DomainMonitorObservedAuthSampleDtoSpfStatusEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -40,8 +39,7 @@ var DomainMonitorObservedAuthSampleDtoDkimStatusEnum;
     DomainMonitorObservedAuthSampleDtoDkimStatusEnum["FAIL"] = "FAIL";
     DomainMonitorObservedAuthSampleDtoDkimStatusEnum["WARNING"] = "WARNING";
     DomainMonitorObservedAuthSampleDtoDkimStatusEnum["NOT_CHECKED"] = "NOT_CHECKED";
-})(DomainMonitorObservedAuthSampleDtoDkimStatusEnum || (exports.DomainMonitorObservedAuthSampleDtoDkimStatusEnum = DomainMonitorObservedAuthSampleDtoDkimStatusEnum = {}));
-/**
+})(DomainMonitorObservedAuthSampleDtoDkimStatusEnum || (exports.DomainMonitorObservedAuthSampleDtoDkimStatusEnum = DomainMonitorObservedAuthSampleDtoDkimStatusEnum = {})); /**
  * @export
  * @enum {string}
  */

@@ -28,8 +28,7 @@ var InboxRetentionPolicyRunDtoStatusEnum;
     InboxRetentionPolicyRunDtoStatusEnum["RUNNING"] = "RUNNING";
     InboxRetentionPolicyRunDtoStatusEnum["COMPLETED"] = "COMPLETED";
     InboxRetentionPolicyRunDtoStatusEnum["FAILED"] = "FAILED";
-})(InboxRetentionPolicyRunDtoStatusEnum || (exports.InboxRetentionPolicyRunDtoStatusEnum = InboxRetentionPolicyRunDtoStatusEnum = {}));
-/**
+})(InboxRetentionPolicyRunDtoStatusEnum || (exports.InboxRetentionPolicyRunDtoStatusEnum = InboxRetentionPolicyRunDtoStatusEnum = {})); /**
  * @export
  * @enum {string}
  */

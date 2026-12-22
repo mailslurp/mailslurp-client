@@ -27,8 +27,7 @@ var CreateAITransformerMappingOptionsEntityTypeEnum;
 (function (CreateAITransformerMappingOptionsEntityTypeEnum) {
     CreateAITransformerMappingOptionsEntityTypeEnum["INBOX"] = "INBOX";
     CreateAITransformerMappingOptionsEntityTypeEnum["PHONE"] = "PHONE";
-})(CreateAITransformerMappingOptionsEntityTypeEnum || (exports.CreateAITransformerMappingOptionsEntityTypeEnum = CreateAITransformerMappingOptionsEntityTypeEnum = {}));
-/**
+})(CreateAITransformerMappingOptionsEntityTypeEnum || (exports.CreateAITransformerMappingOptionsEntityTypeEnum = CreateAITransformerMappingOptionsEntityTypeEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -37,8 +36,7 @@ var CreateAITransformerMappingOptionsContentSelectorEnum;
     CreateAITransformerMappingOptionsContentSelectorEnum["RAW"] = "RAW";
     CreateAITransformerMappingOptionsContentSelectorEnum["BODY"] = "BODY";
     CreateAITransformerMappingOptionsContentSelectorEnum["BODY_ATTACHMENTS"] = "BODY_ATTACHMENTS";
-})(CreateAITransformerMappingOptionsContentSelectorEnum || (exports.CreateAITransformerMappingOptionsContentSelectorEnum = CreateAITransformerMappingOptionsContentSelectorEnum = {}));
-/**
+})(CreateAITransformerMappingOptionsContentSelectorEnum || (exports.CreateAITransformerMappingOptionsContentSelectorEnum = CreateAITransformerMappingOptionsContentSelectorEnum = {})); /**
  * @export
  * @enum {string}
  */

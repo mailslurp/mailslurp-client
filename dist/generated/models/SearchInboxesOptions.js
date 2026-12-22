@@ -26,8 +26,7 @@ var SearchInboxesOptionsSortDirectionEnum;
 (function (SearchInboxesOptionsSortDirectionEnum) {
     SearchInboxesOptionsSortDirectionEnum["ASC"] = "ASC";
     SearchInboxesOptionsSortDirectionEnum["DESC"] = "DESC";
-})(SearchInboxesOptionsSortDirectionEnum || (exports.SearchInboxesOptionsSortDirectionEnum = SearchInboxesOptionsSortDirectionEnum = {}));
-/**
+})(SearchInboxesOptionsSortDirectionEnum || (exports.SearchInboxesOptionsSortDirectionEnum = SearchInboxesOptionsSortDirectionEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -35,8 +34,7 @@ var SearchInboxesOptionsInboxTypeEnum;
 (function (SearchInboxesOptionsInboxTypeEnum) {
     SearchInboxesOptionsInboxTypeEnum["HTTP_INBOX"] = "HTTP_INBOX";
     SearchInboxesOptionsInboxTypeEnum["SMTP_INBOX"] = "SMTP_INBOX";
-})(SearchInboxesOptionsInboxTypeEnum || (exports.SearchInboxesOptionsInboxTypeEnum = SearchInboxesOptionsInboxTypeEnum = {}));
-/**
+})(SearchInboxesOptionsInboxTypeEnum || (exports.SearchInboxesOptionsInboxTypeEnum = SearchInboxesOptionsInboxTypeEnum = {})); /**
  * @export
  * @enum {string}
  */

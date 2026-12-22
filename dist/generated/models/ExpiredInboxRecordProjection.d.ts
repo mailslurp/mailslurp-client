@@ -20,7 +20,7 @@ export interface ExpiredInboxRecordProjection {
      * @type {string}
      * @memberof ExpiredInboxRecordProjection
      */
-    userId: string;
+    id: string;
     /**
      *
      * @type {Date}
@@ -32,13 +32,13 @@ export interface ExpiredInboxRecordProjection {
      * @type {string}
      * @memberof ExpiredInboxRecordProjection
      */
-    emailAddress: string;
+    userId: string;
     /**
      *
      * @type {string}
      * @memberof ExpiredInboxRecordProjection
      */
-    id: string;
+    emailAddress: string;
 }
 export declare function ExpiredInboxRecordProjectionFromJSON(json: any): ExpiredInboxRecordProjection;
 export declare function ExpiredInboxRecordProjectionFromJSONTyped(json: any, ignoreDiscriminator: boolean): ExpiredInboxRecordProjection;

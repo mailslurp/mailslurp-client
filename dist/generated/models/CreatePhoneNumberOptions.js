@@ -37,8 +37,7 @@ var CreatePhoneNumberOptionsPhoneCountryEnum;
     CreatePhoneNumberOptionsPhoneCountryEnum["IL"] = "IL";
     CreatePhoneNumberOptionsPhoneCountryEnum["FI"] = "FI";
     CreatePhoneNumberOptionsPhoneCountryEnum["SE"] = "SE";
-})(CreatePhoneNumberOptionsPhoneCountryEnum || (exports.CreatePhoneNumberOptionsPhoneCountryEnum = CreatePhoneNumberOptionsPhoneCountryEnum = {}));
-/**
+})(CreatePhoneNumberOptionsPhoneCountryEnum || (exports.CreatePhoneNumberOptionsPhoneCountryEnum = CreatePhoneNumberOptionsPhoneCountryEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -46,8 +45,7 @@ var CreatePhoneNumberOptionsScheduleEnum;
 (function (CreatePhoneNumberOptionsScheduleEnum) {
     CreatePhoneNumberOptionsScheduleEnum["MONTHLY"] = "MONTHLY";
     CreatePhoneNumberOptionsScheduleEnum["YEARLY"] = "YEARLY";
-})(CreatePhoneNumberOptionsScheduleEnum || (exports.CreatePhoneNumberOptionsScheduleEnum = CreatePhoneNumberOptionsScheduleEnum = {}));
-/**
+})(CreatePhoneNumberOptionsScheduleEnum || (exports.CreatePhoneNumberOptionsScheduleEnum = CreatePhoneNumberOptionsScheduleEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -56,8 +54,7 @@ var CreatePhoneNumberOptionsPhoneNumberVariantEnum;
     CreatePhoneNumberOptionsPhoneNumberVariantEnum["LOCAL"] = "LOCAL";
     CreatePhoneNumberOptionsPhoneNumberVariantEnum["MOBILE"] = "MOBILE";
     CreatePhoneNumberOptionsPhoneNumberVariantEnum["TOLL_FREE"] = "TOLL_FREE";
-})(CreatePhoneNumberOptionsPhoneNumberVariantEnum || (exports.CreatePhoneNumberOptionsPhoneNumberVariantEnum = CreatePhoneNumberOptionsPhoneNumberVariantEnum = {}));
-/**
+})(CreatePhoneNumberOptionsPhoneNumberVariantEnum || (exports.CreatePhoneNumberOptionsPhoneNumberVariantEnum = CreatePhoneNumberOptionsPhoneNumberVariantEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -65,8 +62,7 @@ var CreatePhoneNumberOptionsPhoneProviderEnum;
 (function (CreatePhoneNumberOptionsPhoneProviderEnum) {
     CreatePhoneNumberOptionsPhoneProviderEnum["T1"] = "T1";
     CreatePhoneNumberOptionsPhoneProviderEnum["T2"] = "T2";
-})(CreatePhoneNumberOptionsPhoneProviderEnum || (exports.CreatePhoneNumberOptionsPhoneProviderEnum = CreatePhoneNumberOptionsPhoneProviderEnum = {}));
-/**
+})(CreatePhoneNumberOptionsPhoneProviderEnum || (exports.CreatePhoneNumberOptionsPhoneProviderEnum = CreatePhoneNumberOptionsPhoneProviderEnum = {})); /**
  * @export
  * @enum {string}
  */

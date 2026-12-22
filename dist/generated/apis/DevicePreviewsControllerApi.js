@@ -213,6 +213,58 @@ var DevicePreviewsControllerApi = /** @class */ (function (_super) {
         });
     };
     /**
+     * Create a device preview folder
+     */
+    DevicePreviewsControllerApi.prototype.createDevicePreviewFolderRaw = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var queryParameters, headerParameters, response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (requestParameters.createDevicePreviewFolderOptions === null ||
+                            requestParameters.createDevicePreviewFolderOptions === undefined) {
+                            throw new runtime.RequiredError('createDevicePreviewFolderOptions', 'Required parameter requestParameters.createDevicePreviewFolderOptions was null or undefined when calling createDevicePreviewFolder.');
+                        }
+                        queryParameters = {};
+                        headerParameters = {};
+                        headerParameters['Content-Type'] = 'application/json';
+                        if (this.configuration && this.configuration.apiKey) {
+                            headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+                        }
+                        return [4 /*yield*/, this.request({
+                                path: "/emails/device-previews/folders",
+                                method: 'POST',
+                                headers: headerParameters,
+                                query: queryParameters,
+                                body: (0, models_1.CreateDevicePreviewFolderOptionsToJSON)(requestParameters.createDevicePreviewFolderOptions),
+                            }, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [2 /*return*/, new runtime.JSONApiResponse(response, function (jsonValue) {
+                                return (0, models_1.DevicePreviewFolderDtoFromJSON)(jsonValue);
+                            })];
+                }
+            });
+        });
+    };
+    /**
+     * Create a device preview folder
+     */
+    DevicePreviewsControllerApi.prototype.createDevicePreviewFolder = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.createDevicePreviewFolderRaw(requestParameters, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [4 /*yield*/, response.value()];
+                    case 2: return [2 /*return*/, _a.sent()];
+                }
+            });
+        });
+    };
+    /**
      * Create a temporary email address for device preview import
      */
     DevicePreviewsControllerApi.prototype.createDevicePreviewImportAddressRaw = function (requestParameters, initOverrides) {
@@ -252,6 +304,58 @@ var DevicePreviewsControllerApi = /** @class */ (function (_super) {
             return __generator(this, function (_a) {
                 switch (_a.label) {
                     case 0: return [4 /*yield*/, this.createDevicePreviewImportAddressRaw(requestParameters, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [4 /*yield*/, response.value()];
+                    case 2: return [2 /*return*/, _a.sent()];
+                }
+            });
+        });
+    };
+    /**
+     * Starts a new run of the same email on this run\'s finished email clients that can capture the inbox list. Only each inbox list capture that succeeds is charged, as one render; the clients\' own renders are free. Returns the existing inbox list run for this run when one has not failed.
+     * Capture the inbox list for a device preview run
+     */
+    DevicePreviewsControllerApi.prototype.createDevicePreviewInboxListRunRaw = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var queryParameters, headerParameters, response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (requestParameters.runId === null ||
+                            requestParameters.runId === undefined) {
+                            throw new runtime.RequiredError('runId', 'Required parameter requestParameters.runId was null or undefined when calling createDevicePreviewInboxListRun.');
+                        }
+                        queryParameters = {};
+                        headerParameters = {};
+                        if (this.configuration && this.configuration.apiKey) {
+                            headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+                        }
+                        return [4 /*yield*/, this.request({
+                                path: "/emails/device-previews/{runId}/inbox-list".replace("{".concat('runId', "}"), encodeURIComponent(String(requestParameters.runId))),
+                                method: 'POST',
+                                headers: headerParameters,
+                                query: queryParameters,
+                            }, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [2 /*return*/, new runtime.JSONApiResponse(response, function (jsonValue) {
+                                return (0, models_1.CreateDevicePreviewRunResultFromJSON)(jsonValue);
+                            })];
+                }
+            });
+        });
+    };
+    /**
+     * Starts a new run of the same email on this run\'s finished email clients that can capture the inbox list. Only each inbox list capture that succeeds is charged, as one render; the clients\' own renders are free. Returns the existing inbox list run for this run when one has not failed.
+     * Capture the inbox list for a device preview run
+     */
+    DevicePreviewsControllerApi.prototype.createDevicePreviewInboxListRun = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.createDevicePreviewInboxListRunRaw(requestParameters, initOverrides)];
                     case 1:
                         response = _a.sent();
                         return [4 /*yield*/, response.value()];
@@ -411,6 +515,12 @@ var DevicePreviewsControllerApi = /** @class */ (function (_super) {
                         }
                         if (requestParameters.senderDomain !== undefined) {
                             queryParameters['senderDomain'] = requestParameters.senderDomain;
+                        }
+                        if (requestParameters.folderId !== undefined) {
+                            queryParameters['folderId'] = requestParameters.folderId;
+                        }
+                        if (requestParameters.captureInboxList !== undefined) {
+                            queryParameters['captureInboxList'] = requestParameters.captureInboxList;
                         }
                         headerParameters = {};
                         if (this.configuration && this.configuration.apiKey) {
@@ -596,6 +706,12 @@ var DevicePreviewsControllerApi = /** @class */ (function (_super) {
                         if (requestParameters.targets) {
                             queryParameters['targets'] = requestParameters.targets;
                         }
+                        if (requestParameters.folderId !== undefined) {
+                            queryParameters['folderId'] = requestParameters.folderId;
+                        }
+                        if (requestParameters.captureInboxList !== undefined) {
+                            queryParameters['captureInboxList'] = requestParameters.captureInboxList;
+                        }
                         headerParameters = {};
                         if (this.configuration && this.configuration.apiKey) {
                             headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
@@ -671,6 +787,12 @@ var DevicePreviewsControllerApi = /** @class */ (function (_super) {
                         if (requestParameters.targets) {
                             queryParameters['targets'] = requestParameters.targets;
                         }
+                        if (requestParameters.folderId !== undefined) {
+                            queryParameters['folderId'] = requestParameters.folderId;
+                        }
+                        if (requestParameters.captureInboxList !== undefined) {
+                            queryParameters['captureInboxList'] = requestParameters.captureInboxList;
+                        }
                         headerParameters = {};
                         if (this.configuration && this.configuration.apiKey) {
                             headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
@@ -699,6 +821,62 @@ var DevicePreviewsControllerApi = /** @class */ (function (_super) {
             return __generator(this, function (_a) {
                 switch (_a.label) {
                     case 0: return [4 /*yield*/, this.createDevicePreviewRunFromRawImportRaw(requestParameters, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [4 /*yield*/, response.value()];
+                    case 2: return [2 /*return*/, _a.sent()];
+                }
+            });
+        });
+    };
+    /**
+     * Approve a device preview run or request changes
+     */
+    DevicePreviewsControllerApi.prototype.createDevicePreviewRunReviewDecisionRaw = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var queryParameters, headerParameters, response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (requestParameters.runId === null ||
+                            requestParameters.runId === undefined) {
+                            throw new runtime.RequiredError('runId', 'Required parameter requestParameters.runId was null or undefined when calling createDevicePreviewRunReviewDecision.');
+                        }
+                        if (requestParameters.createDevicePreviewReviewDecisionOptions === null ||
+                            requestParameters.createDevicePreviewReviewDecisionOptions === undefined) {
+                            throw new runtime.RequiredError('createDevicePreviewReviewDecisionOptions', 'Required parameter requestParameters.createDevicePreviewReviewDecisionOptions was null or undefined when calling createDevicePreviewRunReviewDecision.');
+                        }
+                        queryParameters = {};
+                        headerParameters = {};
+                        headerParameters['Content-Type'] = 'application/json';
+                        if (this.configuration && this.configuration.apiKey) {
+                            headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+                        }
+                        return [4 /*yield*/, this.request({
+                                path: "/emails/device-previews/{runId}/review".replace("{".concat('runId', "}"), encodeURIComponent(String(requestParameters.runId))),
+                                method: 'POST',
+                                headers: headerParameters,
+                                query: queryParameters,
+                                body: (0, models_1.CreateDevicePreviewReviewDecisionOptionsToJSON)(requestParameters.createDevicePreviewReviewDecisionOptions),
+                            }, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [2 /*return*/, new runtime.JSONApiResponse(response, function (jsonValue) {
+                                return (0, models_1.DevicePreviewReviewDecisionDtoFromJSON)(jsonValue);
+                            })];
+                }
+            });
+        });
+    };
+    /**
+     * Approve a device preview run or request changes
+     */
+    DevicePreviewsControllerApi.prototype.createDevicePreviewRunReviewDecision = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.createDevicePreviewRunReviewDecisionRaw(requestParameters, initOverrides)];
                     case 1:
                         response = _a.sent();
                         return [4 /*yield*/, response.value()];
@@ -751,6 +929,56 @@ var DevicePreviewsControllerApi = /** @class */ (function (_super) {
             return __generator(this, function (_a) {
                 switch (_a.label) {
                     case 0: return [4 /*yield*/, this.createDevicePreviewShareLinkRaw(requestParameters, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [4 /*yield*/, response.value()];
+                    case 2: return [2 /*return*/, _a.sent()];
+                }
+            });
+        });
+    };
+    /**
+     * Delete a folder, preserving renders and child folders
+     */
+    DevicePreviewsControllerApi.prototype.deleteDevicePreviewFolderRaw = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var queryParameters, headerParameters, response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (requestParameters.folderId === null ||
+                            requestParameters.folderId === undefined) {
+                            throw new runtime.RequiredError('folderId', 'Required parameter requestParameters.folderId was null or undefined when calling deleteDevicePreviewFolder.');
+                        }
+                        queryParameters = {};
+                        headerParameters = {};
+                        if (this.configuration && this.configuration.apiKey) {
+                            headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+                        }
+                        return [4 /*yield*/, this.request({
+                                path: "/emails/device-previews/folders/{folderId}".replace("{".concat('folderId', "}"), encodeURIComponent(String(requestParameters.folderId))),
+                                method: 'DELETE',
+                                headers: headerParameters,
+                                query: queryParameters,
+                            }, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [2 /*return*/, new runtime.JSONApiResponse(response, function (jsonValue) {
+                                return (0, models_1.DeleteDevicePreviewFolderResultFromJSON)(jsonValue);
+                            })];
+                }
+            });
+        });
+    };
+    /**
+     * Delete a folder, preserving renders and child folders
+     */
+    DevicePreviewsControllerApi.prototype.deleteDevicePreviewFolder = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.deleteDevicePreviewFolderRaw(requestParameters, initOverrides)];
                     case 1:
                         response = _a.sent();
                         return [4 /*yield*/, response.value()];
@@ -1250,6 +1478,10 @@ var DevicePreviewsControllerApi = /** @class */ (function (_super) {
                         if (requestParameters.limit !== undefined) {
                             queryParameters['limit'] = requestParameters.limit;
                         }
+                        if (requestParameters.recipientEmailAddress !== undefined) {
+                            queryParameters['recipientEmailAddress'] =
+                                requestParameters.recipientEmailAddress;
+                        }
                         headerParameters = {};
                         if (this.configuration && this.configuration.apiKey) {
                             headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
@@ -1398,6 +1630,102 @@ var DevicePreviewsControllerApi = /** @class */ (function (_super) {
             return __generator(this, function (_a) {
                 switch (_a.label) {
                     case 0: return [4 /*yield*/, this.getDevicePreviewFeedbackItemsRaw(requestParameters, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [4 /*yield*/, response.value()];
+                    case 2: return [2 /*return*/, _a.sent()];
+                }
+            });
+        });
+    };
+    /**
+     * Get a device preview folder
+     */
+    DevicePreviewsControllerApi.prototype.getDevicePreviewFolderRaw = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var queryParameters, headerParameters, response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (requestParameters.folderId === null ||
+                            requestParameters.folderId === undefined) {
+                            throw new runtime.RequiredError('folderId', 'Required parameter requestParameters.folderId was null or undefined when calling getDevicePreviewFolder.');
+                        }
+                        queryParameters = {};
+                        headerParameters = {};
+                        if (this.configuration && this.configuration.apiKey) {
+                            headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+                        }
+                        return [4 /*yield*/, this.request({
+                                path: "/emails/device-previews/folders/{folderId}".replace("{".concat('folderId', "}"), encodeURIComponent(String(requestParameters.folderId))),
+                                method: 'GET',
+                                headers: headerParameters,
+                                query: queryParameters,
+                            }, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [2 /*return*/, new runtime.JSONApiResponse(response, function (jsonValue) {
+                                return (0, models_1.DevicePreviewFolderDtoFromJSON)(jsonValue);
+                            })];
+                }
+            });
+        });
+    };
+    /**
+     * Get a device preview folder
+     */
+    DevicePreviewsControllerApi.prototype.getDevicePreviewFolder = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.getDevicePreviewFolderRaw(requestParameters, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [4 /*yield*/, response.value()];
+                    case 2: return [2 /*return*/, _a.sent()];
+                }
+            });
+        });
+    };
+    /**
+     * List device preview folders
+     */
+    DevicePreviewsControllerApi.prototype.getDevicePreviewFoldersRaw = function (initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var queryParameters, headerParameters, response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        queryParameters = {};
+                        headerParameters = {};
+                        if (this.configuration && this.configuration.apiKey) {
+                            headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+                        }
+                        return [4 /*yield*/, this.request({
+                                path: "/emails/device-previews/folders",
+                                method: 'GET',
+                                headers: headerParameters,
+                                query: queryParameters,
+                            }, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [2 /*return*/, new runtime.JSONApiResponse(response, function (jsonValue) {
+                                return jsonValue.map(models_1.DevicePreviewFolderDtoFromJSON);
+                            })];
+                }
+            });
+        });
+    };
+    /**
+     * List device preview folders
+     */
+    DevicePreviewsControllerApi.prototype.getDevicePreviewFolders = function (initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.getDevicePreviewFoldersRaw(initOverrides)];
                     case 1:
                         response = _a.sent();
                         return [4 /*yield*/, response.value()];
@@ -1757,6 +2085,56 @@ var DevicePreviewsControllerApi = /** @class */ (function (_super) {
         });
     };
     /**
+     * Get the review status and decision history of a device preview run
+     */
+    DevicePreviewsControllerApi.prototype.getDevicePreviewRunReviewRaw = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var queryParameters, headerParameters, response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (requestParameters.runId === null ||
+                            requestParameters.runId === undefined) {
+                            throw new runtime.RequiredError('runId', 'Required parameter requestParameters.runId was null or undefined when calling getDevicePreviewRunReview.');
+                        }
+                        queryParameters = {};
+                        headerParameters = {};
+                        if (this.configuration && this.configuration.apiKey) {
+                            headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+                        }
+                        return [4 /*yield*/, this.request({
+                                path: "/emails/device-previews/{runId}/review".replace("{".concat('runId', "}"), encodeURIComponent(String(requestParameters.runId))),
+                                method: 'GET',
+                                headers: headerParameters,
+                                query: queryParameters,
+                            }, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [2 /*return*/, new runtime.JSONApiResponse(response, function (jsonValue) {
+                                return (0, models_1.DevicePreviewReviewSummaryDtoFromJSON)(jsonValue);
+                            })];
+                }
+            });
+        });
+    };
+    /**
+     * Get the review status and decision history of a device preview run
+     */
+    DevicePreviewsControllerApi.prototype.getDevicePreviewRunReview = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.getDevicePreviewRunReviewRaw(requestParameters, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [4 /*yield*/, response.value()];
+                    case 2: return [2 /*return*/, _a.sent()];
+                }
+            });
+        });
+    };
+    /**
      * Get a device preview screenshot image
      */
     DevicePreviewsControllerApi.prototype.getDevicePreviewRunScreenshotRaw = function (requestParameters, initOverrides) {
@@ -1990,6 +2368,15 @@ var DevicePreviewsControllerApi = /** @class */ (function (_super) {
                         if (requestParameters.hydrateThumbnail !== undefined) {
                             queryParameters['hydrateThumbnail'] = requestParameters.hydrateThumbnail;
                         }
+                        if (requestParameters.folderId !== undefined) {
+                            queryParameters['folderId'] = requestParameters.folderId;
+                        }
+                        if (requestParameters.unfiledOnly !== undefined) {
+                            queryParameters['unfiledOnly'] = requestParameters.unfiledOnly;
+                        }
+                        if (requestParameters.emailId !== undefined) {
+                            queryParameters['emailId'] = requestParameters.emailId;
+                        }
                         headerParameters = {};
                         if (this.configuration && this.configuration.apiKey) {
                             headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
@@ -2206,6 +2593,9 @@ var DevicePreviewsControllerApi = /** @class */ (function (_super) {
                             throw new runtime.RequiredError('screenshotId', 'Required parameter requestParameters.screenshotId was null or undefined when calling getDevicePreviewSharedResultScreenshot.');
                         }
                         queryParameters = {};
+                        if (requestParameters.variant !== undefined) {
+                            queryParameters['variant'] = requestParameters.variant;
+                        }
                         headerParameters = {};
                         if (this.configuration && this.configuration.apiKey) {
                             headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
@@ -2282,6 +2672,58 @@ var DevicePreviewsControllerApi = /** @class */ (function (_super) {
             return __generator(this, function (_a) {
                 switch (_a.label) {
                     case 0: return [4 /*yield*/, this.getDevicePreviewTargetsRaw(initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [4 /*yield*/, response.value()];
+                    case 2: return [2 /*return*/, _a.sent()];
+                }
+            });
+        });
+    };
+    /**
+     * Move device preview runs to a folder or Unfiled
+     */
+    DevicePreviewsControllerApi.prototype.moveDevicePreviewRunsRaw = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var queryParameters, headerParameters, response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (requestParameters.moveDevicePreviewRunsOptions === null ||
+                            requestParameters.moveDevicePreviewRunsOptions === undefined) {
+                            throw new runtime.RequiredError('moveDevicePreviewRunsOptions', 'Required parameter requestParameters.moveDevicePreviewRunsOptions was null or undefined when calling moveDevicePreviewRuns.');
+                        }
+                        queryParameters = {};
+                        headerParameters = {};
+                        headerParameters['Content-Type'] = 'application/json';
+                        if (this.configuration && this.configuration.apiKey) {
+                            headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+                        }
+                        return [4 /*yield*/, this.request({
+                                path: "/emails/device-previews/folders/runs",
+                                method: 'PUT',
+                                headers: headerParameters,
+                                query: queryParameters,
+                                body: (0, models_1.MoveDevicePreviewRunsOptionsToJSON)(requestParameters.moveDevicePreviewRunsOptions),
+                            }, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [2 /*return*/, new runtime.JSONApiResponse(response, function (jsonValue) {
+                                return (0, models_1.MoveDevicePreviewRunsResultFromJSON)(jsonValue);
+                            })];
+                }
+            });
+        });
+    };
+    /**
+     * Move device preview runs to a folder or Unfiled
+     */
+    DevicePreviewsControllerApi.prototype.moveDevicePreviewRuns = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.moveDevicePreviewRunsRaw(requestParameters, initOverrides)];
                     case 1:
                         response = _a.sent();
                         return [4 /*yield*/, response.value()];
@@ -2457,6 +2899,62 @@ var DevicePreviewsControllerApi = /** @class */ (function (_super) {
         });
     };
     /**
+     * Rename or move a device preview folder
+     */
+    DevicePreviewsControllerApi.prototype.updateDevicePreviewFolderRaw = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var queryParameters, headerParameters, response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (requestParameters.folderId === null ||
+                            requestParameters.folderId === undefined) {
+                            throw new runtime.RequiredError('folderId', 'Required parameter requestParameters.folderId was null or undefined when calling updateDevicePreviewFolder.');
+                        }
+                        if (requestParameters.updateDevicePreviewFolderOptions === null ||
+                            requestParameters.updateDevicePreviewFolderOptions === undefined) {
+                            throw new runtime.RequiredError('updateDevicePreviewFolderOptions', 'Required parameter requestParameters.updateDevicePreviewFolderOptions was null or undefined when calling updateDevicePreviewFolder.');
+                        }
+                        queryParameters = {};
+                        headerParameters = {};
+                        headerParameters['Content-Type'] = 'application/json';
+                        if (this.configuration && this.configuration.apiKey) {
+                            headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+                        }
+                        return [4 /*yield*/, this.request({
+                                path: "/emails/device-previews/folders/{folderId}".replace("{".concat('folderId', "}"), encodeURIComponent(String(requestParameters.folderId))),
+                                method: 'PUT',
+                                headers: headerParameters,
+                                query: queryParameters,
+                                body: (0, models_1.UpdateDevicePreviewFolderOptionsToJSON)(requestParameters.updateDevicePreviewFolderOptions),
+                            }, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [2 /*return*/, new runtime.JSONApiResponse(response, function (jsonValue) {
+                                return (0, models_1.DevicePreviewFolderDtoFromJSON)(jsonValue);
+                            })];
+                }
+            });
+        });
+    };
+    /**
+     * Rename or move a device preview folder
+     */
+    DevicePreviewsControllerApi.prototype.updateDevicePreviewFolder = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.updateDevicePreviewFolderRaw(requestParameters, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [4 /*yield*/, response.value()];
+                    case 2: return [2 /*return*/, _a.sent()];
+                }
+            });
+        });
+    };
+    /**
      * Update a device preview profile
      */
     DevicePreviewsControllerApi.prototype.updateDevicePreviewProfileRaw = function (requestParameters, initOverrides) {
@@ -2622,6 +3120,10 @@ var DevicePreviewsControllerApi = /** @class */ (function (_super) {
                         if (requestParameters.pollIntervalMillis !== undefined) {
                             queryParameters['pollIntervalMillis'] =
                                 requestParameters.pollIntervalMillis;
+                        }
+                        if (requestParameters.recipientEmailAddress !== undefined) {
+                            queryParameters['recipientEmailAddress'] =
+                                requestParameters.recipientEmailAddress;
                         }
                         headerParameters = {};
                         if (this.configuration && this.configuration.apiKey) {

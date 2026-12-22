@@ -73,8 +73,7 @@ export enum DomainNameRecordLabelEnum {
   SPF = 'SPF',
   DKIM = 'DKIM',
   DMARC = 'DMARC',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

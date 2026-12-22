@@ -77,8 +77,8 @@ export function EmailWarmupTodayDtoFromJSONTyped(
     nextSendAt: !exists(json, 'nextSendAt')
       ? undefined
       : json['nextSendAt'] === null
-      ? null
-      : new Date(json['nextSendAt']),
+        ? null
+        : new Date(json['nextSendAt']),
   };
 }
 
@@ -101,7 +101,7 @@ export function EmailWarmupTodayDtoToJSON(
       value.nextSendAt === undefined
         ? undefined
         : value.nextSendAt === null
-        ? null
-        : value.nextSendAt.toISOString(),
+          ? null
+          : value.nextSendAt.toISOString(),
   };
 }

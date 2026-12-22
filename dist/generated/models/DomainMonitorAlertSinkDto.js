@@ -27,8 +27,7 @@ var DomainMonitorAlertSinkDtoTypeEnum;
     DomainMonitorAlertSinkDtoTypeEnum["WEBHOOK"] = "WEBHOOK";
     DomainMonitorAlertSinkDtoTypeEnum["SLACK"] = "SLACK";
     DomainMonitorAlertSinkDtoTypeEnum["TEAMS"] = "TEAMS";
-})(DomainMonitorAlertSinkDtoTypeEnum || (exports.DomainMonitorAlertSinkDtoTypeEnum = DomainMonitorAlertSinkDtoTypeEnum = {}));
-/**
+})(DomainMonitorAlertSinkDtoTypeEnum || (exports.DomainMonitorAlertSinkDtoTypeEnum = DomainMonitorAlertSinkDtoTypeEnum = {})); /**
  * @export
  * @enum {string}
  */

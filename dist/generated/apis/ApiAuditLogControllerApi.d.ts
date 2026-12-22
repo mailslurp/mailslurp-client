@@ -10,7 +10,10 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import { AuditLogEventDto, AuditLogPageDto, AuditLogSearchOptions } from '../models';
+import { AuditLogCsvExportOptions, AuditLogEventDto, AuditLogPageDto, AuditLogSearchOptions } from '../models';
+export interface ExportAuditLogsCsvRequest {
+    auditLogCsvExportOptions: AuditLogCsvExportOptions;
+}
 export interface GetAuditLogByEventIdRequest {
     eventId: string;
     since?: Date;
@@ -38,6 +41,14 @@ export interface SearchAuditLogsRequest {
  *
  */
 export declare class ApiAuditLogControllerApi extends runtime.BaseAPI {
+    /**
+     * Download matching audit log events as CSV
+     */
+    exportAuditLogsCsvRaw(requestParameters: ExportAuditLogsCsvRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<Blob>>;
+    /**
+     * Download matching audit log events as CSV
+     */
+    exportAuditLogsCsv(requestParameters: ExportAuditLogsCsvRequest, initOverrides?: RequestInit): Promise<Blob>;
     /**
      */
     getAuditLogByEventIdRaw(requestParameters: GetAuditLogByEventIdRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<AuditLogEventDto>>;

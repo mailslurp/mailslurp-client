@@ -26,7 +26,7 @@ export interface CreateRulesetOptions {
    */
   scope: CreateRulesetOptionsScopeEnum;
   /**
-   * Action to be taken when the ruleset matches an email for the given scope. For example: `BLOCK` action with target `*` and scope `SENDING_EMAILS` blocks sending to all recipients. Note `ALLOW` takes precedent over `BLOCK`. `FILTER_REMOVE` is like block but will remove offending email addresses during a send or receive event instead of blocking the action.
+   * Action to be taken when the ruleset matches an email for the given scope. For example: `BLOCK` action with target `*` and scope `SENDING_EMAILS` blocks sending to all recipients. Note `ALLOW` takes precedent over `BLOCK`. `FILTER_REMOVE` is like block but will remove offending email addresses during a send or receive event instead of blocking the action. `BOUNCE_MAILBOX_FULL` returns `452 4.2.2`, `BOUNCE_POLICY_REJECTED` returns `550 5.7.1`, `BOUNCE_MESSAGE_TOO_LARGE` returns `552 5.3.4` after the message body, and `BOUNCE_TEMPORARILY_UNAVAILABLE` returns `451 4.3.2` during a two-minute window after creation or re-enabling. These four actions require a receiving rule on a bounce simulation inbox.
    * @type {string}
    * @memberof CreateRulesetOptions
    */
@@ -48,8 +48,7 @@ export enum CreateRulesetOptionsScopeEnum {
   SENDING_EMAILS = 'SENDING_EMAILS',
   RECEIVING_SMS = 'RECEIVING_SMS',
   SENDING_SMS = 'SENDING_SMS',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -59,6 +58,10 @@ export enum CreateRulesetOptionsActionEnum {
   FILTER_REMOVE = 'FILTER_REMOVE',
   BOUNCE_SOFT = 'BOUNCE_SOFT',
   BOUNCE_HARD = 'BOUNCE_HARD',
+  BOUNCE_MAILBOX_FULL = 'BOUNCE_MAILBOX_FULL',
+  BOUNCE_POLICY_REJECTED = 'BOUNCE_POLICY_REJECTED',
+  BOUNCE_MESSAGE_TOO_LARGE = 'BOUNCE_MESSAGE_TOO_LARGE',
+  BOUNCE_TEMPORARILY_UNAVAILABLE = 'BOUNCE_TEMPORARILY_UNAVAILABLE',
 }
 
 export function CreateRulesetOptionsFromJSON(json: any): CreateRulesetOptions {

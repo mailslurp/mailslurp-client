@@ -28,8 +28,7 @@ var InboxPlacementDomainMonitorSummaryDtoStateEnum;
     InboxPlacementDomainMonitorSummaryDtoStateEnum["QUICK_CHECK_READY"] = "QUICK_CHECK_READY";
     InboxPlacementDomainMonitorSummaryDtoStateEnum["PROVIDER_MANAGED"] = "PROVIDER_MANAGED";
     InboxPlacementDomainMonitorSummaryDtoStateEnum["ERROR"] = "ERROR";
-})(InboxPlacementDomainMonitorSummaryDtoStateEnum || (exports.InboxPlacementDomainMonitorSummaryDtoStateEnum = InboxPlacementDomainMonitorSummaryDtoStateEnum = {}));
-/**
+})(InboxPlacementDomainMonitorSummaryDtoStateEnum || (exports.InboxPlacementDomainMonitorSummaryDtoStateEnum = InboxPlacementDomainMonitorSummaryDtoStateEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -39,8 +38,7 @@ var InboxPlacementDomainMonitorSummaryDtoSourceEnum;
     InboxPlacementDomainMonitorSummaryDtoSourceEnum["QUICK_CHECK"] = "QUICK_CHECK";
     InboxPlacementDomainMonitorSummaryDtoSourceEnum["OBSERVED_MESSAGE"] = "OBSERVED_MESSAGE";
     InboxPlacementDomainMonitorSummaryDtoSourceEnum["PERSISTENT_MONITOR"] = "PERSISTENT_MONITOR";
-})(InboxPlacementDomainMonitorSummaryDtoSourceEnum || (exports.InboxPlacementDomainMonitorSummaryDtoSourceEnum = InboxPlacementDomainMonitorSummaryDtoSourceEnum = {}));
-/**
+})(InboxPlacementDomainMonitorSummaryDtoSourceEnum || (exports.InboxPlacementDomainMonitorSummaryDtoSourceEnum = InboxPlacementDomainMonitorSummaryDtoSourceEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -50,8 +48,7 @@ var InboxPlacementDomainMonitorSummaryDtoStatusEnum;
     InboxPlacementDomainMonitorSummaryDtoStatusEnum["DEGRADED"] = "DEGRADED";
     InboxPlacementDomainMonitorSummaryDtoStatusEnum["CRITICAL"] = "CRITICAL";
     InboxPlacementDomainMonitorSummaryDtoStatusEnum["FAILED"] = "FAILED";
-})(InboxPlacementDomainMonitorSummaryDtoStatusEnum || (exports.InboxPlacementDomainMonitorSummaryDtoStatusEnum = InboxPlacementDomainMonitorSummaryDtoStatusEnum = {}));
-/**
+})(InboxPlacementDomainMonitorSummaryDtoStatusEnum || (exports.InboxPlacementDomainMonitorSummaryDtoStatusEnum = InboxPlacementDomainMonitorSummaryDtoStatusEnum = {})); /**
  * @export
  * @enum {string}
  */

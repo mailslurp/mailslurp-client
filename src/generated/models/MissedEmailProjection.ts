@@ -30,7 +30,7 @@ export interface MissedEmailProjection {
    * @type {string}
    * @memberof MissedEmailProjection
    */
-  userId?: string | null;
+  id: string;
   /**
    *
    * @type {string}
@@ -48,7 +48,7 @@ export interface MissedEmailProjection {
    * @type {string}
    * @memberof MissedEmailProjection
    */
-  id: string;
+  userId?: string | null;
 }
 
 export function MissedEmailProjectionFromJSON(
@@ -66,10 +66,10 @@ export function MissedEmailProjectionFromJSONTyped(
   }
   return {
     from: !exists(json, 'from') ? undefined : json['from'],
-    userId: !exists(json, 'userId') ? undefined : json['userId'],
+    id: json['id'],
     subject: !exists(json, 'subject') ? undefined : json['subject'],
     createdAt: new Date(json['createdAt']),
-    id: json['id'],
+    userId: !exists(json, 'userId') ? undefined : json['userId'],
   };
 }
 
@@ -84,9 +84,9 @@ export function MissedEmailProjectionToJSON(
   }
   return {
     from: value.from,
-    userId: value.userId,
+    id: value.id,
     subject: value.subject,
     createdAt: value.createdAt.toISOString(),
-    id: value.id,
+    userId: value.userId,
   };
 }

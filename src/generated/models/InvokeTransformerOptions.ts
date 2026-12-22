@@ -96,8 +96,7 @@ export enum InvokeTransformerOptionsEntityTypeEnum {
   EMAIL = 'EMAIL',
   SMS = 'SMS',
   ATTACHMENT = 'ATTACHMENT',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

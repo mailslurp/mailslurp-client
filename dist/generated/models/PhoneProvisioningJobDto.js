@@ -38,8 +38,7 @@ var PhoneProvisioningJobDtoPhoneCountryEnum;
     PhoneProvisioningJobDtoPhoneCountryEnum["IL"] = "IL";
     PhoneProvisioningJobDtoPhoneCountryEnum["FI"] = "FI";
     PhoneProvisioningJobDtoPhoneCountryEnum["SE"] = "SE";
-})(PhoneProvisioningJobDtoPhoneCountryEnum || (exports.PhoneProvisioningJobDtoPhoneCountryEnum = PhoneProvisioningJobDtoPhoneCountryEnum = {}));
-/**
+})(PhoneProvisioningJobDtoPhoneCountryEnum || (exports.PhoneProvisioningJobDtoPhoneCountryEnum = PhoneProvisioningJobDtoPhoneCountryEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -48,8 +47,7 @@ var PhoneProvisioningJobDtoPhoneVariantEnum;
     PhoneProvisioningJobDtoPhoneVariantEnum["LOCAL"] = "LOCAL";
     PhoneProvisioningJobDtoPhoneVariantEnum["MOBILE"] = "MOBILE";
     PhoneProvisioningJobDtoPhoneVariantEnum["TOLL_FREE"] = "TOLL_FREE";
-})(PhoneProvisioningJobDtoPhoneVariantEnum || (exports.PhoneProvisioningJobDtoPhoneVariantEnum = PhoneProvisioningJobDtoPhoneVariantEnum = {}));
-/**
+})(PhoneProvisioningJobDtoPhoneVariantEnum || (exports.PhoneProvisioningJobDtoPhoneVariantEnum = PhoneProvisioningJobDtoPhoneVariantEnum = {})); /**
  * @export
  * @enum {string}
  */

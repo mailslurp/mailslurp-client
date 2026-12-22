@@ -41,8 +41,7 @@ export interface SmsMatchOption {
 export declare enum SmsMatchOptionFieldEnum {
     BODY = "BODY",
     FROM = "FROM"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

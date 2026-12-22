@@ -24,6 +24,18 @@ export interface MissedSmsProjection {
    * @type {string}
    * @memberof MissedSmsProjection
    */
+  id: string;
+  /**
+   *
+   * @type {Date}
+   * @memberof MissedSmsProjection
+   */
+  createdAt: Date;
+  /**
+   *
+   * @type {string}
+   * @memberof MissedSmsProjection
+   */
   userId: string;
   /**
    *
@@ -31,12 +43,6 @@ export interface MissedSmsProjection {
    * @memberof MissedSmsProjection
    */
   phoneNumber: string;
-  /**
-   *
-   * @type {Date}
-   * @memberof MissedSmsProjection
-   */
-  createdAt: Date;
   /**
    *
    * @type {string}
@@ -49,12 +55,6 @@ export interface MissedSmsProjection {
    * @memberof MissedSmsProjection
    */
   sid: string;
-  /**
-   *
-   * @type {string}
-   * @memberof MissedSmsProjection
-   */
-  id: string;
 }
 
 export function MissedSmsProjectionFromJSON(json: any): MissedSmsProjection {
@@ -69,12 +69,12 @@ export function MissedSmsProjectionFromJSONTyped(
     return json;
   }
   return {
+    id: json['id'],
+    createdAt: new Date(json['createdAt']),
     userId: json['userId'],
     phoneNumber: json['phoneNumber'],
-    createdAt: new Date(json['createdAt']),
     fromNumber: json['fromNumber'],
     sid: json['sid'],
-    id: json['id'],
   };
 }
 
@@ -88,11 +88,11 @@ export function MissedSmsProjectionToJSON(
     return null;
   }
   return {
+    id: value.id,
+    createdAt: value.createdAt.toISOString(),
     userId: value.userId,
     phoneNumber: value.phoneNumber,
-    createdAt: value.createdAt.toISOString(),
     fromNumber: value.fromNumber,
     sid: value.sid,
-    id: value.id,
   };
 }

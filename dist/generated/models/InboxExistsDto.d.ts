@@ -33,6 +33,27 @@ export interface InboxExistsDto {
      * @memberof InboxExistsDto
      */
     hardBounce?: boolean | null;
+    /**
+     * Selected SMTP bounce simulation action, if any
+     * @type {string}
+     * @memberof InboxExistsDto
+     */
+    simulationAction?: InboxExistsDtoSimulationActionEnum;
+}
+/**
+ * @export
+ * @enum {string}
+ */
+export declare enum InboxExistsDtoSimulationActionEnum {
+    BLOCK = "BLOCK",
+    ALLOW = "ALLOW",
+    FILTER_REMOVE = "FILTER_REMOVE",
+    BOUNCE_SOFT = "BOUNCE_SOFT",
+    BOUNCE_HARD = "BOUNCE_HARD",
+    BOUNCE_MAILBOX_FULL = "BOUNCE_MAILBOX_FULL",
+    BOUNCE_POLICY_REJECTED = "BOUNCE_POLICY_REJECTED",
+    BOUNCE_MESSAGE_TOO_LARGE = "BOUNCE_MESSAGE_TOO_LARGE",
+    BOUNCE_TEMPORARILY_UNAVAILABLE = "BOUNCE_TEMPORARILY_UNAVAILABLE"
 }
 export declare function InboxExistsDtoFromJSON(json: any): InboxExistsDto;
 export declare function InboxExistsDtoFromJSONTyped(json: any, ignoreDiscriminator: boolean): InboxExistsDto;

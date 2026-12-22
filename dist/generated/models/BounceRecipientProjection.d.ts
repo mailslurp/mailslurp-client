@@ -20,6 +20,12 @@ export interface BounceRecipientProjection {
      * @type {string}
      * @memberof BounceRecipientProjection
      */
+    id?: string | null;
+    /**
+     *
+     * @type {string}
+     * @memberof BounceRecipientProjection
+     */
     status?: string | null;
     /**
      *
@@ -32,13 +38,13 @@ export interface BounceRecipientProjection {
      * @type {string}
      * @memberof BounceRecipientProjection
      */
-    action?: string | null;
+    recipient: string;
     /**
      *
      * @type {string}
      * @memberof BounceRecipientProjection
      */
-    recipient: string;
+    action?: string | null;
     /**
      *
      * @type {string}
@@ -51,12 +57,6 @@ export interface BounceRecipientProjection {
      * @memberof BounceRecipientProjection
      */
     sentEmailId?: string | null;
-    /**
-     *
-     * @type {string}
-     * @memberof BounceRecipientProjection
-     */
-    id?: string | null;
 }
 export declare function BounceRecipientProjectionFromJSON(json: any): BounceRecipientProjection;
 export declare function BounceRecipientProjectionFromJSONTyped(json: any, ignoreDiscriminator: boolean): BounceRecipientProjection;

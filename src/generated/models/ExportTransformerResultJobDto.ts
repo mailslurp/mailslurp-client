@@ -72,8 +72,7 @@ export enum ExportTransformerResultJobDtoStatusEnum {
   IN_PROGRESS = 'IN_PROGRESS',
   ERROR = 'ERROR',
   SUCCESS = 'SUCCESS',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

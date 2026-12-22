@@ -37,6 +37,28 @@ export interface InboxExistsDto {
    * @memberof InboxExistsDto
    */
   hardBounce?: boolean | null;
+  /**
+   * Selected SMTP bounce simulation action, if any
+   * @type {string}
+   * @memberof InboxExistsDto
+   */
+  simulationAction?: InboxExistsDtoSimulationActionEnum;
+}
+
+/**
+ * @export
+ * @enum {string}
+ */
+export enum InboxExistsDtoSimulationActionEnum {
+  BLOCK = 'BLOCK',
+  ALLOW = 'ALLOW',
+  FILTER_REMOVE = 'FILTER_REMOVE',
+  BOUNCE_SOFT = 'BOUNCE_SOFT',
+  BOUNCE_HARD = 'BOUNCE_HARD',
+  BOUNCE_MAILBOX_FULL = 'BOUNCE_MAILBOX_FULL',
+  BOUNCE_POLICY_REJECTED = 'BOUNCE_POLICY_REJECTED',
+  BOUNCE_MESSAGE_TOO_LARGE = 'BOUNCE_MESSAGE_TOO_LARGE',
+  BOUNCE_TEMPORARILY_UNAVAILABLE = 'BOUNCE_TEMPORARILY_UNAVAILABLE',
 }
 
 export function InboxExistsDtoFromJSON(json: any): InboxExistsDto {
@@ -54,6 +76,9 @@ export function InboxExistsDtoFromJSONTyped(
     _exists: json['exists'],
     softBounce: !exists(json, 'softBounce') ? undefined : json['softBounce'],
     hardBounce: !exists(json, 'hardBounce') ? undefined : json['hardBounce'],
+    simulationAction: !exists(json, 'simulationAction')
+      ? undefined
+      : json['simulationAction'],
   };
 }
 
@@ -68,5 +93,6 @@ export function InboxExistsDtoToJSON(value?: InboxExistsDto | null): any {
     exists: value._exists,
     softBounce: value.softBounce,
     hardBounce: value.hardBounce,
+    simulationAction: value.simulationAction,
   };
 }

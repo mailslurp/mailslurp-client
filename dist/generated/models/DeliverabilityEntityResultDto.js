@@ -38,8 +38,7 @@ var DeliverabilityEntityResultDtoPhoneCountryEnum;
     DeliverabilityEntityResultDtoPhoneCountryEnum["IL"] = "IL";
     DeliverabilityEntityResultDtoPhoneCountryEnum["FI"] = "FI";
     DeliverabilityEntityResultDtoPhoneCountryEnum["SE"] = "SE";
-})(DeliverabilityEntityResultDtoPhoneCountryEnum || (exports.DeliverabilityEntityResultDtoPhoneCountryEnum = DeliverabilityEntityResultDtoPhoneCountryEnum = {}));
-/**
+})(DeliverabilityEntityResultDtoPhoneCountryEnum || (exports.DeliverabilityEntityResultDtoPhoneCountryEnum = DeliverabilityEntityResultDtoPhoneCountryEnum = {})); /**
  * @export
  * @enum {string}
  */

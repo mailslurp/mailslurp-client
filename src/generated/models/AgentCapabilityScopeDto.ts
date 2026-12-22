@@ -43,6 +43,12 @@ export interface AgentCapabilityScopeDto {
    * @memberof AgentCapabilityScopeDto
    */
   phoneNumberIds: Set<string>;
+  /**
+   *
+   * @type {boolean}
+   * @memberof AgentCapabilityScopeDto
+   */
+  allPhoneNumbers: boolean;
 }
 
 export function AgentCapabilityScopeDtoFromJSON(
@@ -63,6 +69,7 @@ export function AgentCapabilityScopeDtoFromJSONTyped(
     inboxIds: json['inboxIds'],
     inboxTags: json['inboxTags'],
     phoneNumberIds: json['phoneNumberIds'],
+    allPhoneNumbers: json['allPhoneNumbers'],
   };
 }
 
@@ -80,5 +87,6 @@ export function AgentCapabilityScopeDtoToJSON(
     inboxIds: value.inboxIds,
     inboxTags: value.inboxTags,
     phoneNumberIds: value.phoneNumberIds,
+    allPhoneNumbers: value.allPhoneNumbers,
   };
 }

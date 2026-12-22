@@ -24,6 +24,12 @@ export interface BounceRecipientProjection {
    * @type {string}
    * @memberof BounceRecipientProjection
    */
+  id?: string | null;
+  /**
+   *
+   * @type {string}
+   * @memberof BounceRecipientProjection
+   */
   status?: string | null;
   /**
    *
@@ -36,13 +42,13 @@ export interface BounceRecipientProjection {
    * @type {string}
    * @memberof BounceRecipientProjection
    */
-  action?: string | null;
+  recipient: string;
   /**
    *
    * @type {string}
    * @memberof BounceRecipientProjection
    */
-  recipient: string;
+  action?: string | null;
   /**
    *
    * @type {string}
@@ -55,12 +61,6 @@ export interface BounceRecipientProjection {
    * @memberof BounceRecipientProjection
    */
   sentEmailId?: string | null;
-  /**
-   *
-   * @type {string}
-   * @memberof BounceRecipientProjection
-   */
-  id?: string | null;
 }
 
 export function BounceRecipientProjectionFromJSON(
@@ -77,13 +77,13 @@ export function BounceRecipientProjectionFromJSONTyped(
     return json;
   }
   return {
+    id: !exists(json, 'id') ? undefined : json['id'],
     status: !exists(json, 'status') ? undefined : json['status'],
     createdAt: new Date(json['createdAt']),
-    action: !exists(json, 'action') ? undefined : json['action'],
     recipient: json['recipient'],
+    action: !exists(json, 'action') ? undefined : json['action'],
     bounceType: !exists(json, 'bounceType') ? undefined : json['bounceType'],
     sentEmailId: !exists(json, 'sentEmailId') ? undefined : json['sentEmailId'],
-    id: !exists(json, 'id') ? undefined : json['id'],
   };
 }
 
@@ -97,12 +97,12 @@ export function BounceRecipientProjectionToJSON(
     return null;
   }
   return {
+    id: value.id,
     status: value.status,
     createdAt: value.createdAt.toISOString(),
-    action: value.action,
     recipient: value.recipient,
+    action: value.action,
     bounceType: value.bounceType,
     sentEmailId: value.sentEmailId,
-    id: value.id,
   };
 }

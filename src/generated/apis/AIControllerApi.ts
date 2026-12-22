@@ -121,6 +121,14 @@ export interface DeleteTransformerMappingRequest {
   id: string;
 }
 
+export interface DeleteTransformerResultRequest {
+  id: string;
+}
+
+export interface DeleteTransformerResultsRequest {
+  aiTransformId?: string;
+}
+
 export interface ExportTransformerResultsRequest {
   exportTransformerOptions: ExportTransformerOptions;
 }
@@ -211,6 +219,11 @@ export interface TestTransformerMappingMatchRequest {
   emailId?: string;
   smsId?: string;
   attachmentId?: string;
+}
+
+export interface UpdateTransformerRequest {
+  id: string;
+  aITransformCreateOptions: AITransformCreateOptions;
 }
 
 export interface ValidateStructuredOutputSchemaRequest {
@@ -559,6 +572,100 @@ export class AIControllerApi extends runtime.BaseAPI {
     initOverrides?: RequestInit
   ): Promise<void> {
     await this.deleteTransformerMappingRaw(requestParameters, initOverrides);
+  }
+
+  /**
+   * Delete a saved AI transformer result owned by your account.
+   * Delete a transformer result
+   */
+  async deleteTransformerResultRaw(
+    requestParameters: DeleteTransformerResultRequest,
+    initOverrides?: RequestInit
+  ): Promise<runtime.ApiResponse<void>> {
+    if (requestParameters.id === null || requestParameters.id === undefined) {
+      throw new runtime.RequiredError(
+        'id',
+        'Required parameter requestParameters.id was null or undefined when calling deleteTransformerResult.'
+      );
+    }
+
+    const queryParameters: any = {};
+
+    const headerParameters: runtime.HTTPHeaders = {};
+
+    if (this.configuration && this.configuration.apiKey) {
+      headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+    }
+
+    const response = await this.request(
+      {
+        path: `/ai/transformer/results/{id}`.replace(
+          `{${'id'}}`,
+          encodeURIComponent(String(requestParameters.id))
+        ),
+        method: 'DELETE',
+        headers: headerParameters,
+        query: queryParameters,
+      },
+      initOverrides
+    );
+
+    return new runtime.VoidApiResponse(response);
+  }
+
+  /**
+   * Delete a saved AI transformer result owned by your account.
+   * Delete a transformer result
+   */
+  async deleteTransformerResult(
+    requestParameters: DeleteTransformerResultRequest,
+    initOverrides?: RequestInit
+  ): Promise<void> {
+    await this.deleteTransformerResultRaw(requestParameters, initOverrides);
+  }
+
+  /**
+   * Delete your account\'s saved AI results, optionally for one transformer.
+   * Delete transformer results
+   */
+  async deleteTransformerResultsRaw(
+    requestParameters: DeleteTransformerResultsRequest,
+    initOverrides?: RequestInit
+  ): Promise<runtime.ApiResponse<void>> {
+    const queryParameters: any = {};
+
+    if (requestParameters.aiTransformId !== undefined) {
+      queryParameters['aiTransformId'] = requestParameters.aiTransformId;
+    }
+
+    const headerParameters: runtime.HTTPHeaders = {};
+
+    if (this.configuration && this.configuration.apiKey) {
+      headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+    }
+
+    const response = await this.request(
+      {
+        path: `/ai/transformer/results`,
+        method: 'DELETE',
+        headers: headerParameters,
+        query: queryParameters,
+      },
+      initOverrides
+    );
+
+    return new runtime.VoidApiResponse(response);
+  }
+
+  /**
+   * Delete your account\'s saved AI results, optionally for one transformer.
+   * Delete transformer results
+   */
+  async deleteTransformerResults(
+    requestParameters: DeleteTransformerResultsRequest,
+    initOverrides?: RequestInit
+  ): Promise<void> {
+    await this.deleteTransformerResultsRaw(requestParameters, initOverrides);
   }
 
   /**
@@ -1634,6 +1741,77 @@ export class AIControllerApi extends runtime.BaseAPI {
     initOverrides?: RequestInit
   ): Promise<AITransformMappingMatchResult> {
     const response = await this.testTransformerMappingMatchRaw(
+      requestParameters,
+      initOverrides
+    );
+    return await response.value();
+  }
+
+  /**
+   * Keep the transformer ID and input mappings. Future runs use the replacement definition. Omitted optional fields are cleared.
+   * Replace a saved transformer definition
+   */
+  async updateTransformerRaw(
+    requestParameters: UpdateTransformerRequest,
+    initOverrides?: RequestInit
+  ): Promise<runtime.ApiResponse<AITransformDto>> {
+    if (requestParameters.id === null || requestParameters.id === undefined) {
+      throw new runtime.RequiredError(
+        'id',
+        'Required parameter requestParameters.id was null or undefined when calling updateTransformer.'
+      );
+    }
+
+    if (
+      requestParameters.aITransformCreateOptions === null ||
+      requestParameters.aITransformCreateOptions === undefined
+    ) {
+      throw new runtime.RequiredError(
+        'aITransformCreateOptions',
+        'Required parameter requestParameters.aITransformCreateOptions was null or undefined when calling updateTransformer.'
+      );
+    }
+
+    const queryParameters: any = {};
+
+    const headerParameters: runtime.HTTPHeaders = {};
+
+    headerParameters['Content-Type'] = 'application/json';
+
+    if (this.configuration && this.configuration.apiKey) {
+      headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+    }
+
+    const response = await this.request(
+      {
+        path: `/ai/transformer/{id}`.replace(
+          `{${'id'}}`,
+          encodeURIComponent(String(requestParameters.id))
+        ),
+        method: 'PUT',
+        headers: headerParameters,
+        query: queryParameters,
+        body: AITransformCreateOptionsToJSON(
+          requestParameters.aITransformCreateOptions
+        ),
+      },
+      initOverrides
+    );
+
+    return new runtime.JSONApiResponse(response, (jsonValue) =>
+      AITransformDtoFromJSON(jsonValue)
+    );
+  }
+
+  /**
+   * Keep the transformer ID and input mappings. Future runs use the replacement definition. Omitted optional fields are cleared.
+   * Replace a saved transformer definition
+   */
+  async updateTransformer(
+    requestParameters: UpdateTransformerRequest,
+    initOverrides?: RequestInit
+  ): Promise<AITransformDto> {
+    const response = await this.updateTransformerRaw(
       requestParameters,
       initOverrides
     );

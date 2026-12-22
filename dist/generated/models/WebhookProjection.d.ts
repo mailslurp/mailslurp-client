@@ -20,19 +20,37 @@ export interface WebhookProjection {
      * @type {string}
      * @memberof WebhookProjection
      */
+    name?: string | null;
+    /**
+     *
+     * @type {string}
+     * @memberof WebhookProjection
+     */
+    id: string;
+    /**
+     *
+     * @type {string}
+     * @memberof WebhookProjection
+     */
     eventName?: WebhookProjectionEventNameEnum;
     /**
      *
      * @type {string}
      * @memberof WebhookProjection
      */
-    url: string;
+    password?: string | null;
+    /**
+     *
+     * @type {Date}
+     * @memberof WebhookProjection
+     */
+    createdAt: Date;
     /**
      *
      * @type {string}
      * @memberof WebhookProjection
      */
-    password?: string | null;
+    url: string;
     /**
      *
      * @type {string}
@@ -53,16 +71,16 @@ export interface WebhookProjection {
     inboxId?: string | null;
     /**
      *
+     * @type {string}
+     * @memberof WebhookProjection
+     */
+    phoneNumberId?: string | null;
+    /**
+     *
      * @type {boolean}
      * @memberof WebhookProjection
      */
     enabled?: boolean | null;
-    /**
-     *
-     * @type {Date}
-     * @memberof WebhookProjection
-     */
-    createdAt: Date;
     /**
      *
      * @type {Date}
@@ -80,12 +98,6 @@ export interface WebhookProjection {
      * @type {string}
      * @memberof WebhookProjection
      */
-    phoneNumberId?: string | null;
-    /**
-     *
-     * @type {string}
-     * @memberof WebhookProjection
-     */
     aiTransformId?: string | null;
     /**
      *
@@ -93,18 +105,6 @@ export interface WebhookProjection {
      * @memberof WebhookProjection
      */
     healthStatus?: WebhookProjectionHealthStatusEnum;
-    /**
-     *
-     * @type {string}
-     * @memberof WebhookProjection
-     */
-    name?: string | null;
-    /**
-     *
-     * @type {string}
-     * @memberof WebhookProjection
-     */
-    id: string;
 }
 /**
  * @export
@@ -122,9 +122,14 @@ export declare enum WebhookProjectionEventNameEnum {
     BOUNCE = "BOUNCE",
     BOUNCE_RECIPIENT = "BOUNCE_RECIPIENT",
     NEW_SMS = "NEW_SMS",
-    NEW_GUEST_USER = "NEW_GUEST_USER"
-}
-/**
+    NEW_GUEST_USER = "NEW_GUEST_USER",
+    TRACKED_EMAIL_OPENED = "TRACKED_EMAIL_OPENED",
+    TRACKED_LINK_CLICKED = "TRACKED_LINK_CLICKED",
+    TRACKED_EMAIL_REPLIED = "TRACKED_EMAIL_REPLIED",
+    DEVICE_PREVIEW_COMPLETED = "DEVICE_PREVIEW_COMPLETED",
+    DEVICE_PREVIEW_REVIEWED = "DEVICE_PREVIEW_REVIEWED",
+    INBOX_PLACEMENT_COMPLETED = "INBOX_PLACEMENT_COMPLETED"
+} /**
  * @export
  * @enum {string}
  */

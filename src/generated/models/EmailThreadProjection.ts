@@ -37,17 +37,11 @@ export interface EmailThreadProjection {
    */
   from?: string | null;
   /**
-   * User ID
+   * ID of email thread
    * @type {string}
    * @memberof EmailThreadProjection
    */
-  userId: string;
-  /**
-   * Inbox ID
-   * @type {string}
-   * @memberof EmailThreadProjection
-   */
-  inboxId?: string | null;
+  id: string;
   /**
    *
    * @type {EmailRecipientsProjection}
@@ -61,17 +55,35 @@ export interface EmailThreadProjection {
    */
   subject?: string | null;
   /**
-   * To recipients
-   * @type {Array<string>}
-   * @memberof EmailThreadProjection
-   */
-  to: Array<string>;
-  /**
    * Created at DateTime
    * @type {Date}
    * @memberof EmailThreadProjection
    */
   createdAt: Date;
+  /**
+   * User ID
+   * @type {string}
+   * @memberof EmailThreadProjection
+   */
+  userId: string;
+  /**
+   * Inbox ID
+   * @type {string}
+   * @memberof EmailThreadProjection
+   */
+  inboxId?: string | null;
+  /**
+   * Last email created time
+   * @type {Date}
+   * @memberof EmailThreadProjection
+   */
+  lastCreatedAt?: Date | null;
+  /**
+   * To recipients
+   * @type {Array<string>}
+   * @memberof EmailThreadProjection
+   */
+  to: Array<string>;
   /**
    * CC recipients
    * @type {Array<string>}
@@ -97,17 +109,17 @@ export interface EmailThreadProjection {
    */
   sender?: SenderProjection | null;
   /**
-   * Last email created time
-   * @type {Date}
-   * @memberof EmailThreadProjection
-   */
-  lastCreatedAt?: Date | null;
-  /**
    * Has attachments
    * @type {boolean}
    * @memberof EmailThreadProjection
    */
   hasAttachments: boolean;
+  /**
+   * Has unread
+   * @type {boolean}
+   * @memberof EmailThreadProjection
+   */
+  unread: boolean;
   /**
    *
    * @type {SenderProjection}
@@ -120,12 +132,6 @@ export interface EmailThreadProjection {
    * @memberof EmailThreadProjection
    */
   lastFrom?: string | null;
-  /**
-   * Has unread
-   * @type {boolean}
-   * @memberof EmailThreadProjection
-   */
-  unread: boolean;
   /**
    * Number of messages in the thread
    * @type {number}
@@ -144,12 +150,6 @@ export interface EmailThreadProjection {
    * @memberof EmailThreadProjection
    */
   lastTextExcerpt?: string | null;
-  /**
-   * ID of email thread
-   * @type {string}
-   * @memberof EmailThreadProjection
-   */
-  id: string;
 }
 
 export function EmailThreadProjectionFromJSON(
@@ -167,31 +167,32 @@ export function EmailThreadProjectionFromJSONTyped(
   }
   return {
     from: !exists(json, 'from') ? undefined : json['from'],
-    userId: json['userId'],
-    inboxId: !exists(json, 'inboxId') ? undefined : json['inboxId'],
+    id: json['id'],
     recipients: !exists(json, 'recipients')
       ? undefined
       : EmailRecipientsProjectionFromJSON(json['recipients']),
     subject: !exists(json, 'subject') ? undefined : json['subject'],
-    to: json['to'],
     createdAt: new Date(json['createdAt']),
+    userId: json['userId'],
+    inboxId: !exists(json, 'inboxId') ? undefined : json['inboxId'],
+    lastCreatedAt: !exists(json, 'lastCreatedAt')
+      ? undefined
+      : json['lastCreatedAt'] === null
+        ? null
+        : new Date(json['lastCreatedAt']),
+    to: json['to'],
     cc: !exists(json, 'cc') ? undefined : json['cc'],
     bcc: !exists(json, 'bcc') ? undefined : json['bcc'],
     updatedAt: new Date(json['updatedAt']),
     sender: !exists(json, 'sender')
       ? undefined
       : SenderProjectionFromJSON(json['sender']),
-    lastCreatedAt: !exists(json, 'lastCreatedAt')
-      ? undefined
-      : json['lastCreatedAt'] === null
-      ? null
-      : new Date(json['lastCreatedAt']),
     hasAttachments: json['hasAttachments'],
+    unread: json['unread'],
     lastSender: !exists(json, 'lastSender')
       ? undefined
       : SenderProjectionFromJSON(json['lastSender']),
     lastFrom: !exists(json, 'lastFrom') ? undefined : json['lastFrom'],
-    unread: json['unread'],
     messageCount: json['messageCount'],
     lastBodyExcerpt: !exists(json, 'lastBodyExcerpt')
       ? undefined
@@ -199,7 +200,6 @@ export function EmailThreadProjectionFromJSONTyped(
     lastTextExcerpt: !exists(json, 'lastTextExcerpt')
       ? undefined
       : json['lastTextExcerpt'],
-    id: json['id'],
   };
 }
 
@@ -214,29 +214,29 @@ export function EmailThreadProjectionToJSON(
   }
   return {
     from: value.from,
-    userId: value.userId,
-    inboxId: value.inboxId,
+    id: value.id,
     recipients: EmailRecipientsProjectionToJSON(value.recipients),
     subject: value.subject,
-    to: value.to,
     createdAt: value.createdAt.toISOString(),
-    cc: value.cc,
-    bcc: value.bcc,
-    updatedAt: value.updatedAt.toISOString(),
-    sender: SenderProjectionToJSON(value.sender),
+    userId: value.userId,
+    inboxId: value.inboxId,
     lastCreatedAt:
       value.lastCreatedAt === undefined
         ? undefined
         : value.lastCreatedAt === null
-        ? null
-        : value.lastCreatedAt.toISOString(),
+          ? null
+          : value.lastCreatedAt.toISOString(),
+    to: value.to,
+    cc: value.cc,
+    bcc: value.bcc,
+    updatedAt: value.updatedAt.toISOString(),
+    sender: SenderProjectionToJSON(value.sender),
     hasAttachments: value.hasAttachments,
+    unread: value.unread,
     lastSender: SenderProjectionToJSON(value.lastSender),
     lastFrom: value.lastFrom,
-    unread: value.unread,
     messageCount: value.messageCount,
     lastBodyExcerpt: value.lastBodyExcerpt,
     lastTextExcerpt: value.lastTextExcerpt,
-    id: value.id,
   };
 }

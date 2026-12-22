@@ -13,6 +13,13 @@
  */
 
 import { exists, mapValues } from '../runtime';
+import {
+  DevicePreviewCaptureOptions,
+  DevicePreviewCaptureOptionsFromJSON,
+  DevicePreviewCaptureOptionsFromJSONTyped,
+  DevicePreviewCaptureOptionsToJSON,
+} from './';
+
 /**
  *
  * @export
@@ -115,6 +122,12 @@ export interface DevicePreviewSharedRunDto {
    * @memberof DevicePreviewSharedRunDto
    */
   updatedAt: Date;
+  /**
+   *
+   * @type {DevicePreviewCaptureOptions}
+   * @memberof DevicePreviewSharedRunDto
+   */
+  capture?: DevicePreviewCaptureOptions | null;
 }
 
 /**
@@ -127,8 +140,7 @@ export enum DevicePreviewSharedRunDtoSourceTypeEnum {
   DEVICE_PREVIEW_INGEST = 'DEVICE_PREVIEW_INGEST',
   PUBLIC_FREE_TEST = 'PUBLIC_FREE_TEST',
   GUIDED_TOUR = 'GUIDED_TOUR',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -183,6 +195,9 @@ export function DevicePreviewSharedRunDtoFromJSONTyped(
     screenshotCount: json['screenshotCount'],
     createdAt: new Date(json['createdAt']),
     updatedAt: new Date(json['updatedAt']),
+    capture: !exists(json, 'capture')
+      ? undefined
+      : DevicePreviewCaptureOptionsFromJSON(json['capture']),
   };
 }
 
@@ -212,5 +227,6 @@ export function DevicePreviewSharedRunDtoToJSON(
     screenshotCount: value.screenshotCount,
     createdAt: value.createdAt.toISOString(),
     updatedAt: value.updatedAt.toISOString(),
+    capture: DevicePreviewCaptureOptionsToJSON(value.capture),
   };
 }

@@ -17,6 +17,7 @@ exports.DevicePreviewScreenshotDtoFromJSON = DevicePreviewScreenshotDtoFromJSON;
 exports.DevicePreviewScreenshotDtoFromJSONTyped = DevicePreviewScreenshotDtoFromJSONTyped;
 exports.DevicePreviewScreenshotDtoToJSON = DevicePreviewScreenshotDtoToJSON;
 var runtime_1 = require("../runtime");
+var _1 = require("./");
 function DevicePreviewScreenshotDtoFromJSON(json) {
     return DevicePreviewScreenshotDtoFromJSONTyped(json, false);
 }
@@ -63,6 +64,9 @@ function DevicePreviewScreenshotDtoFromJSONTyped(json, ignoreDiscriminator) {
         height: !(0, runtime_1.exists)(json, 'height') ? undefined : json['height'],
         createdAt: new Date(json['createdAt']),
         updatedAt: new Date(json['updatedAt']),
+        observations: !(0, runtime_1.exists)(json, 'observations')
+            ? undefined
+            : (0, _1.DevicePreviewScreenshotObservationsDtoFromJSON)(json['observations']),
     };
 }
 function DevicePreviewScreenshotDtoToJSON(value) {
@@ -97,5 +101,6 @@ function DevicePreviewScreenshotDtoToJSON(value) {
         height: value.height,
         createdAt: value.createdAt.toISOString(),
         updatedAt: value.updatedAt.toISOString(),
+        observations: (0, _1.DevicePreviewScreenshotObservationsDtoToJSON)(value.observations),
     };
 }

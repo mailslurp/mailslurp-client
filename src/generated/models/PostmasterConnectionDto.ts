@@ -116,8 +116,8 @@ export function PostmasterConnectionDtoFromJSONTyped(
     lastSyncedAt: !exists(json, 'lastSyncedAt')
       ? undefined
       : json['lastSyncedAt'] === null
-      ? null
-      : new Date(json['lastSyncedAt']),
+        ? null
+        : new Date(json['lastSyncedAt']),
     lastError: !exists(json, 'lastError') ? undefined : json['lastError'],
     createdAt: new Date(json['createdAt']),
     updatedAt: new Date(json['updatedAt']),
@@ -144,8 +144,8 @@ export function PostmasterConnectionDtoToJSON(
       value.lastSyncedAt === undefined
         ? undefined
         : value.lastSyncedAt === null
-        ? null
-        : value.lastSyncedAt.toISOString(),
+          ? null
+          : value.lastSyncedAt.toISOString(),
     lastError: value.lastError,
     createdAt: value.createdAt.toISOString(),
     updatedAt: value.updatedAt.toISOString(),

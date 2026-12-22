@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import { AttachmentEntityDto, AttachmentMetaData, DownloadAttachmentDto, ExtractAttachmentTextOptions, ExtractAttachmentTextResult, InlineObject6, PageAttachmentEntity, UploadAttachmentOptions } from '../models';
+import { AttachmentEntityDto, AttachmentMetaData, DownloadAttachmentDto, ExtractAttachmentTextOptions, ExtractAttachmentTextResult, PageAttachmentEntity, UploadAttachmentOptions } from '../models';
 export interface DeleteAttachmentRequest {
     attachmentId: string;
 }
@@ -54,6 +54,31 @@ export interface UploadAttachmentBytesRequest {
     filename2?: string;
 }
 export interface UploadMultipartFormRequest {
+    file?: Blob;
+    /** @deprecated Pass file directly to uploadMultipartForm. */
+    inlineObject6?: {
+        file: Blob;
+    };
+    /** @deprecated Pass file directly to uploadMultipartForm. */
+    inlineObject4?: {
+        file: Blob;
+    };
+    /** @deprecated Pass file directly to uploadMultipartForm. */
+    inlineObject3?: {
+        file: Blob;
+    };
+    /** @deprecated Pass file directly to uploadMultipartForm. */
+    inlineObject2?: {
+        file: Blob;
+    };
+    /** @deprecated Pass file directly to uploadMultipartForm. */
+    inlineObject1?: {
+        file: Blob;
+    };
+    /** @deprecated Pass file directly to uploadMultipartForm. */
+    inlineObject?: {
+        file: Blob;
+    };
     contentId?: string;
     contentType?: string;
     filename?: string;
@@ -61,7 +86,6 @@ export interface UploadMultipartFormRequest {
     xFilename?: string;
     xFilenameRaw?: string;
     xFilesize?: number;
-    inlineObject6?: InlineObject6;
 }
 /**
  *

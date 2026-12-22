@@ -252,8 +252,7 @@ export interface EmailWarmupProgramDto {
 export declare enum EmailWarmupProgramDtoCustomerIntentEnum {
     NEW_SENDER_WARMUP = "NEW_SENDER_WARMUP",
     EXISTING_SENDER_REPAIR = "EXISTING_SENDER_REPAIR"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -261,16 +260,14 @@ export declare enum EmailWarmupProgramDtoExecutionPolicyEnum {
     LOW_VOLUME_MAILBOX_RAMP = "LOW_VOLUME_MAILBOX_RAMP",
     HIGH_VOLUME_INFRASTRUCTURE_RAMP = "HIGH_VOLUME_INFRASTRUCTURE_RAMP",
     ASSISTED_CAMPAIGN_RAMP = "ASSISTED_CAMPAIGN_RAMP"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
 export declare enum EmailWarmupProgramDtoProgramModeEnum {
     ASSISTED = "ASSISTED",
     NATIVE_SEND = "NATIVE_SEND"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -288,8 +285,7 @@ export declare enum EmailWarmupProgramDtoStatusEnum {
     COMPLETED = "COMPLETED",
     MONITORING = "MONITORING",
     STOPPED = "STOPPED"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -304,8 +300,7 @@ export declare enum EmailWarmupProgramDtoBlockersEnum {
     PREMIUM_COVERAGE_REQUIRED = "PREMIUM_COVERAGE_REQUIRED",
     EXECUTION_DISABLED = "EXECUTION_DISABLED",
     BILLING_NOT_READY = "BILLING_NOT_READY"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -314,8 +309,7 @@ export declare enum EmailWarmupProgramDtoSchedulePresetEnum {
     STANDARD = "STANDARD",
     REPAIR = "REPAIR",
     CUSTOM = "CUSTOM"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -324,8 +318,7 @@ export declare enum EmailWarmupProgramDtoRequestedCoverageEnum {
     CONTROLLED = "CONTROLLED",
     CORE = "CORE",
     EXPANDED = "EXPANDED"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -334,8 +327,7 @@ export declare enum EmailWarmupProgramDtoResolvedCoverageEnum {
     CONTROLLED = "CONTROLLED",
     CORE = "CORE",
     EXPANDED = "EXPANDED"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -343,8 +335,7 @@ export declare enum EmailWarmupProgramDtoBaselineSourceEnum {
     SUPPLIED = "SUPPLIED",
     PROGRAM_CHECKPOINT = "PROGRAM_CHECKPOINT",
     NONE = "NONE"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

@@ -130,6 +130,12 @@ export interface WebhookDto {
      * @memberof WebhookDto
      */
     enabled?: boolean | null;
+    /**
+     * ID of the one entity this webhook is sent for, such as a device preview run ID. Null means every event of the webhook's type.
+     * @type {string}
+     * @memberof WebhookDto
+     */
+    entityId?: string | null;
 }
 /**
  * @export
@@ -144,8 +150,7 @@ export declare enum WebhookDtoMethodEnum {
     HEAD = "HEAD",
     OPTIONS = "OPTIONS",
     TRACE = "TRACE"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -161,9 +166,14 @@ export declare enum WebhookDtoEventNameEnum {
     BOUNCE = "BOUNCE",
     BOUNCE_RECIPIENT = "BOUNCE_RECIPIENT",
     NEW_SMS = "NEW_SMS",
-    NEW_GUEST_USER = "NEW_GUEST_USER"
-}
-/**
+    NEW_GUEST_USER = "NEW_GUEST_USER",
+    TRACKED_EMAIL_OPENED = "TRACKED_EMAIL_OPENED",
+    TRACKED_LINK_CLICKED = "TRACKED_LINK_CLICKED",
+    TRACKED_EMAIL_REPLIED = "TRACKED_EMAIL_REPLIED",
+    DEVICE_PREVIEW_COMPLETED = "DEVICE_PREVIEW_COMPLETED",
+    DEVICE_PREVIEW_REVIEWED = "DEVICE_PREVIEW_REVIEWED",
+    INBOX_PLACEMENT_COMPLETED = "INBOX_PLACEMENT_COMPLETED"
+} /**
  * @export
  * @enum {string}
  */

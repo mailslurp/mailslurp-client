@@ -13,6 +13,13 @@
  */
 
 import { exists, mapValues } from '../runtime';
+import {
+  DevicePreviewTargetCaptureDto,
+  DevicePreviewTargetCaptureDtoFromJSON,
+  DevicePreviewTargetCaptureDtoFromJSONTyped,
+  DevicePreviewTargetCaptureDtoToJSON,
+} from './';
+
 /**
  *
  * @export
@@ -103,6 +110,12 @@ export interface DevicePreviewTargetDto {
    * @memberof DevicePreviewTargetDto
    */
   updatedAt: Date;
+  /**
+   * Extra captures for this target, such as the inbox list. Null when the run did not request any. The target status and primary screenshot always describe the opened email.
+   * @type {Array<DevicePreviewTargetCaptureDto>}
+   * @memberof DevicePreviewTargetDto
+   */
+  captures?: Array<DevicePreviewTargetCaptureDto> | null;
 }
 
 /**
@@ -155,6 +168,13 @@ export function DevicePreviewTargetDtoFromJSONTyped(
       : json['primaryScreenshotId'],
     createdAt: new Date(json['createdAt']),
     updatedAt: new Date(json['updatedAt']),
+    captures: !exists(json, 'captures')
+      ? undefined
+      : json['captures'] === null
+        ? null
+        : (json['captures'] as Array<any>).map(
+            DevicePreviewTargetCaptureDtoFromJSON
+          ),
   };
 }
 
@@ -182,5 +202,13 @@ export function DevicePreviewTargetDtoToJSON(
     primaryScreenshotId: value.primaryScreenshotId,
     createdAt: value.createdAt.toISOString(),
     updatedAt: value.updatedAt.toISOString(),
+    captures:
+      value.captures === undefined
+        ? undefined
+        : value.captures === null
+          ? null
+          : (value.captures as Array<any>).map(
+              DevicePreviewTargetCaptureDtoToJSON
+            ),
   };
 }

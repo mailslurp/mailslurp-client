@@ -27,31 +27,32 @@ function EmailThreadProjectionFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         from: !(0, runtime_1.exists)(json, 'from') ? undefined : json['from'],
-        userId: json['userId'],
-        inboxId: !(0, runtime_1.exists)(json, 'inboxId') ? undefined : json['inboxId'],
+        id: json['id'],
         recipients: !(0, runtime_1.exists)(json, 'recipients')
             ? undefined
             : (0, _1.EmailRecipientsProjectionFromJSON)(json['recipients']),
         subject: !(0, runtime_1.exists)(json, 'subject') ? undefined : json['subject'],
-        to: json['to'],
         createdAt: new Date(json['createdAt']),
+        userId: json['userId'],
+        inboxId: !(0, runtime_1.exists)(json, 'inboxId') ? undefined : json['inboxId'],
+        lastCreatedAt: !(0, runtime_1.exists)(json, 'lastCreatedAt')
+            ? undefined
+            : json['lastCreatedAt'] === null
+                ? null
+                : new Date(json['lastCreatedAt']),
+        to: json['to'],
         cc: !(0, runtime_1.exists)(json, 'cc') ? undefined : json['cc'],
         bcc: !(0, runtime_1.exists)(json, 'bcc') ? undefined : json['bcc'],
         updatedAt: new Date(json['updatedAt']),
         sender: !(0, runtime_1.exists)(json, 'sender')
             ? undefined
             : (0, _1.SenderProjectionFromJSON)(json['sender']),
-        lastCreatedAt: !(0, runtime_1.exists)(json, 'lastCreatedAt')
-            ? undefined
-            : json['lastCreatedAt'] === null
-                ? null
-                : new Date(json['lastCreatedAt']),
         hasAttachments: json['hasAttachments'],
+        unread: json['unread'],
         lastSender: !(0, runtime_1.exists)(json, 'lastSender')
             ? undefined
             : (0, _1.SenderProjectionFromJSON)(json['lastSender']),
         lastFrom: !(0, runtime_1.exists)(json, 'lastFrom') ? undefined : json['lastFrom'],
-        unread: json['unread'],
         messageCount: json['messageCount'],
         lastBodyExcerpt: !(0, runtime_1.exists)(json, 'lastBodyExcerpt')
             ? undefined
@@ -59,7 +60,6 @@ function EmailThreadProjectionFromJSONTyped(json, ignoreDiscriminator) {
         lastTextExcerpt: !(0, runtime_1.exists)(json, 'lastTextExcerpt')
             ? undefined
             : json['lastTextExcerpt'],
-        id: json['id'],
     };
 }
 function EmailThreadProjectionToJSON(value) {
@@ -71,28 +71,28 @@ function EmailThreadProjectionToJSON(value) {
     }
     return {
         from: value.from,
-        userId: value.userId,
-        inboxId: value.inboxId,
+        id: value.id,
         recipients: (0, _1.EmailRecipientsProjectionToJSON)(value.recipients),
         subject: value.subject,
-        to: value.to,
         createdAt: value.createdAt.toISOString(),
-        cc: value.cc,
-        bcc: value.bcc,
-        updatedAt: value.updatedAt.toISOString(),
-        sender: (0, _1.SenderProjectionToJSON)(value.sender),
+        userId: value.userId,
+        inboxId: value.inboxId,
         lastCreatedAt: value.lastCreatedAt === undefined
             ? undefined
             : value.lastCreatedAt === null
                 ? null
                 : value.lastCreatedAt.toISOString(),
+        to: value.to,
+        cc: value.cc,
+        bcc: value.bcc,
+        updatedAt: value.updatedAt.toISOString(),
+        sender: (0, _1.SenderProjectionToJSON)(value.sender),
         hasAttachments: value.hasAttachments,
+        unread: value.unread,
         lastSender: (0, _1.SenderProjectionToJSON)(value.lastSender),
         lastFrom: value.lastFrom,
-        unread: value.unread,
         messageCount: value.messageCount,
         lastBodyExcerpt: value.lastBodyExcerpt,
         lastTextExcerpt: value.lastTextExcerpt,
-        id: value.id,
     };
 }

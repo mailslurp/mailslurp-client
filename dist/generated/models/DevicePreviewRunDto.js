@@ -30,8 +30,7 @@ var DevicePreviewRunDtoSourceTypeEnum;
     DevicePreviewRunDtoSourceTypeEnum["DEVICE_PREVIEW_INGEST"] = "DEVICE_PREVIEW_INGEST";
     DevicePreviewRunDtoSourceTypeEnum["PUBLIC_FREE_TEST"] = "PUBLIC_FREE_TEST";
     DevicePreviewRunDtoSourceTypeEnum["GUIDED_TOUR"] = "GUIDED_TOUR";
-})(DevicePreviewRunDtoSourceTypeEnum || (exports.DevicePreviewRunDtoSourceTypeEnum = DevicePreviewRunDtoSourceTypeEnum = {}));
-/**
+})(DevicePreviewRunDtoSourceTypeEnum || (exports.DevicePreviewRunDtoSourceTypeEnum = DevicePreviewRunDtoSourceTypeEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -134,6 +133,13 @@ function DevicePreviewRunDtoFromJSONTyped(json, ignoreDiscriminator) {
         qaBundle: !(0, runtime_1.exists)(json, 'qaBundle')
             ? undefined
             : (0, _1.DevicePreviewQaBundleDtoFromJSON)(json['qaBundle']),
+        includedRunsUsed: !(0, runtime_1.exists)(json, 'includedRunsUsed')
+            ? undefined
+            : json['includedRunsUsed'],
+        folderId: !(0, runtime_1.exists)(json, 'folderId') ? undefined : json['folderId'],
+        capture: !(0, runtime_1.exists)(json, 'capture')
+            ? undefined
+            : (0, _1.DevicePreviewCaptureOptionsFromJSON)(json['capture']),
     };
 }
 function DevicePreviewRunDtoToJSON(value) {
@@ -180,5 +186,8 @@ function DevicePreviewRunDtoToJSON(value) {
         updatedAt: value.updatedAt.toISOString(),
         thumbnail: (0, _1.DevicePreviewRunThumbnailDtoToJSON)(value.thumbnail),
         qaBundle: (0, _1.DevicePreviewQaBundleDtoToJSON)(value.qaBundle),
+        includedRunsUsed: value.includedRunsUsed,
+        folderId: value.folderId,
+        capture: (0, _1.DevicePreviewCaptureOptionsToJSON)(value.capture),
     };
 }

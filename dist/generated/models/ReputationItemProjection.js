@@ -26,8 +26,7 @@ var ReputationItemProjectionReputationTypeEnum;
 (function (ReputationItemProjectionReputationTypeEnum) {
     ReputationItemProjectionReputationTypeEnum["COMPLAINT"] = "COMPLAINT";
     ReputationItemProjectionReputationTypeEnum["BOUNCE"] = "BOUNCE";
-})(ReputationItemProjectionReputationTypeEnum || (exports.ReputationItemProjectionReputationTypeEnum = ReputationItemProjectionReputationTypeEnum = {}));
-/**
+})(ReputationItemProjectionReputationTypeEnum || (exports.ReputationItemProjectionReputationTypeEnum = ReputationItemProjectionReputationTypeEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -47,10 +46,10 @@ function ReputationItemProjectionFromJSONTyped(json, ignoreDiscriminator) {
     return {
         reputationType: json['reputationType'],
         severity: json['severity'],
+        id: json['id'],
         source: !(0, runtime_1.exists)(json, 'source') ? undefined : json['source'],
         createdAt: new Date(json['createdAt']),
         recipient: !(0, runtime_1.exists)(json, 'recipient') ? undefined : json['recipient'],
-        id: json['id'],
     };
 }
 function ReputationItemProjectionToJSON(value) {
@@ -63,9 +62,9 @@ function ReputationItemProjectionToJSON(value) {
     return {
         reputationType: value.reputationType,
         severity: value.severity,
+        id: value.id,
         source: value.source,
         createdAt: value.createdAt.toISOString(),
         recipient: value.recipient,
-        id: value.id,
     };
 }

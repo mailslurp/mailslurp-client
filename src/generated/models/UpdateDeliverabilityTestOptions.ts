@@ -95,8 +95,8 @@ export function UpdateDeliverabilityTestOptionsFromJSONTyped(
     startAt: !exists(json, 'startAt')
       ? undefined
       : json['startAt'] === null
-      ? null
-      : new Date(json['startAt']),
+        ? null
+        : new Date(json['startAt']),
     maxDurationSeconds: !exists(json, 'maxDurationSeconds')
       ? undefined
       : json['maxDurationSeconds'],
@@ -112,10 +112,10 @@ export function UpdateDeliverabilityTestOptionsFromJSONTyped(
     expectations: !exists(json, 'expectations')
       ? undefined
       : json['expectations'] === null
-      ? null
-      : (json['expectations'] as Array<any>).map(
-          DeliverabilityExpectationFromJSON
-        ),
+        ? null
+        : (json['expectations'] as Array<any>).map(
+            DeliverabilityExpectationFromJSON
+          ),
   };
 }
 
@@ -135,8 +135,8 @@ export function UpdateDeliverabilityTestOptionsToJSON(
       value.startAt === undefined
         ? undefined
         : value.startAt === null
-        ? null
-        : value.startAt.toISOString(),
+          ? null
+          : value.startAt.toISOString(),
     maxDurationSeconds: value.maxDurationSeconds,
     clearMaxDuration: value.clearMaxDuration,
     successThresholdPercent: value.successThresholdPercent,
@@ -145,9 +145,9 @@ export function UpdateDeliverabilityTestOptionsToJSON(
       value.expectations === undefined
         ? undefined
         : value.expectations === null
-        ? null
-        : (value.expectations as Array<any>).map(
-            DeliverabilityExpectationToJSON
-          ),
+          ? null
+          : (value.expectations as Array<any>).map(
+              DeliverabilityExpectationToJSON
+            ),
   };
 }

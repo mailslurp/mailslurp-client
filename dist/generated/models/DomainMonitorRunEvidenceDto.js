@@ -27,8 +27,7 @@ var DomainMonitorRunEvidenceDtoScoreScopeEnum;
 (function (DomainMonitorRunEvidenceDtoScoreScopeEnum) {
     DomainMonitorRunEvidenceDtoScoreScopeEnum["POSTURE"] = "CONFIGURATION_POSTURE";
     DomainMonitorRunEvidenceDtoScoreScopeEnum["AND_OBSERVED_MESSAGE"] = "CONFIGURATION_AND_OBSERVED_MESSAGE";
-})(DomainMonitorRunEvidenceDtoScoreScopeEnum || (exports.DomainMonitorRunEvidenceDtoScoreScopeEnum = DomainMonitorRunEvidenceDtoScoreScopeEnum = {}));
-/**
+})(DomainMonitorRunEvidenceDtoScoreScopeEnum || (exports.DomainMonitorRunEvidenceDtoScoreScopeEnum = DomainMonitorRunEvidenceDtoScoreScopeEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -38,8 +37,7 @@ var DomainMonitorRunEvidenceDtoObservedSpfStatusEnum;
     DomainMonitorRunEvidenceDtoObservedSpfStatusEnum["FAIL"] = "FAIL";
     DomainMonitorRunEvidenceDtoObservedSpfStatusEnum["WARNING"] = "WARNING";
     DomainMonitorRunEvidenceDtoObservedSpfStatusEnum["NOT_CHECKED"] = "NOT_CHECKED";
-})(DomainMonitorRunEvidenceDtoObservedSpfStatusEnum || (exports.DomainMonitorRunEvidenceDtoObservedSpfStatusEnum = DomainMonitorRunEvidenceDtoObservedSpfStatusEnum = {}));
-/**
+})(DomainMonitorRunEvidenceDtoObservedSpfStatusEnum || (exports.DomainMonitorRunEvidenceDtoObservedSpfStatusEnum = DomainMonitorRunEvidenceDtoObservedSpfStatusEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -49,8 +47,7 @@ var DomainMonitorRunEvidenceDtoObservedDkimStatusEnum;
     DomainMonitorRunEvidenceDtoObservedDkimStatusEnum["FAIL"] = "FAIL";
     DomainMonitorRunEvidenceDtoObservedDkimStatusEnum["WARNING"] = "WARNING";
     DomainMonitorRunEvidenceDtoObservedDkimStatusEnum["NOT_CHECKED"] = "NOT_CHECKED";
-})(DomainMonitorRunEvidenceDtoObservedDkimStatusEnum || (exports.DomainMonitorRunEvidenceDtoObservedDkimStatusEnum = DomainMonitorRunEvidenceDtoObservedDkimStatusEnum = {}));
-/**
+})(DomainMonitorRunEvidenceDtoObservedDkimStatusEnum || (exports.DomainMonitorRunEvidenceDtoObservedDkimStatusEnum = DomainMonitorRunEvidenceDtoObservedDkimStatusEnum = {})); /**
  * @export
  * @enum {string}
  */

@@ -30,6 +30,24 @@ export interface ConnectorEventProjection {
    * @type {string}
    * @memberof ConnectorEventProjection
    */
+  message?: string | null;
+  /**
+   *
+   * @type {string}
+   * @memberof ConnectorEventProjection
+   */
+  id?: string | null;
+  /**
+   *
+   * @type {number}
+   * @memberof ConnectorEventProjection
+   */
+  size: number;
+  /**
+   *
+   * @type {string}
+   * @memberof ConnectorEventProjection
+   */
   status: ConnectorEventProjectionStatusEnum;
   /**
    *
@@ -49,24 +67,6 @@ export interface ConnectorEventProjection {
    * @memberof ConnectorEventProjection
    */
   connectorId: string;
-  /**
-   *
-   * @type {string}
-   * @memberof ConnectorEventProjection
-   */
-  message?: string | null;
-  /**
-   *
-   * @type {string}
-   * @memberof ConnectorEventProjection
-   */
-  id?: string | null;
-  /**
-   *
-   * @type {number}
-   * @memberof ConnectorEventProjection
-   */
-  size: number;
 }
 
 /**
@@ -76,8 +76,7 @@ export interface ConnectorEventProjection {
 export enum ConnectorEventProjectionEventTypeEnum {
   SEND = 'SEND',
   SYNC = 'SYNC',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -104,13 +103,13 @@ export function ConnectorEventProjectionFromJSONTyped(
   }
   return {
     eventType: json['eventType'],
+    message: !exists(json, 'message') ? undefined : json['message'],
+    id: !exists(json, 'id') ? undefined : json['id'],
+    size: json['size'],
     status: json['status'],
     createdAt: new Date(json['createdAt']),
     seen: !exists(json, 'seen') ? undefined : json['seen'],
     connectorId: json['connectorId'],
-    message: !exists(json, 'message') ? undefined : json['message'],
-    id: !exists(json, 'id') ? undefined : json['id'],
-    size: json['size'],
   };
 }
 
@@ -125,12 +124,12 @@ export function ConnectorEventProjectionToJSON(
   }
   return {
     eventType: value.eventType,
+    message: value.message,
+    id: value.id,
+    size: value.size,
     status: value.status,
     createdAt: value.createdAt.toISOString(),
     seen: value.seen,
     connectorId: value.connectorId,
-    message: value.message,
-    id: value.id,
-    size: value.size,
   };
 }

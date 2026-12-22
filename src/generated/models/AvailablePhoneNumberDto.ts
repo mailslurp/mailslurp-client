@@ -87,8 +87,7 @@ export enum AvailablePhoneNumberDtoPhoneCountryEnum {
   IL = 'IL',
   FI = 'FI',
   SE = 'SE',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

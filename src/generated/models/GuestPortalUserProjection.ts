@@ -24,6 +24,24 @@ export interface GuestPortalUserProjection {
    * @type {string}
    * @memberof GuestPortalUserProjection
    */
+  name?: string | null;
+  /**
+   *
+   * @type {string}
+   * @memberof GuestPortalUserProjection
+   */
+  id: string;
+  /**
+   *
+   * @type {Date}
+   * @memberof GuestPortalUserProjection
+   */
+  createdAt: Date;
+  /**
+   *
+   * @type {string}
+   * @memberof GuestPortalUserProjection
+   */
   username: string;
   /**
    *
@@ -39,10 +57,10 @@ export interface GuestPortalUserProjection {
   inboxId?: string | null;
   /**
    *
-   * @type {Date}
+   * @type {string}
    * @memberof GuestPortalUserProjection
    */
-  createdAt: Date;
+  emailAddress?: string | null;
   /**
    *
    * @type {Date}
@@ -54,25 +72,7 @@ export interface GuestPortalUserProjection {
    * @type {string}
    * @memberof GuestPortalUserProjection
    */
-  emailAddress?: string | null;
-  /**
-   *
-   * @type {string}
-   * @memberof GuestPortalUserProjection
-   */
   portalId: string;
-  /**
-   *
-   * @type {string}
-   * @memberof GuestPortalUserProjection
-   */
-  name?: string | null;
-  /**
-   *
-   * @type {string}
-   * @memberof GuestPortalUserProjection
-   */
-  id: string;
 }
 
 export function GuestPortalUserProjectionFromJSON(
@@ -89,17 +89,17 @@ export function GuestPortalUserProjectionFromJSONTyped(
     return json;
   }
   return {
+    name: !exists(json, 'name') ? undefined : json['name'],
+    id: json['id'],
+    createdAt: new Date(json['createdAt']),
     username: json['username'],
     userId: json['userId'],
     inboxId: !exists(json, 'inboxId') ? undefined : json['inboxId'],
-    createdAt: new Date(json['createdAt']),
-    updatedAt: new Date(json['updatedAt']),
     emailAddress: !exists(json, 'emailAddress')
       ? undefined
       : json['emailAddress'],
+    updatedAt: new Date(json['updatedAt']),
     portalId: json['portalId'],
-    name: !exists(json, 'name') ? undefined : json['name'],
-    id: json['id'],
   };
 }
 
@@ -113,14 +113,14 @@ export function GuestPortalUserProjectionToJSON(
     return null;
   }
   return {
+    name: value.name,
+    id: value.id,
+    createdAt: value.createdAt.toISOString(),
     username: value.username,
     userId: value.userId,
     inboxId: value.inboxId,
-    createdAt: value.createdAt.toISOString(),
-    updatedAt: value.updatedAt.toISOString(),
     emailAddress: value.emailAddress,
+    updatedAt: value.updatedAt.toISOString(),
     portalId: value.portalId,
-    name: value.name,
-    id: value.id,
   };
 }

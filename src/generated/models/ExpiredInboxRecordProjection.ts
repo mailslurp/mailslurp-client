@@ -24,7 +24,7 @@ export interface ExpiredInboxRecordProjection {
    * @type {string}
    * @memberof ExpiredInboxRecordProjection
    */
-  userId: string;
+  id: string;
   /**
    *
    * @type {Date}
@@ -36,13 +36,13 @@ export interface ExpiredInboxRecordProjection {
    * @type {string}
    * @memberof ExpiredInboxRecordProjection
    */
-  emailAddress: string;
+  userId: string;
   /**
    *
    * @type {string}
    * @memberof ExpiredInboxRecordProjection
    */
-  id: string;
+  emailAddress: string;
 }
 
 export function ExpiredInboxRecordProjectionFromJSON(
@@ -59,10 +59,10 @@ export function ExpiredInboxRecordProjectionFromJSONTyped(
     return json;
   }
   return {
-    userId: json['userId'],
-    createdAt: new Date(json['createdAt']),
-    emailAddress: json['emailAddress'],
     id: json['id'],
+    createdAt: new Date(json['createdAt']),
+    userId: json['userId'],
+    emailAddress: json['emailAddress'],
   };
 }
 
@@ -76,9 +76,9 @@ export function ExpiredInboxRecordProjectionToJSON(
     return null;
   }
   return {
-    userId: value.userId,
-    createdAt: value.createdAt.toISOString(),
-    emailAddress: value.emailAddress,
     id: value.id,
+    createdAt: value.createdAt.toISOString(),
+    userId: value.userId,
+    emailAddress: value.emailAddress,
   };
 }

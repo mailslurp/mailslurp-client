@@ -39,13 +39,13 @@ export interface PageAgentPhoneNumber {
      * @type {number}
      * @memberof PageAgentPhoneNumber
      */
-    totalPages: number;
+    totalElements: number;
     /**
      *
      * @type {number}
      * @memberof PageAgentPhoneNumber
      */
-    totalElements: number;
+    totalPages: number;
     /**
      *
      * @type {boolean}
@@ -57,13 +57,13 @@ export interface PageAgentPhoneNumber {
      * @type {number}
      * @memberof PageAgentPhoneNumber
      */
-    number?: number;
+    size?: number;
     /**
      *
-     * @type {boolean}
+     * @type {number}
      * @memberof PageAgentPhoneNumber
      */
-    first?: boolean;
+    number?: number;
     /**
      *
      * @type {SortObject}
@@ -72,16 +72,16 @@ export interface PageAgentPhoneNumber {
     sort?: SortObject;
     /**
      *
-     * @type {number}
+     * @type {boolean}
      * @memberof PageAgentPhoneNumber
      */
-    numberOfElements?: number;
+    first?: boolean;
     /**
      *
      * @type {number}
      * @memberof PageAgentPhoneNumber
      */
-    size?: number;
+    numberOfElements?: number;
     /**
      *
      * @type {boolean}

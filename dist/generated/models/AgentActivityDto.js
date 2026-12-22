@@ -30,8 +30,7 @@ var AgentActivityDtoAgentRoleEnum;
     AgentActivityDtoAgentRoleEnum["INBOX_MANAGER"] = "AGENT_INBOX_MANAGER";
     AgentActivityDtoAgentRoleEnum["SUPPORT"] = "AGENT_SUPPORT";
     AgentActivityDtoAgentRoleEnum["TOTP_MANAGER"] = "AGENT_TOTP_MANAGER";
-})(AgentActivityDtoAgentRoleEnum || (exports.AgentActivityDtoAgentRoleEnum = AgentActivityDtoAgentRoleEnum = {}));
-/**
+})(AgentActivityDtoAgentRoleEnum || (exports.AgentActivityDtoAgentRoleEnum = AgentActivityDtoAgentRoleEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -69,8 +68,7 @@ var AgentActivityDtoEventTypeEnum;
     AgentActivityDtoEventTypeEnum["REQUEST_SMS_CONVERSATION_HANDOFF"] = "REQUEST_SMS_CONVERSATION_HANDOFF";
     AgentActivityDtoEventTypeEnum["SEND_SMS"] = "SEND_SMS";
     AgentActivityDtoEventTypeEnum["REPLY_SMS"] = "REPLY_SMS";
-})(AgentActivityDtoEventTypeEnum || (exports.AgentActivityDtoEventTypeEnum = AgentActivityDtoEventTypeEnum = {}));
-/**
+})(AgentActivityDtoEventTypeEnum || (exports.AgentActivityDtoEventTypeEnum = AgentActivityDtoEventTypeEnum = {})); /**
  * @export
  * @enum {string}
  */

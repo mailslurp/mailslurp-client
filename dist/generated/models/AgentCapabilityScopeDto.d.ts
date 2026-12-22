@@ -39,6 +39,12 @@ export interface AgentCapabilityScopeDto {
      * @memberof AgentCapabilityScopeDto
      */
     phoneNumberIds: Set<string>;
+    /**
+     *
+     * @type {boolean}
+     * @memberof AgentCapabilityScopeDto
+     */
+    allPhoneNumbers: boolean;
 }
 export declare function AgentCapabilityScopeDtoFromJSON(json: any): AgentCapabilityScopeDto;
 export declare function AgentCapabilityScopeDtoFromJSONTyped(json: any, ignoreDiscriminator: boolean): AgentCapabilityScopeDto;

@@ -245,7 +245,7 @@ export interface SentEmailDto {
    * @type {boolean}
    * @memberof SentEmailDto
    */
-  html?: boolean;
+  hTML?: boolean;
 }
 
 /**
@@ -310,7 +310,7 @@ export function SentEmailDtoFromJSONTyped(
     favourite: !exists(json, 'favourite') ? undefined : json['favourite'],
     sizeBytes: !exists(json, 'sizeBytes') ? undefined : json['sizeBytes'],
     transport: json['transport'],
-    html: !exists(json, 'html') ? undefined : json['html'],
+    hTML: !exists(json, 'HTML') ? undefined : json['HTML'],
   };
 }
 
@@ -357,6 +357,6 @@ export function SentEmailDtoToJSON(value?: SentEmailDto | null): any {
     favourite: value.favourite,
     sizeBytes: value.sizeBytes,
     transport: value.transport,
-    html: value.html,
+    HTML: value.hTML,
   };
 }

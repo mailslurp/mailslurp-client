@@ -144,8 +144,7 @@ export enum EmailWarmupPlacementCheckDtoTypeEnum {
   BASELINE = 'BASELINE',
   WEEKLY = 'WEEKLY',
   FINAL = 'FINAL',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -194,8 +193,8 @@ export function EmailWarmupPlacementCheckDtoFromJSONTyped(
     completedAt: !exists(json, 'completedAt')
       ? undefined
       : json['completedAt'] === null
-      ? null
-      : new Date(json['completedAt']),
+        ? null
+        : new Date(json['completedAt']),
     createdAt: new Date(json['createdAt']),
     updatedAt: new Date(json['updatedAt']),
   };
@@ -232,8 +231,8 @@ export function EmailWarmupPlacementCheckDtoToJSON(
       value.completedAt === undefined
         ? undefined
         : value.completedAt === null
-        ? null
-        : value.completedAt.toISOString(),
+          ? null
+          : value.completedAt.toISOString(),
     createdAt: value.createdAt.toISOString(),
     updatedAt: value.updatedAt.toISOString(),
   };

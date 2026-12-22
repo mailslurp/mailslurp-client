@@ -28,8 +28,7 @@ var DevicePreviewQaBundleDtoStatusEnum;
     DevicePreviewQaBundleDtoStatusEnum["COMPLETE"] = "COMPLETE";
     DevicePreviewQaBundleDtoStatusEnum["COMPLETE_WITH_SKIPS"] = "COMPLETE_WITH_SKIPS";
     DevicePreviewQaBundleDtoStatusEnum["COMPLETE_WITH_ERRORS"] = "COMPLETE_WITH_ERRORS";
-})(DevicePreviewQaBundleDtoStatusEnum || (exports.DevicePreviewQaBundleDtoStatusEnum = DevicePreviewQaBundleDtoStatusEnum = {}));
-/**
+})(DevicePreviewQaBundleDtoStatusEnum || (exports.DevicePreviewQaBundleDtoStatusEnum = DevicePreviewQaBundleDtoStatusEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -40,8 +39,7 @@ var DevicePreviewQaBundleDtoEmailAuditStatusEnum;
     DevicePreviewQaBundleDtoEmailAuditStatusEnum["COMPLETE"] = "COMPLETE";
     DevicePreviewQaBundleDtoEmailAuditStatusEnum["SKIPPED"] = "SKIPPED";
     DevicePreviewQaBundleDtoEmailAuditStatusEnum["FAILED"] = "FAILED";
-})(DevicePreviewQaBundleDtoEmailAuditStatusEnum || (exports.DevicePreviewQaBundleDtoEmailAuditStatusEnum = DevicePreviewQaBundleDtoEmailAuditStatusEnum = {}));
-/**
+})(DevicePreviewQaBundleDtoEmailAuditStatusEnum || (exports.DevicePreviewQaBundleDtoEmailAuditStatusEnum = DevicePreviewQaBundleDtoEmailAuditStatusEnum = {})); /**
  * @export
  * @enum {string}
  */

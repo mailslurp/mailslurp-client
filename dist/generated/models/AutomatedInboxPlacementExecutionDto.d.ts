@@ -119,8 +119,7 @@ export interface AutomatedInboxPlacementExecutionDto {
 export declare enum AutomatedInboxPlacementExecutionDtoTriggerSourceEnum {
     SCHEDULE = "SCHEDULE",
     API = "API"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

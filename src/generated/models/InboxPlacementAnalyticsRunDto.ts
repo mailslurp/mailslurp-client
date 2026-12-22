@@ -199,13 +199,13 @@ export function InboxPlacementAnalyticsRunDtoFromJSONTyped(
     startedAt: !exists(json, 'startedAt')
       ? undefined
       : json['startedAt'] === null
-      ? null
-      : new Date(json['startedAt']),
+        ? null
+        : new Date(json['startedAt']),
     completedAt: !exists(json, 'completedAt')
       ? undefined
       : json['completedAt'] === null
-      ? null
-      : new Date(json['completedAt']),
+        ? null
+        : new Date(json['completedAt']),
     totalTargets: json['totalTargets'],
     matchedTargets: json['matchedTargets'],
     deliveredTargets: json['deliveredTargets'],
@@ -246,14 +246,14 @@ export function InboxPlacementAnalyticsRunDtoToJSON(
       value.startedAt === undefined
         ? undefined
         : value.startedAt === null
-        ? null
-        : value.startedAt.toISOString(),
+          ? null
+          : value.startedAt.toISOString(),
     completedAt:
       value.completedAt === undefined
         ? undefined
         : value.completedAt === null
-        ? null
-        : value.completedAt.toISOString(),
+          ? null
+          : value.completedAt.toISOString(),
     totalTargets: value.totalTargets,
     matchedTargets: value.matchedTargets,
     deliveredTargets: value.deliveredTargets,

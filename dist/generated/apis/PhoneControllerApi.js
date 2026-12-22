@@ -97,7 +97,7 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
     }
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.GetSmsByPhoneNumberSortEnum = exports.GetSentSmsByPhoneNumberSortEnum = exports.GetPhoneProvisioningCapabilitiesPhoneCountryEnum = exports.GetPhoneNumbersSortEnum = exports.GetPhoneNumbersPhoneCountryEnum = exports.GetPhoneNumberMedia1SortEnum = exports.GetPhoneNumberMediaSortEnum = exports.GetAllPhoneNumberReleasesSortEnum = exports.PhoneControllerApi = void 0;
+exports.GetSmsByPhoneNumberSortEnum = exports.GetSentSmsByPhoneNumberSortEnum = exports.GetPhoneProvisioningCapabilitiesPhoneCountryEnum = exports.GetPhoneNumbersSortEnum = exports.GetPhoneNumbersPhoneCountryEnum = exports.GetPhoneNumberMedia1SortEnum = exports.GetPhoneNumberMediaSortEnum = exports.GetAllPhoneNumberReleasesSortEnum = exports.FindFirstPhoneNumberPhoneVariantEnum = exports.FindFirstPhoneNumberPhoneCountryEnum = exports.PhoneControllerApi = void 0;
 var runtime = __importStar(require("../runtime"));
 var models_1 = require("../models");
 /**
@@ -389,7 +389,7 @@ var PhoneControllerApi = /** @class */ (function (_super) {
         });
     };
     /**
-     * Create new phone number
+     * Create a phone number. For accounts using prepaid API rentals, supply a UUID Idempotency-Key and X-Phone-Max-Amount in billing currency minor units. Retry the same request with the same key. A new key requests another purchase. Insufficient credit never triggers a card charge.
      * Add phone number to your account. Only works if you have already added a plan and an initial phone number in your account and acknowledged the pricing and terms of service by enabling API phone creation.
      */
     PhoneControllerApi.prototype.createPhoneNumberRaw = function (requestParameters, initOverrides) {
@@ -425,7 +425,7 @@ var PhoneControllerApi = /** @class */ (function (_super) {
         });
     };
     /**
-     * Create new phone number
+     * Create a phone number. For accounts using prepaid API rentals, supply a UUID Idempotency-Key and X-Phone-Max-Amount in billing currency minor units. Retry the same request with the same key. A new key requests another purchase. Insufficient credit never triggers a card charge.
      * Add phone number to your account. Only works if you have already added a plan and an initial phone number in your account and acknowledged the pricing and terms of service by enabling API phone creation.
      */
     PhoneControllerApi.prototype.createPhoneNumber = function (requestParameters, initOverrides) {
@@ -928,6 +928,72 @@ var PhoneControllerApi = /** @class */ (function (_super) {
                     case 1:
                         _a.sent();
                         return [2 /*return*/];
+                }
+            });
+        });
+    };
+    /**
+     * Get the oldest phone number in your account that matches the optional filters. Instead of a 404, the result has present=false when no phone number matches. Set excludeLeased to skip phone numbers that hold an active phone pool lease.
+     * Find the first matching phone number
+     */
+    PhoneControllerApi.prototype.findFirstPhoneNumberRaw = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var queryParameters, headerParameters, response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        queryParameters = {};
+                        if (requestParameters.phoneCountry !== undefined) {
+                            queryParameters['phoneCountry'] = requestParameters.phoneCountry;
+                        }
+                        if (requestParameters.phoneVariant !== undefined) {
+                            queryParameters['phoneVariant'] = requestParameters.phoneVariant;
+                        }
+                        if (requestParameters.lineType !== undefined) {
+                            queryParameters['lineType'] = requestParameters.lineType;
+                        }
+                        if (requestParameters.providerLabel !== undefined) {
+                            queryParameters['providerLabel'] = requestParameters.providerLabel;
+                        }
+                        if (requestParameters.tag) {
+                            queryParameters['tag'] = requestParameters.tag;
+                        }
+                        if (requestParameters.excludeLeased !== undefined) {
+                            queryParameters['excludeLeased'] = requestParameters.excludeLeased;
+                        }
+                        headerParameters = {};
+                        if (this.configuration && this.configuration.apiKey) {
+                            headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+                        }
+                        return [4 /*yield*/, this.request({
+                                path: "/phone/numbers/first",
+                                method: 'GET',
+                                headers: headerParameters,
+                                query: queryParameters,
+                            }, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [2 /*return*/, new runtime.JSONApiResponse(response, function (jsonValue) {
+                                return (0, models_1.OptionalPhoneNumberDtoFromJSON)(jsonValue);
+                            })];
+                }
+            });
+        });
+    };
+    /**
+     * Get the oldest phone number in your account that matches the optional filters. Instead of a 404, the result has present=false when no phone number matches. Set excludeLeased to skip phone numbers that hold an active phone pool lease.
+     * Find the first matching phone number
+     */
+    PhoneControllerApi.prototype.findFirstPhoneNumber = function (requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.findFirstPhoneNumberRaw(requestParameters, initOverrides)];
+                    case 1:
+                        response = _a.sent();
+                        return [4 /*yield*/, response.value()];
+                    case 2: return [2 /*return*/, _a.sent()];
                 }
             });
         });
@@ -3390,6 +3456,36 @@ var PhoneControllerApi = /** @class */ (function (_super) {
     return PhoneControllerApi;
 }(runtime.BaseAPI));
 exports.PhoneControllerApi = PhoneControllerApi;
+/**
+ * @export
+ * @enum {string}
+ */
+var FindFirstPhoneNumberPhoneCountryEnum;
+(function (FindFirstPhoneNumberPhoneCountryEnum) {
+    FindFirstPhoneNumberPhoneCountryEnum["US"] = "US";
+    FindFirstPhoneNumberPhoneCountryEnum["GB"] = "GB";
+    FindFirstPhoneNumberPhoneCountryEnum["AU"] = "AU";
+    FindFirstPhoneNumberPhoneCountryEnum["CA"] = "CA";
+    FindFirstPhoneNumberPhoneCountryEnum["EE"] = "EE";
+    FindFirstPhoneNumberPhoneCountryEnum["HK"] = "HK";
+    FindFirstPhoneNumberPhoneCountryEnum["PL"] = "PL";
+    FindFirstPhoneNumberPhoneCountryEnum["CH"] = "CH";
+    FindFirstPhoneNumberPhoneCountryEnum["PT"] = "PT";
+    FindFirstPhoneNumberPhoneCountryEnum["NL"] = "NL";
+    FindFirstPhoneNumberPhoneCountryEnum["IL"] = "IL";
+    FindFirstPhoneNumberPhoneCountryEnum["FI"] = "FI";
+    FindFirstPhoneNumberPhoneCountryEnum["SE"] = "SE";
+})(FindFirstPhoneNumberPhoneCountryEnum || (exports.FindFirstPhoneNumberPhoneCountryEnum = FindFirstPhoneNumberPhoneCountryEnum = {}));
+/**
+ * @export
+ * @enum {string}
+ */
+var FindFirstPhoneNumberPhoneVariantEnum;
+(function (FindFirstPhoneNumberPhoneVariantEnum) {
+    FindFirstPhoneNumberPhoneVariantEnum["LOCAL"] = "LOCAL";
+    FindFirstPhoneNumberPhoneVariantEnum["MOBILE"] = "MOBILE";
+    FindFirstPhoneNumberPhoneVariantEnum["TOLL_FREE"] = "TOLL_FREE";
+})(FindFirstPhoneNumberPhoneVariantEnum || (exports.FindFirstPhoneNumberPhoneVariantEnum = FindFirstPhoneNumberPhoneVariantEnum = {}));
 /**
  * @export
  * @enum {string}

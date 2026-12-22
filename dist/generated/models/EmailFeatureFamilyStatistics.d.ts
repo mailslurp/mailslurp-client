@@ -220,8 +220,7 @@ export declare enum EmailFeatureFamilyStatisticsFeatureEnum {
     image_svg = "image-svg",
     image_webp = "image-webp",
     unsupported = "unsupported"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

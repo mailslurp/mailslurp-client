@@ -141,16 +141,14 @@ export enum EmailWarmupSendSlotDtoStatusEnum {
   AMBIGUOUS = 'AMBIGUOUS',
   FAILED = 'FAILED',
   SKIPPED = 'SKIPPED',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
 export enum EmailWarmupSendSlotDtoTargetClassEnum {
   MS2_CONTROLLED_MX = 'MS2_CONTROLLED_MX',
   PROVIDER_SEED_PASSIVE = 'PROVIDER_SEED_PASSIVE',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -190,13 +188,13 @@ export function EmailWarmupSendSlotDtoFromJSONTyped(
     acceptedAt: !exists(json, 'acceptedAt')
       ? undefined
       : json['acceptedAt'] === null
-      ? null
-      : new Date(json['acceptedAt']),
+        ? null
+        : new Date(json['acceptedAt']),
     observedAt: !exists(json, 'observedAt')
       ? undefined
       : json['observedAt'] === null
-      ? null
-      : new Date(json['observedAt']),
+        ? null
+        : new Date(json['observedAt']),
     outcomeClass: !exists(json, 'outcomeClass')
       ? undefined
       : json['outcomeClass'],
@@ -232,14 +230,14 @@ export function EmailWarmupSendSlotDtoToJSON(
       value.acceptedAt === undefined
         ? undefined
         : value.acceptedAt === null
-        ? null
-        : value.acceptedAt.toISOString(),
+          ? null
+          : value.acceptedAt.toISOString(),
     observedAt:
       value.observedAt === undefined
         ? undefined
         : value.observedAt === null
-        ? null
-        : value.observedAt.toISOString(),
+          ? null
+          : value.observedAt.toISOString(),
     outcomeClass: value.outcomeClass,
     failureCode: value.failureCode,
     reconciliationRequired: value.reconciliationRequired,

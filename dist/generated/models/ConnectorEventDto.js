@@ -29,8 +29,7 @@ var ConnectorEventDtoStatusEnum;
     ConnectorEventDtoStatusEnum["SUBSCRIPTION_ERROR"] = "SUBSCRIPTION_ERROR";
     ConnectorEventDtoStatusEnum["CONNECTION_ERROR"] = "CONNECTION_ERROR";
     ConnectorEventDtoStatusEnum["NOT_FOUND"] = "NOT_FOUND";
-})(ConnectorEventDtoStatusEnum || (exports.ConnectorEventDtoStatusEnum = ConnectorEventDtoStatusEnum = {}));
-/**
+})(ConnectorEventDtoStatusEnum || (exports.ConnectorEventDtoStatusEnum = ConnectorEventDtoStatusEnum = {})); /**
  * @export
  * @enum {string}
  */

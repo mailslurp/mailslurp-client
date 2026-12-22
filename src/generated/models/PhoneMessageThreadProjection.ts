@@ -24,13 +24,13 @@ export interface PhoneMessageThreadProjection {
    * @type {string}
    * @memberof PhoneMessageThreadProjection
    */
-  phoneNumber?: string | null;
+  phoneNumberId: string;
   /**
    *
    * @type {string}
    * @memberof PhoneMessageThreadProjection
    */
-  phoneNumberId: string;
+  phoneNumber?: string | null;
   /**
    *
    * @type {string}
@@ -80,8 +80,8 @@ export function PhoneMessageThreadProjectionFromJSONTyped(
     return json;
   }
   return {
-    phoneNumber: !exists(json, 'phoneNumber') ? undefined : json['phoneNumber'],
     phoneNumberId: json['phoneNumberId'],
+    phoneNumber: !exists(json, 'phoneNumber') ? undefined : json['phoneNumber'],
     otherPhoneNumber: !exists(json, 'otherPhoneNumber')
       ? undefined
       : json['otherPhoneNumber'],
@@ -101,8 +101,8 @@ export function PhoneMessageThreadProjectionToJSON(
     return null;
   }
   return {
-    phoneNumber: value.phoneNumber,
     phoneNumberId: value.phoneNumberId,
+    phoneNumber: value.phoneNumber,
     otherPhoneNumber: value.otherPhoneNumber,
     lastMessageDirection: value.lastMessageDirection,
     lastBody: value.lastBody,

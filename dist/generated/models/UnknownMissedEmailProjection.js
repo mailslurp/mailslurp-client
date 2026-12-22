@@ -26,10 +26,10 @@ function UnknownMissedEmailProjectionFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         from: !(0, runtime_1.exists)(json, 'from') ? undefined : json['from'],
-        subject: !(0, runtime_1.exists)(json, 'subject') ? undefined : json['subject'],
-        to: !(0, runtime_1.exists)(json, 'to') ? undefined : json['to'],
-        createdAt: new Date(json['createdAt']),
         id: json['id'],
+        subject: !(0, runtime_1.exists)(json, 'subject') ? undefined : json['subject'],
+        createdAt: new Date(json['createdAt']),
+        to: !(0, runtime_1.exists)(json, 'to') ? undefined : json['to'],
     };
 }
 function UnknownMissedEmailProjectionToJSON(value) {
@@ -41,9 +41,9 @@ function UnknownMissedEmailProjectionToJSON(value) {
     }
     return {
         from: value.from,
-        subject: value.subject,
-        to: value.to,
-        createdAt: value.createdAt.toISOString(),
         id: value.id,
+        subject: value.subject,
+        createdAt: value.createdAt.toISOString(),
+        to: value.to,
     };
 }

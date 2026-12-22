@@ -85,8 +85,7 @@ export declare enum CreateSendingConnectionOptionsProviderPresetEnum {
     MAILERSEND = "MAILERSEND",
     MANDRILL = "MANDRILL",
     ELASTIC_EMAIL = "ELASTIC_EMAIL"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

@@ -30,8 +30,7 @@ var AutomatedInboxPlacementConnectionDtoProviderEnum;
     AutomatedInboxPlacementConnectionDtoProviderEnum["RESEND"] = "RESEND";
     AutomatedInboxPlacementConnectionDtoProviderEnum["MAILGUN"] = "MAILGUN";
     AutomatedInboxPlacementConnectionDtoProviderEnum["POSTMARK"] = "POSTMARK";
-})(AutomatedInboxPlacementConnectionDtoProviderEnum || (exports.AutomatedInboxPlacementConnectionDtoProviderEnum = AutomatedInboxPlacementConnectionDtoProviderEnum = {}));
-/**
+})(AutomatedInboxPlacementConnectionDtoProviderEnum || (exports.AutomatedInboxPlacementConnectionDtoProviderEnum = AutomatedInboxPlacementConnectionDtoProviderEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -39,8 +38,7 @@ var AutomatedInboxPlacementConnectionDtoSmtpSecurityEnum;
 (function (AutomatedInboxPlacementConnectionDtoSmtpSecurityEnum) {
     AutomatedInboxPlacementConnectionDtoSmtpSecurityEnum["START_TLS"] = "START_TLS";
     AutomatedInboxPlacementConnectionDtoSmtpSecurityEnum["TLS"] = "TLS";
-})(AutomatedInboxPlacementConnectionDtoSmtpSecurityEnum || (exports.AutomatedInboxPlacementConnectionDtoSmtpSecurityEnum = AutomatedInboxPlacementConnectionDtoSmtpSecurityEnum = {}));
-/**
+})(AutomatedInboxPlacementConnectionDtoSmtpSecurityEnum || (exports.AutomatedInboxPlacementConnectionDtoSmtpSecurityEnum = AutomatedInboxPlacementConnectionDtoSmtpSecurityEnum = {})); /**
  * @export
  * @enum {string}
  */

@@ -2413,6 +2413,12 @@ var GetAllAccountWebhooksEventTypeEnum;
     GetAllAccountWebhooksEventTypeEnum["BOUNCE_RECIPIENT"] = "BOUNCE_RECIPIENT";
     GetAllAccountWebhooksEventTypeEnum["NEW_SMS"] = "NEW_SMS";
     GetAllAccountWebhooksEventTypeEnum["NEW_GUEST_USER"] = "NEW_GUEST_USER";
+    GetAllAccountWebhooksEventTypeEnum["TRACKED_EMAIL_OPENED"] = "TRACKED_EMAIL_OPENED";
+    GetAllAccountWebhooksEventTypeEnum["TRACKED_LINK_CLICKED"] = "TRACKED_LINK_CLICKED";
+    GetAllAccountWebhooksEventTypeEnum["TRACKED_EMAIL_REPLIED"] = "TRACKED_EMAIL_REPLIED";
+    GetAllAccountWebhooksEventTypeEnum["DEVICE_PREVIEW_COMPLETED"] = "DEVICE_PREVIEW_COMPLETED";
+    GetAllAccountWebhooksEventTypeEnum["DEVICE_PREVIEW_REVIEWED"] = "DEVICE_PREVIEW_REVIEWED";
+    GetAllAccountWebhooksEventTypeEnum["INBOX_PLACEMENT_COMPLETED"] = "INBOX_PLACEMENT_COMPLETED";
 })(GetAllAccountWebhooksEventTypeEnum || (exports.GetAllAccountWebhooksEventTypeEnum = GetAllAccountWebhooksEventTypeEnum = {}));
 /**
  * @export
@@ -2459,6 +2465,12 @@ var GetAllWebhookEndpointsEventTypeEnum;
     GetAllWebhookEndpointsEventTypeEnum["BOUNCE_RECIPIENT"] = "BOUNCE_RECIPIENT";
     GetAllWebhookEndpointsEventTypeEnum["NEW_SMS"] = "NEW_SMS";
     GetAllWebhookEndpointsEventTypeEnum["NEW_GUEST_USER"] = "NEW_GUEST_USER";
+    GetAllWebhookEndpointsEventTypeEnum["TRACKED_EMAIL_OPENED"] = "TRACKED_EMAIL_OPENED";
+    GetAllWebhookEndpointsEventTypeEnum["TRACKED_LINK_CLICKED"] = "TRACKED_LINK_CLICKED";
+    GetAllWebhookEndpointsEventTypeEnum["TRACKED_EMAIL_REPLIED"] = "TRACKED_EMAIL_REPLIED";
+    GetAllWebhookEndpointsEventTypeEnum["DEVICE_PREVIEW_COMPLETED"] = "DEVICE_PREVIEW_COMPLETED";
+    GetAllWebhookEndpointsEventTypeEnum["DEVICE_PREVIEW_REVIEWED"] = "DEVICE_PREVIEW_REVIEWED";
+    GetAllWebhookEndpointsEventTypeEnum["INBOX_PLACEMENT_COMPLETED"] = "INBOX_PLACEMENT_COMPLETED";
 })(GetAllWebhookEndpointsEventTypeEnum || (exports.GetAllWebhookEndpointsEventTypeEnum = GetAllWebhookEndpointsEventTypeEnum = {}));
 /**
  * @export
@@ -2499,6 +2511,12 @@ var GetAllWebhookResultsEventNameEnum;
     GetAllWebhookResultsEventNameEnum["BOUNCE_RECIPIENT"] = "BOUNCE_RECIPIENT";
     GetAllWebhookResultsEventNameEnum["NEW_SMS"] = "NEW_SMS";
     GetAllWebhookResultsEventNameEnum["NEW_GUEST_USER"] = "NEW_GUEST_USER";
+    GetAllWebhookResultsEventNameEnum["TRACKED_EMAIL_OPENED"] = "TRACKED_EMAIL_OPENED";
+    GetAllWebhookResultsEventNameEnum["TRACKED_LINK_CLICKED"] = "TRACKED_LINK_CLICKED";
+    GetAllWebhookResultsEventNameEnum["TRACKED_EMAIL_REPLIED"] = "TRACKED_EMAIL_REPLIED";
+    GetAllWebhookResultsEventNameEnum["DEVICE_PREVIEW_COMPLETED"] = "DEVICE_PREVIEW_COMPLETED";
+    GetAllWebhookResultsEventNameEnum["DEVICE_PREVIEW_REVIEWED"] = "DEVICE_PREVIEW_REVIEWED";
+    GetAllWebhookResultsEventNameEnum["INBOX_PLACEMENT_COMPLETED"] = "INBOX_PLACEMENT_COMPLETED";
 })(GetAllWebhookResultsEventNameEnum || (exports.GetAllWebhookResultsEventNameEnum = GetAllWebhookResultsEventNameEnum = {}));
 /**
  * @export
@@ -2536,6 +2554,12 @@ var GetAllWebhooksEventTypeEnum;
     GetAllWebhooksEventTypeEnum["BOUNCE_RECIPIENT"] = "BOUNCE_RECIPIENT";
     GetAllWebhooksEventTypeEnum["NEW_SMS"] = "NEW_SMS";
     GetAllWebhooksEventTypeEnum["NEW_GUEST_USER"] = "NEW_GUEST_USER";
+    GetAllWebhooksEventTypeEnum["TRACKED_EMAIL_OPENED"] = "TRACKED_EMAIL_OPENED";
+    GetAllWebhooksEventTypeEnum["TRACKED_LINK_CLICKED"] = "TRACKED_LINK_CLICKED";
+    GetAllWebhooksEventTypeEnum["TRACKED_EMAIL_REPLIED"] = "TRACKED_EMAIL_REPLIED";
+    GetAllWebhooksEventTypeEnum["DEVICE_PREVIEW_COMPLETED"] = "DEVICE_PREVIEW_COMPLETED";
+    GetAllWebhooksEventTypeEnum["DEVICE_PREVIEW_REVIEWED"] = "DEVICE_PREVIEW_REVIEWED";
+    GetAllWebhooksEventTypeEnum["INBOX_PLACEMENT_COMPLETED"] = "INBOX_PLACEMENT_COMPLETED";
 })(GetAllWebhooksEventTypeEnum || (exports.GetAllWebhooksEventTypeEnum = GetAllWebhooksEventTypeEnum = {}));
 /**
  * @export
@@ -2583,6 +2607,12 @@ var GetInboxWebhooksPaginatedEventTypeEnum;
     GetInboxWebhooksPaginatedEventTypeEnum["BOUNCE_RECIPIENT"] = "BOUNCE_RECIPIENT";
     GetInboxWebhooksPaginatedEventTypeEnum["NEW_SMS"] = "NEW_SMS";
     GetInboxWebhooksPaginatedEventTypeEnum["NEW_GUEST_USER"] = "NEW_GUEST_USER";
+    GetInboxWebhooksPaginatedEventTypeEnum["TRACKED_EMAIL_OPENED"] = "TRACKED_EMAIL_OPENED";
+    GetInboxWebhooksPaginatedEventTypeEnum["TRACKED_LINK_CLICKED"] = "TRACKED_LINK_CLICKED";
+    GetInboxWebhooksPaginatedEventTypeEnum["TRACKED_EMAIL_REPLIED"] = "TRACKED_EMAIL_REPLIED";
+    GetInboxWebhooksPaginatedEventTypeEnum["DEVICE_PREVIEW_COMPLETED"] = "DEVICE_PREVIEW_COMPLETED";
+    GetInboxWebhooksPaginatedEventTypeEnum["DEVICE_PREVIEW_REVIEWED"] = "DEVICE_PREVIEW_REVIEWED";
+    GetInboxWebhooksPaginatedEventTypeEnum["INBOX_PLACEMENT_COMPLETED"] = "INBOX_PLACEMENT_COMPLETED";
 })(GetInboxWebhooksPaginatedEventTypeEnum || (exports.GetInboxWebhooksPaginatedEventTypeEnum = GetInboxWebhooksPaginatedEventTypeEnum = {}));
 /**
  * @export
@@ -2602,6 +2632,12 @@ var GetJsonSchemaForWebhookEventEventEnum;
     GetJsonSchemaForWebhookEventEventEnum["BOUNCE_RECIPIENT"] = "BOUNCE_RECIPIENT";
     GetJsonSchemaForWebhookEventEventEnum["NEW_SMS"] = "NEW_SMS";
     GetJsonSchemaForWebhookEventEventEnum["NEW_GUEST_USER"] = "NEW_GUEST_USER";
+    GetJsonSchemaForWebhookEventEventEnum["TRACKED_EMAIL_OPENED"] = "TRACKED_EMAIL_OPENED";
+    GetJsonSchemaForWebhookEventEventEnum["TRACKED_LINK_CLICKED"] = "TRACKED_LINK_CLICKED";
+    GetJsonSchemaForWebhookEventEventEnum["TRACKED_EMAIL_REPLIED"] = "TRACKED_EMAIL_REPLIED";
+    GetJsonSchemaForWebhookEventEventEnum["DEVICE_PREVIEW_COMPLETED"] = "DEVICE_PREVIEW_COMPLETED";
+    GetJsonSchemaForWebhookEventEventEnum["DEVICE_PREVIEW_REVIEWED"] = "DEVICE_PREVIEW_REVIEWED";
+    GetJsonSchemaForWebhookEventEventEnum["INBOX_PLACEMENT_COMPLETED"] = "INBOX_PLACEMENT_COMPLETED";
 })(GetJsonSchemaForWebhookEventEventEnum || (exports.GetJsonSchemaForWebhookEventEventEnum = GetJsonSchemaForWebhookEventEventEnum = {}));
 /**
  * @export
@@ -2630,6 +2666,12 @@ var GetPhoneNumberWebhooksPaginatedEventTypeEnum;
     GetPhoneNumberWebhooksPaginatedEventTypeEnum["BOUNCE_RECIPIENT"] = "BOUNCE_RECIPIENT";
     GetPhoneNumberWebhooksPaginatedEventTypeEnum["NEW_SMS"] = "NEW_SMS";
     GetPhoneNumberWebhooksPaginatedEventTypeEnum["NEW_GUEST_USER"] = "NEW_GUEST_USER";
+    GetPhoneNumberWebhooksPaginatedEventTypeEnum["TRACKED_EMAIL_OPENED"] = "TRACKED_EMAIL_OPENED";
+    GetPhoneNumberWebhooksPaginatedEventTypeEnum["TRACKED_LINK_CLICKED"] = "TRACKED_LINK_CLICKED";
+    GetPhoneNumberWebhooksPaginatedEventTypeEnum["TRACKED_EMAIL_REPLIED"] = "TRACKED_EMAIL_REPLIED";
+    GetPhoneNumberWebhooksPaginatedEventTypeEnum["DEVICE_PREVIEW_COMPLETED"] = "DEVICE_PREVIEW_COMPLETED";
+    GetPhoneNumberWebhooksPaginatedEventTypeEnum["DEVICE_PREVIEW_REVIEWED"] = "DEVICE_PREVIEW_REVIEWED";
+    GetPhoneNumberWebhooksPaginatedEventTypeEnum["INBOX_PLACEMENT_COMPLETED"] = "INBOX_PLACEMENT_COMPLETED";
 })(GetPhoneNumberWebhooksPaginatedEventTypeEnum || (exports.GetPhoneNumberWebhooksPaginatedEventTypeEnum = GetPhoneNumberWebhooksPaginatedEventTypeEnum = {}));
 /**
  * @export
@@ -2658,6 +2700,12 @@ var GetTestWebhookPayloadEventNameEnum;
     GetTestWebhookPayloadEventNameEnum["BOUNCE_RECIPIENT"] = "BOUNCE_RECIPIENT";
     GetTestWebhookPayloadEventNameEnum["NEW_SMS"] = "NEW_SMS";
     GetTestWebhookPayloadEventNameEnum["NEW_GUEST_USER"] = "NEW_GUEST_USER";
+    GetTestWebhookPayloadEventNameEnum["TRACKED_EMAIL_OPENED"] = "TRACKED_EMAIL_OPENED";
+    GetTestWebhookPayloadEventNameEnum["TRACKED_LINK_CLICKED"] = "TRACKED_LINK_CLICKED";
+    GetTestWebhookPayloadEventNameEnum["TRACKED_EMAIL_REPLIED"] = "TRACKED_EMAIL_REPLIED";
+    GetTestWebhookPayloadEventNameEnum["DEVICE_PREVIEW_COMPLETED"] = "DEVICE_PREVIEW_COMPLETED";
+    GetTestWebhookPayloadEventNameEnum["DEVICE_PREVIEW_REVIEWED"] = "DEVICE_PREVIEW_REVIEWED";
+    GetTestWebhookPayloadEventNameEnum["INBOX_PLACEMENT_COMPLETED"] = "INBOX_PLACEMENT_COMPLETED";
 })(GetTestWebhookPayloadEventNameEnum || (exports.GetTestWebhookPayloadEventNameEnum = GetTestWebhookPayloadEventNameEnum = {}));
 /**
  * @export
@@ -2698,6 +2746,12 @@ var GetWebhookResultsEventNameEnum;
     GetWebhookResultsEventNameEnum["BOUNCE_RECIPIENT"] = "BOUNCE_RECIPIENT";
     GetWebhookResultsEventNameEnum["NEW_SMS"] = "NEW_SMS";
     GetWebhookResultsEventNameEnum["NEW_GUEST_USER"] = "NEW_GUEST_USER";
+    GetWebhookResultsEventNameEnum["TRACKED_EMAIL_OPENED"] = "TRACKED_EMAIL_OPENED";
+    GetWebhookResultsEventNameEnum["TRACKED_LINK_CLICKED"] = "TRACKED_LINK_CLICKED";
+    GetWebhookResultsEventNameEnum["TRACKED_EMAIL_REPLIED"] = "TRACKED_EMAIL_REPLIED";
+    GetWebhookResultsEventNameEnum["DEVICE_PREVIEW_COMPLETED"] = "DEVICE_PREVIEW_COMPLETED";
+    GetWebhookResultsEventNameEnum["DEVICE_PREVIEW_REVIEWED"] = "DEVICE_PREVIEW_REVIEWED";
+    GetWebhookResultsEventNameEnum["INBOX_PLACEMENT_COMPLETED"] = "INBOX_PLACEMENT_COMPLETED";
 })(GetWebhookResultsEventNameEnum || (exports.GetWebhookResultsEventNameEnum = GetWebhookResultsEventNameEnum = {}));
 /**
  * @export

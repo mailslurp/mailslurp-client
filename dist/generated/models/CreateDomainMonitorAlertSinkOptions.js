@@ -28,8 +28,7 @@ var CreateDomainMonitorAlertSinkOptionsTypeEnum;
     CreateDomainMonitorAlertSinkOptionsTypeEnum["WEBHOOK"] = "WEBHOOK";
     CreateDomainMonitorAlertSinkOptionsTypeEnum["SLACK"] = "SLACK";
     CreateDomainMonitorAlertSinkOptionsTypeEnum["TEAMS"] = "TEAMS";
-})(CreateDomainMonitorAlertSinkOptionsTypeEnum || (exports.CreateDomainMonitorAlertSinkOptionsTypeEnum = CreateDomainMonitorAlertSinkOptionsTypeEnum = {}));
-/**
+})(CreateDomainMonitorAlertSinkOptionsTypeEnum || (exports.CreateDomainMonitorAlertSinkOptionsTypeEnum = CreateDomainMonitorAlertSinkOptionsTypeEnum = {})); /**
  * @export
  * @enum {string}
  */

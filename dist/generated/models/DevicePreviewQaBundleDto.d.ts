@@ -121,8 +121,7 @@ export declare enum DevicePreviewQaBundleDtoStatusEnum {
     COMPLETE = "COMPLETE",
     COMPLETE_WITH_SKIPS = "COMPLETE_WITH_SKIPS",
     COMPLETE_WITH_ERRORS = "COMPLETE_WITH_ERRORS"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -132,8 +131,7 @@ export declare enum DevicePreviewQaBundleDtoEmailAuditStatusEnum {
     COMPLETE = "COMPLETE",
     SKIPPED = "SKIPPED",
     FAILED = "FAILED"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

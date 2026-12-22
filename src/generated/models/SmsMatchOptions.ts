@@ -59,8 +59,8 @@ export function SmsMatchOptionsFromJSONTyped(
     matches: !exists(json, 'matches')
       ? undefined
       : json['matches'] === null
-      ? null
-      : (json['matches'] as Array<any>).map(SmsMatchOptionFromJSON),
+        ? null
+        : (json['matches'] as Array<any>).map(SmsMatchOptionFromJSON),
     ai: !exists(json, 'ai')
       ? undefined
       : AIMessageMatchOptionsFromJSON(json['ai']),
@@ -79,8 +79,8 @@ export function SmsMatchOptionsToJSON(value?: SmsMatchOptions | null): any {
       value.matches === undefined
         ? undefined
         : value.matches === null
-        ? null
-        : (value.matches as Array<any>).map(SmsMatchOptionToJSON),
+          ? null
+          : (value.matches as Array<any>).map(SmsMatchOptionToJSON),
     ai: AIMessageMatchOptionsToJSON(value.ai),
   };
 }

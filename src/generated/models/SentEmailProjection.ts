@@ -35,6 +35,12 @@ export interface SentEmailProjection {
    * @type {string}
    * @memberof SentEmailProjection
    */
+  from?: string | null;
+  /**
+   *
+   * @type {string}
+   * @memberof SentEmailProjection
+   */
   id: string;
   /**
    *
@@ -47,19 +53,7 @@ export interface SentEmailProjection {
    * @type {string}
    * @memberof SentEmailProjection
    */
-  from?: string | null;
-  /**
-   *
-   * @type {string}
-   * @memberof SentEmailProjection
-   */
   userId: string;
-  /**
-   *
-   * @type {string}
-   * @memberof SentEmailProjection
-   */
-  inboxId: string;
   /**
    *
    * @type {EmailRecipients}
@@ -80,6 +74,24 @@ export interface SentEmailProjection {
   subject?: string | null;
   /**
    *
+   * @type {Date}
+   * @memberof SentEmailProjection
+   */
+  createdAt: Date;
+  /**
+   *
+   * @type {string}
+   * @memberof SentEmailProjection
+   */
+  inboxId: string;
+  /**
+   *
+   * @type {Array<string>}
+   * @memberof SentEmailProjection
+   */
+  to?: Array<string> | null;
+  /**
+   *
    * @type {string}
    * @memberof SentEmailProjection
    */
@@ -90,18 +102,6 @@ export interface SentEmailProjection {
    * @memberof SentEmailProjection
    */
   bodyExcerpt?: string | null;
-  /**
-   *
-   * @type {Array<string>}
-   * @memberof SentEmailProjection
-   */
-  to?: Array<string> | null;
-  /**
-   *
-   * @type {Date}
-   * @memberof SentEmailProjection
-   */
-  createdAt: Date;
   /**
    *
    * @type {Array<string>}
@@ -128,6 +128,12 @@ export interface SentEmailProjection {
   inReplyTo?: string | null;
   /**
    *
+   * @type {boolean}
+   * @memberof SentEmailProjection
+   */
+  virtualSend: boolean;
+  /**
+   *
    * @type {Sender}
    * @memberof SentEmailProjection
    */
@@ -138,12 +144,6 @@ export interface SentEmailProjection {
    * @memberof SentEmailProjection
    */
   bodyMD5Hash?: string | null;
-  /**
-   *
-   * @type {boolean}
-   * @memberof SentEmailProjection
-   */
-  virtualSend: boolean;
 }
 
 export function SentEmailProjectionFromJSON(json: any): SentEmailProjection {
@@ -158,29 +158,29 @@ export function SentEmailProjectionFromJSONTyped(
     return json;
   }
   return {
+    from: !exists(json, 'from') ? undefined : json['from'],
     id: json['id'],
     threadId: !exists(json, 'threadId') ? undefined : json['threadId'],
-    from: !exists(json, 'from') ? undefined : json['from'],
     userId: json['userId'],
-    inboxId: json['inboxId'],
     recipients: !exists(json, 'recipients')
       ? undefined
       : EmailRecipientsFromJSON(json['recipients']),
     attachments: !exists(json, 'attachments') ? undefined : json['attachments'],
     subject: !exists(json, 'subject') ? undefined : json['subject'],
+    createdAt: new Date(json['createdAt']),
+    inboxId: json['inboxId'],
+    to: !exists(json, 'to') ? undefined : json['to'],
     textExcerpt: !exists(json, 'textExcerpt') ? undefined : json['textExcerpt'],
     bodyExcerpt: !exists(json, 'bodyExcerpt') ? undefined : json['bodyExcerpt'],
-    to: !exists(json, 'to') ? undefined : json['to'],
-    createdAt: new Date(json['createdAt']),
     cc: !exists(json, 'cc') ? undefined : json['cc'],
     bcc: !exists(json, 'bcc') ? undefined : json['bcc'],
     messageId: !exists(json, 'messageId') ? undefined : json['messageId'],
     inReplyTo: !exists(json, 'inReplyTo') ? undefined : json['inReplyTo'],
+    virtualSend: json['virtualSend'],
     sender: !exists(json, 'sender')
       ? undefined
       : SenderFromJSON(json['sender']),
     bodyMD5Hash: !exists(json, 'bodyMD5Hash') ? undefined : json['bodyMD5Hash'],
-    virtualSend: json['virtualSend'],
   };
 }
 
@@ -194,24 +194,24 @@ export function SentEmailProjectionToJSON(
     return null;
   }
   return {
+    from: value.from,
     id: value.id,
     threadId: value.threadId,
-    from: value.from,
     userId: value.userId,
-    inboxId: value.inboxId,
     recipients: EmailRecipientsToJSON(value.recipients),
     attachments: value.attachments,
     subject: value.subject,
+    createdAt: value.createdAt.toISOString(),
+    inboxId: value.inboxId,
+    to: value.to,
     textExcerpt: value.textExcerpt,
     bodyExcerpt: value.bodyExcerpt,
-    to: value.to,
-    createdAt: value.createdAt.toISOString(),
     cc: value.cc,
     bcc: value.bcc,
     messageId: value.messageId,
     inReplyTo: value.inReplyTo,
+    virtualSend: value.virtualSend,
     sender: SenderToJSON(value.sender),
     bodyMD5Hash: value.bodyMD5Hash,
-    virtualSend: value.virtualSend,
   };
 }

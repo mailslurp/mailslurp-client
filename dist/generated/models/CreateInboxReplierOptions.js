@@ -31,8 +31,7 @@ var CreateInboxReplierOptionsFieldEnum;
     CreateInboxReplierOptionsFieldEnum["ATTACHMENTS"] = "ATTACHMENTS";
     CreateInboxReplierOptionsFieldEnum["ATTACHMENT_FILENAME"] = "ATTACHMENT_FILENAME";
     CreateInboxReplierOptionsFieldEnum["ATTACHMENT_TEXT"] = "ATTACHMENT_TEXT";
-})(CreateInboxReplierOptionsFieldEnum || (exports.CreateInboxReplierOptionsFieldEnum = CreateInboxReplierOptionsFieldEnum = {}));
-/**
+})(CreateInboxReplierOptionsFieldEnum || (exports.CreateInboxReplierOptionsFieldEnum = CreateInboxReplierOptionsFieldEnum = {})); /**
  * @export
  * @enum {string}
  */

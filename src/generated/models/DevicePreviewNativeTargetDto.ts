@@ -91,6 +91,12 @@ export interface DevicePreviewNativeTargetDto {
    * @memberof DevicePreviewNativeTargetDto
    */
   timeoutSeconds: number;
+  /**
+   * Captures this target supports, for example message_open and inbox_list.
+   * @type {Array<string>}
+   * @memberof DevicePreviewNativeTargetDto
+   */
+  supportedCaptures?: Array<string> | null;
 }
 
 /**
@@ -128,6 +134,9 @@ export function DevicePreviewNativeTargetDtoFromJSONTyped(
     creditCost: json['creditCost'],
     tier: json['tier'],
     timeoutSeconds: json['timeoutSeconds'],
+    supportedCaptures: !exists(json, 'supportedCaptures')
+      ? undefined
+      : json['supportedCaptures'],
   };
 }
 
@@ -153,5 +162,6 @@ export function DevicePreviewNativeTargetDtoToJSON(
     creditCost: value.creditCost,
     tier: value.tier,
     timeoutSeconds: value.timeoutSeconds,
+    supportedCaptures: value.supportedCaptures,
   };
 }

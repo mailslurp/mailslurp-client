@@ -90,8 +90,8 @@ export function WaitForAIMessagesOptionsFromJSONTyped(
     before: !exists(json, 'before')
       ? undefined
       : json['before'] === null
-      ? null
-      : new Date(json['before']),
+        ? null
+        : new Date(json['before']),
     allowSharedMessages: json['allowSharedMessages'],
     aiOptions: AIMessageAIOptionsFromJSON(json['aiOptions']),
   };
@@ -116,8 +116,8 @@ export function WaitForAIMessagesOptionsToJSON(
       value.before === undefined
         ? undefined
         : value.before === null
-        ? null
-        : value.before.toISOString(),
+          ? null
+          : value.before.toISOString(),
     allowSharedMessages: value.allowSharedMessages,
     aiOptions: AIMessageAIOptionsToJSON(value.aiOptions),
   };

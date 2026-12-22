@@ -37,8 +37,7 @@ var DeliverabilityFailurePhoneDimensionHotspotDtoPhoneCountryEnum;
     DeliverabilityFailurePhoneDimensionHotspotDtoPhoneCountryEnum["IL"] = "IL";
     DeliverabilityFailurePhoneDimensionHotspotDtoPhoneCountryEnum["FI"] = "FI";
     DeliverabilityFailurePhoneDimensionHotspotDtoPhoneCountryEnum["SE"] = "SE";
-})(DeliverabilityFailurePhoneDimensionHotspotDtoPhoneCountryEnum || (exports.DeliverabilityFailurePhoneDimensionHotspotDtoPhoneCountryEnum = DeliverabilityFailurePhoneDimensionHotspotDtoPhoneCountryEnum = {}));
-/**
+})(DeliverabilityFailurePhoneDimensionHotspotDtoPhoneCountryEnum || (exports.DeliverabilityFailurePhoneDimensionHotspotDtoPhoneCountryEnum = DeliverabilityFailurePhoneDimensionHotspotDtoPhoneCountryEnum = {})); /**
  * @export
  * @enum {string}
  */

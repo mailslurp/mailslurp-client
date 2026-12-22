@@ -193,8 +193,7 @@ export enum DomainMonitorRunDtoStatusEnum {
   DEGRADED = 'DEGRADED',
   CRITICAL = 'CRITICAL',
   FAILED = 'FAILED',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

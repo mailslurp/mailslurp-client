@@ -48,6 +48,21 @@ try {
     !fs.existsSync(path.join(packedPackage, 'test')),
     'The published SDK must not contain the private test package'
   );
+  // TypeScript leaves old files in dist even after their exports disappear.
+  for (const directory of ['apis', 'models']) {
+    const files = fs.readdirSync(
+      path.join(packedPackage, 'dist/generated', directory)
+    );
+    assert.deepStrictEqual(
+      files.filter((file) =>
+        /ApiMcpController|McpOAuth|AuthV2|PrepaidCheck|InboxPlacementPublicClaim/.test(
+          file
+        )
+      ),
+      [],
+      'The SDK must exclude MCP protocol and webapp-only files'
+    );
+  }
   var consumerDirectory = path.join(temporaryDirectory, 'consumer');
   var consumerNodeModules = path.join(consumerDirectory, 'node_modules');
   fs.mkdirSync(consumerNodeModules, { recursive: true });
@@ -65,6 +80,10 @@ try {
   runNode(
     "const assert = require('assert');\n" +
       "const packageExports = require('mailslurp-client');\n" +
+      'const placement = packageExports.ApiInboxPlacementTestControllerApi.prototype;\n' +
+      "assert.strictEqual(typeof placement.createInboxPlacementTest, 'function');\n" +
+      'assert.strictEqual(placement.claimPublicInboxPlacementTestRaw, undefined);\n' +
+      "assert.strictEqual(typeof packageExports.SCIMApi.prototype.listUsers, 'function');\n" +
       'const { MailSlurp } = packageExports;\n' +
       "assert.strictEqual(typeof MailSlurp, 'function');\n" +
       'assert.strictEqual(packageExports.default, MailSlurp);\n' +

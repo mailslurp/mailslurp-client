@@ -24,13 +24,13 @@ export interface TrackingPixelProjection {
    * @type {string}
    * @memberof TrackingPixelProjection
    */
-  userId: string;
+  name?: string | null;
   /**
    *
    * @type {string}
    * @memberof TrackingPixelProjection
    */
-  inboxId?: string | null;
+  id: string;
   /**
    *
    * @type {Date}
@@ -43,6 +43,18 @@ export interface TrackingPixelProjection {
    * @memberof TrackingPixelProjection
    */
   recipient?: string | null;
+  /**
+   *
+   * @type {string}
+   * @memberof TrackingPixelProjection
+   */
+  userId: string;
+  /**
+   *
+   * @type {string}
+   * @memberof TrackingPixelProjection
+   */
+  inboxId?: string | null;
   /**
    *
    * @type {string}
@@ -61,18 +73,6 @@ export interface TrackingPixelProjection {
    * @memberof TrackingPixelProjection
    */
   seenAt?: Date | null;
-  /**
-   *
-   * @type {string}
-   * @memberof TrackingPixelProjection
-   */
-  name?: string | null;
-  /**
-   *
-   * @type {string}
-   * @memberof TrackingPixelProjection
-   */
-  id: string;
 }
 
 export function TrackingPixelProjectionFromJSON(
@@ -89,19 +89,19 @@ export function TrackingPixelProjectionFromJSONTyped(
     return json;
   }
   return {
-    userId: json['userId'],
-    inboxId: !exists(json, 'inboxId') ? undefined : json['inboxId'],
+    name: !exists(json, 'name') ? undefined : json['name'],
+    id: json['id'],
     createdAt: new Date(json['createdAt']),
     recipient: !exists(json, 'recipient') ? undefined : json['recipient'],
+    userId: json['userId'],
+    inboxId: !exists(json, 'inboxId') ? undefined : json['inboxId'],
     sentEmailId: !exists(json, 'sentEmailId') ? undefined : json['sentEmailId'],
     seen: json['seen'],
     seenAt: !exists(json, 'seenAt')
       ? undefined
       : json['seenAt'] === null
-      ? null
-      : new Date(json['seenAt']),
-    name: !exists(json, 'name') ? undefined : json['name'],
-    id: json['id'],
+        ? null
+        : new Date(json['seenAt']),
   };
 }
 
@@ -115,19 +115,19 @@ export function TrackingPixelProjectionToJSON(
     return null;
   }
   return {
-    userId: value.userId,
-    inboxId: value.inboxId,
+    name: value.name,
+    id: value.id,
     createdAt: value.createdAt.toISOString(),
     recipient: value.recipient,
+    userId: value.userId,
+    inboxId: value.inboxId,
     sentEmailId: value.sentEmailId,
     seen: value.seen,
     seenAt:
       value.seenAt === undefined
         ? undefined
         : value.seenAt === null
-        ? null
-        : value.seenAt.toISOString(),
-    name: value.name,
-    id: value.id,
+          ? null
+          : value.seenAt.toISOString(),
   };
 }

@@ -184,8 +184,8 @@ export function StructuredOutputSchemaFromJSONTyped(
     anyOf: !exists(json, 'anyOf')
       ? undefined
       : json['anyOf'] === null
-      ? null
-      : (json['anyOf'] as Array<any>).map(StructuredOutputSchemaFromJSON),
+        ? null
+        : (json['anyOf'] as Array<any>).map(StructuredOutputSchemaFromJSON),
     _default: !exists(json, 'default') ? undefined : json['default'],
     description: !exists(json, 'description') ? undefined : json['description'],
     enumValues: !exists(json, 'enumValues') ? undefined : json['enumValues'],
@@ -202,8 +202,8 @@ export function StructuredOutputSchemaFromJSONTyped(
     properties: !exists(json, 'properties')
       ? undefined
       : json['properties'] === null
-      ? null
-      : mapValues(json['properties'], StructuredOutputSchemaFromJSON),
+        ? null
+        : mapValues(json['properties'], StructuredOutputSchemaFromJSON),
     propertyOrdering: !exists(json, 'propertyOrdering')
       ? undefined
       : json['propertyOrdering'],
@@ -236,8 +236,8 @@ export function StructuredOutputSchemaToJSON(
       value.anyOf === undefined
         ? undefined
         : value.anyOf === null
-        ? null
-        : (value.anyOf as Array<any>).map(StructuredOutputSchemaToJSON),
+          ? null
+          : (value.anyOf as Array<any>).map(StructuredOutputSchemaToJSON),
     default: value._default,
     description: value.description,
     enumValues: value.enumValues,
@@ -253,8 +253,8 @@ export function StructuredOutputSchemaToJSON(
       value.properties === undefined
         ? undefined
         : value.properties === null
-        ? null
-        : mapValues(value.properties, StructuredOutputSchemaToJSON),
+          ? null
+          : mapValues(value.properties, StructuredOutputSchemaToJSON),
     propertyOrdering: value.propertyOrdering,
     required: value.required,
     maxProperties: value.maxProperties,

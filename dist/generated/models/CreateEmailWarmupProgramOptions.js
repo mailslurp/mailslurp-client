@@ -27,8 +27,7 @@ var CreateEmailWarmupProgramOptionsCustomerIntentEnum;
 (function (CreateEmailWarmupProgramOptionsCustomerIntentEnum) {
     CreateEmailWarmupProgramOptionsCustomerIntentEnum["NEW_SENDER_WARMUP"] = "NEW_SENDER_WARMUP";
     CreateEmailWarmupProgramOptionsCustomerIntentEnum["EXISTING_SENDER_REPAIR"] = "EXISTING_SENDER_REPAIR";
-})(CreateEmailWarmupProgramOptionsCustomerIntentEnum || (exports.CreateEmailWarmupProgramOptionsCustomerIntentEnum = CreateEmailWarmupProgramOptionsCustomerIntentEnum = {}));
-/**
+})(CreateEmailWarmupProgramOptionsCustomerIntentEnum || (exports.CreateEmailWarmupProgramOptionsCustomerIntentEnum = CreateEmailWarmupProgramOptionsCustomerIntentEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -38,8 +37,7 @@ var CreateEmailWarmupProgramOptionsSchedulePresetEnum;
     CreateEmailWarmupProgramOptionsSchedulePresetEnum["STANDARD"] = "STANDARD";
     CreateEmailWarmupProgramOptionsSchedulePresetEnum["REPAIR"] = "REPAIR";
     CreateEmailWarmupProgramOptionsSchedulePresetEnum["CUSTOM"] = "CUSTOM";
-})(CreateEmailWarmupProgramOptionsSchedulePresetEnum || (exports.CreateEmailWarmupProgramOptionsSchedulePresetEnum = CreateEmailWarmupProgramOptionsSchedulePresetEnum = {}));
-/**
+})(CreateEmailWarmupProgramOptionsSchedulePresetEnum || (exports.CreateEmailWarmupProgramOptionsSchedulePresetEnum = CreateEmailWarmupProgramOptionsSchedulePresetEnum = {})); /**
  * @export
  * @enum {string}
  */

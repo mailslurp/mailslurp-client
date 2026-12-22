@@ -121,13 +121,13 @@ export interface EmailAuditAnalysisResult {
    */
   spellingIssueCount: number;
   /**
-   *
+   * Links a reader can't open, including placeholder links that go nowhere. Each occurrence is listed.
    * @type {Array<EmailAuditUrlIssue>}
    * @memberof EmailAuditAnalysisResult
    */
   brokenLinks: Array<EmailAuditUrlIssue>;
   /**
-   *
+   * Images that won't load. Each occurrence is listed.
    * @type {Array<EmailAuditUrlIssue>}
    * @memberof EmailAuditAnalysisResult
    */
@@ -138,6 +138,18 @@ export interface EmailAuditAnalysisResult {
    * @memberof EmailAuditAnalysisResult
    */
   spellingIssues: Array<EmailAuditSpellingIssue>;
+  /**
+   * Links that weren't requested, or whose site refused or didn't answer the check, with the reason. They are not counted as broken. Each occurrence is listed.
+   * @type {Array<EmailAuditUrlIssue>}
+   * @memberof EmailAuditAnalysisResult
+   */
+  uncheckedLinks: Array<EmailAuditUrlIssue>;
+  /**
+   * Images that weren't requested, or whose server refused or didn't answer the check, with the reason. They are not counted as broken.
+   * @type {Array<EmailAuditUrlIssue>}
+   * @memberof EmailAuditAnalysisResult
+   */
+  uncheckedImages: Array<EmailAuditUrlIssue>;
   /**
    *
    * @type {number}
@@ -275,8 +287,8 @@ export function EmailAuditAnalysisResultFromJSONTyped(
     contentReview: !exists(json, 'contentReview')
       ? undefined
       : json['contentReview'] === null
-      ? null
-      : (json['contentReview'] as Array<any>).map(EmailAuditCheckFromJSON),
+        ? null
+        : (json['contentReview'] as Array<any>).map(EmailAuditCheckFromJSON),
     status: json['status'],
     healthScore: json['healthScore'],
     totalChecks: json['totalChecks'],
@@ -297,6 +309,12 @@ export function EmailAuditAnalysisResultFromJSONTyped(
     ),
     spellingIssues: (json['spellingIssues'] as Array<any>).map(
       EmailAuditSpellingIssueFromJSON
+    ),
+    uncheckedLinks: (json['uncheckedLinks'] as Array<any>).map(
+      EmailAuditUrlIssueFromJSON
+    ),
+    uncheckedImages: (json['uncheckedImages'] as Array<any>).map(
+      EmailAuditUrlIssueFromJSON
     ),
     compatibilityWarningCount: json['compatibilityWarningCount'],
     compatibilityNotSupportedCount: json['compatibilityNotSupportedCount'],
@@ -343,8 +361,8 @@ export function EmailAuditAnalysisResultToJSON(
       value.contentReview === undefined
         ? undefined
         : value.contentReview === null
-        ? null
-        : (value.contentReview as Array<any>).map(EmailAuditCheckToJSON),
+          ? null
+          : (value.contentReview as Array<any>).map(EmailAuditCheckToJSON),
     status: value.status,
     healthScore: value.healthScore,
     totalChecks: value.totalChecks,
@@ -365,6 +383,12 @@ export function EmailAuditAnalysisResultToJSON(
     ),
     spellingIssues: (value.spellingIssues as Array<any>).map(
       EmailAuditSpellingIssueToJSON
+    ),
+    uncheckedLinks: (value.uncheckedLinks as Array<any>).map(
+      EmailAuditUrlIssueToJSON
+    ),
+    uncheckedImages: (value.uncheckedImages as Array<any>).map(
+      EmailAuditUrlIssueToJSON
     ),
     compatibilityWarningCount: value.compatibilityWarningCount,
     compatibilityNotSupportedCount: value.compatibilityNotSupportedCount,

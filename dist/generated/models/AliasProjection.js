@@ -25,14 +25,14 @@ function AliasProjectionFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        userId: json['userId'],
-        inboxId: json['inboxId'],
-        createdAt: new Date(json['createdAt']),
-        updatedAt: new Date(json['updatedAt']),
-        emailAddress: json['emailAddress'],
-        useThreads: !(0, runtime_1.exists)(json, 'useThreads') ? undefined : json['useThreads'],
         name: !(0, runtime_1.exists)(json, 'name') ? undefined : json['name'],
         id: json['id'],
+        createdAt: new Date(json['createdAt']),
+        userId: json['userId'],
+        inboxId: json['inboxId'],
+        emailAddress: json['emailAddress'],
+        updatedAt: new Date(json['updatedAt']),
+        useThreads: !(0, runtime_1.exists)(json, 'useThreads') ? undefined : json['useThreads'],
     };
 }
 function AliasProjectionToJSON(value) {
@@ -43,13 +43,13 @@ function AliasProjectionToJSON(value) {
         return null;
     }
     return {
-        userId: value.userId,
-        inboxId: value.inboxId,
-        createdAt: value.createdAt.toISOString(),
-        updatedAt: value.updatedAt.toISOString(),
-        emailAddress: value.emailAddress,
-        useThreads: value.useThreads,
         name: value.name,
         id: value.id,
+        createdAt: value.createdAt.toISOString(),
+        userId: value.userId,
+        inboxId: value.inboxId,
+        emailAddress: value.emailAddress,
+        updatedAt: value.updatedAt.toISOString(),
+        useThreads: value.useThreads,
     };
 }

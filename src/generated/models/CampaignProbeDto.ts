@@ -146,8 +146,8 @@ export function CampaignProbeDtoFromJSONTyped(
     nextRunAt: !exists(json, 'nextRunAt')
       ? undefined
       : json['nextRunAt'] === null
-      ? null
-      : new Date(json['nextRunAt']),
+        ? null
+        : new Date(json['nextRunAt']),
     lastRunStatus: !exists(json, 'lastRunStatus')
       ? undefined
       : json['lastRunStatus'],
@@ -157,8 +157,8 @@ export function CampaignProbeDtoFromJSONTyped(
     lastIngestAt: !exists(json, 'lastIngestAt')
       ? undefined
       : json['lastIngestAt'] === null
-      ? null
-      : new Date(json['lastIngestAt']),
+        ? null
+        : new Date(json['lastIngestAt']),
     totalIngestCount: json['totalIngestCount'],
     createdAt: new Date(json['createdAt']),
     updatedAt: new Date(json['updatedAt']),
@@ -185,16 +185,16 @@ export function CampaignProbeDtoToJSON(value?: CampaignProbeDto | null): any {
       value.nextRunAt === undefined
         ? undefined
         : value.nextRunAt === null
-        ? null
-        : value.nextRunAt.toISOString(),
+          ? null
+          : value.nextRunAt.toISOString(),
     lastRunStatus: value.lastRunStatus,
     lastHealthScore: value.lastHealthScore,
     lastIngestAt:
       value.lastIngestAt === undefined
         ? undefined
         : value.lastIngestAt === null
-        ? null
-        : value.lastIngestAt.toISOString(),
+          ? null
+          : value.lastIngestAt.toISOString(),
     totalIngestCount: value.totalIngestCount,
     createdAt: value.createdAt.toISOString(),
     updatedAt: value.updatedAt.toISOString(),

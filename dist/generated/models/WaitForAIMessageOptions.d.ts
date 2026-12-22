@@ -114,8 +114,7 @@ export interface WaitForAIMessageOptions {
 export declare enum WaitForAIMessageOptionsSortDirectionEnum {
     ASC = "ASC",
     DESC = "DESC"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

@@ -50,6 +50,12 @@ export interface DevicePreviewNativeTargetAvailabilityListDto {
    * @memberof DevicePreviewNativeTargetAvailabilityListDto
    */
   error?: string | null;
+  /**
+   * Render credits one captured inbox list uses, for runs created now. Null when unknown.
+   * @type {number}
+   * @memberof DevicePreviewNativeTargetAvailabilityListDto
+   */
+  inboxListCreditCost?: number | null;
 }
 
 export function DevicePreviewNativeTargetAvailabilityListDtoFromJSON(
@@ -72,6 +78,9 @@ export function DevicePreviewNativeTargetAvailabilityListDtoFromJSONTyped(
       DevicePreviewNativeTargetAvailabilityDtoFromJSON
     ),
     error: !exists(json, 'error') ? undefined : json['error'],
+    inboxListCreditCost: !exists(json, 'inboxListCreditCost')
+      ? undefined
+      : json['inboxListCreditCost'],
   };
 }
 
@@ -91,5 +100,6 @@ export function DevicePreviewNativeTargetAvailabilityListDtoToJSON(
       DevicePreviewNativeTargetAvailabilityDtoToJSON
     ),
     error: value.error,
+    inboxListCreditCost: value.inboxListCreditCost,
   };
 }

@@ -38,8 +38,7 @@ var CreatePhoneProvisioningJobOptionsPhoneCountryEnum;
     CreatePhoneProvisioningJobOptionsPhoneCountryEnum["IL"] = "IL";
     CreatePhoneProvisioningJobOptionsPhoneCountryEnum["FI"] = "FI";
     CreatePhoneProvisioningJobOptionsPhoneCountryEnum["SE"] = "SE";
-})(CreatePhoneProvisioningJobOptionsPhoneCountryEnum || (exports.CreatePhoneProvisioningJobOptionsPhoneCountryEnum = CreatePhoneProvisioningJobOptionsPhoneCountryEnum = {}));
-/**
+})(CreatePhoneProvisioningJobOptionsPhoneCountryEnum || (exports.CreatePhoneProvisioningJobOptionsPhoneCountryEnum = CreatePhoneProvisioningJobOptionsPhoneCountryEnum = {})); /**
  * @export
  * @enum {string}
  */

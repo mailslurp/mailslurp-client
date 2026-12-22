@@ -34,8 +34,7 @@ export interface ConditionOption {
  */
 export declare enum ConditionOptionConditionEnum {
     HAS_ATTACHMENTS = "HAS_ATTACHMENTS"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

@@ -26,13 +26,13 @@ export interface ConnectorProjection {
      * @type {string}
      * @memberof ConnectorProjection
      */
-    userId: string;
+    name?: string | null;
     /**
      *
      * @type {string}
      * @memberof ConnectorProjection
      */
-    inboxId: string;
+    id: string;
     /**
      *
      * @type {Date}
@@ -44,19 +44,19 @@ export interface ConnectorProjection {
      * @type {string}
      * @memberof ConnectorProjection
      */
+    userId: string;
+    /**
+     *
+     * @type {string}
+     * @memberof ConnectorProjection
+     */
+    inboxId: string;
+    /**
+     *
+     * @type {string}
+     * @memberof ConnectorProjection
+     */
     emailAddress?: string | null;
-    /**
-     *
-     * @type {string}
-     * @memberof ConnectorProjection
-     */
-    name?: string | null;
-    /**
-     *
-     * @type {string}
-     * @memberof ConnectorProjection
-     */
-    id: string;
 }
 export declare function ConnectorProjectionFromJSON(json: any): ConnectorProjection;
 export declare function ConnectorProjectionFromJSONTyped(json: any, ignoreDiscriminator: boolean): ConnectorProjection;

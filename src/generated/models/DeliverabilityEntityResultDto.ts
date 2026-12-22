@@ -100,8 +100,7 @@ export enum DeliverabilityEntityResultDtoPhoneCountryEnum {
   IL = 'IL',
   FI = 'FI',
   SE = 'SE',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -139,8 +138,8 @@ export function DeliverabilityEntityResultDtoFromJSONTyped(
     evaluatedAt: !exists(json, 'evaluatedAt')
       ? undefined
       : json['evaluatedAt'] === null
-      ? null
-      : new Date(json['evaluatedAt']),
+        ? null
+        : new Date(json['evaluatedAt']),
     expectationResults: (json['expectationResults'] as Array<any>).map(
       DeliverabilityExpectationResultDtoFromJSON
     ),
@@ -168,8 +167,8 @@ export function DeliverabilityEntityResultDtoToJSON(
       value.evaluatedAt === undefined
         ? undefined
         : value.evaluatedAt === null
-        ? null
-        : value.evaluatedAt.toISOString(),
+          ? null
+          : value.evaluatedAt.toISOString(),
     expectationResults: (value.expectationResults as Array<any>).map(
       DeliverabilityExpectationResultDtoToJSON
     ),

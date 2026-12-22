@@ -562,12 +562,12 @@ export declare class EmailControllerApi extends runtime.BaseAPI {
      */
     getEmailHTMLQuery(requestParameters: GetEmailHTMLQueryRequest, initOverrides?: RequestInit): Promise<EmailTextLinesResult>;
     /**
-     * Parses HTML content and extracts link URLs (`href`). For non-HTML emails this endpoint returns a validation error.
+     * Parses HTML content and extracts link URLs (`href`), each listed once in the order it first appears. For non-HTML emails this endpoint returns a validation error.
      * Extract links from an email HTML body
      */
     getEmailLinksRaw(requestParameters: GetEmailLinksRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<EmailLinksResult>>;
     /**
-     * Parses HTML content and extracts link URLs (`href`). For non-HTML emails this endpoint returns a validation error.
+     * Parses HTML content and extracts link URLs (`href`), each listed once in the order it first appears. For non-HTML emails this endpoint returns a validation error.
      * Extract links from an email HTML body
      */
     getEmailLinks(requestParameters: GetEmailLinksRequest, initOverrides?: RequestInit): Promise<EmailLinksResult>;
@@ -632,12 +632,12 @@ export declare class EmailControllerApi extends runtime.BaseAPI {
      */
     getEmailSummary(requestParameters: GetEmailSummaryRequest, initOverrides?: RequestInit): Promise<EmailPreview>;
     /**
-     * Converts email body content to line-based plain text with optional HTML entity decoding and custom line separator.
+     * Converts email body content to line-based plain text with optional HTML entity decoding and custom line separator. Text from adjacent HTML blocks with no whitespace between them starts a new line.
      * Extract normalized text lines from email body
      */
     getEmailTextLinesRaw(requestParameters: GetEmailTextLinesRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<EmailTextLinesResult>>;
     /**
-     * Converts email body content to line-based plain text with optional HTML entity decoding and custom line separator.
+     * Converts email body content to line-based plain text with optional HTML entity decoding and custom line separator. Text from adjacent HTML blocks with no whitespace between them starts a new line.
      * Extract normalized text lines from email body
      */
     getEmailTextLines(requestParameters: GetEmailTextLinesRequest, initOverrides?: RequestInit): Promise<EmailTextLinesResult>;

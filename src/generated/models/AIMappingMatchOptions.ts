@@ -51,8 +51,8 @@ export function AIMappingMatchOptionsFromJSONTyped(
     matches: !exists(json, 'matches')
       ? undefined
       : json['matches'] === null
-      ? null
-      : (json['matches'] as Array<any>).map(AIMappingMatchOptionFromJSON),
+        ? null
+        : (json['matches'] as Array<any>).map(AIMappingMatchOptionFromJSON),
   };
 }
 
@@ -70,7 +70,7 @@ export function AIMappingMatchOptionsToJSON(
       value.matches === undefined
         ? undefined
         : value.matches === null
-        ? null
-        : (value.matches as Array<any>).map(AIMappingMatchOptionToJSON),
+          ? null
+          : (value.matches as Array<any>).map(AIMappingMatchOptionToJSON),
   };
 }

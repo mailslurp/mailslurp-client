@@ -26,10 +26,10 @@ function OptInIdentityProjectionFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         id: json['id'],
-        createdAt: new Date(json['createdAt']),
-        updatedAt: new Date(json['updatedAt']),
-        emailAddress: json['emailAddress'],
         verified: !(0, runtime_1.exists)(json, 'verified') ? undefined : json['verified'],
+        createdAt: new Date(json['createdAt']),
+        emailAddress: json['emailAddress'],
+        updatedAt: new Date(json['updatedAt']),
     };
 }
 function OptInIdentityProjectionToJSON(value) {
@@ -41,9 +41,9 @@ function OptInIdentityProjectionToJSON(value) {
     }
     return {
         id: value.id,
-        createdAt: value.createdAt.toISOString(),
-        updatedAt: value.updatedAt.toISOString(),
-        emailAddress: value.emailAddress,
         verified: value.verified,
+        createdAt: value.createdAt.toISOString(),
+        emailAddress: value.emailAddress,
+        updatedAt: value.updatedAt.toISOString(),
     };
 }

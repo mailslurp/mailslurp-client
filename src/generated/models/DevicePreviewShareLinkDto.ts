@@ -116,18 +116,18 @@ export function DevicePreviewShareLinkDtoFromJSONTyped(
     expiresAt: !exists(json, 'expiresAt')
       ? undefined
       : json['expiresAt'] === null
-      ? null
-      : new Date(json['expiresAt']),
+        ? null
+        : new Date(json['expiresAt']),
     revokedAt: !exists(json, 'revokedAt')
       ? undefined
       : json['revokedAt'] === null
-      ? null
-      : new Date(json['revokedAt']),
+        ? null
+        : new Date(json['revokedAt']),
     lastAccessedAt: !exists(json, 'lastAccessedAt')
       ? undefined
       : json['lastAccessedAt'] === null
-      ? null
-      : new Date(json['lastAccessedAt']),
+        ? null
+        : new Date(json['lastAccessedAt']),
     accessCount: json['accessCount'],
     createdAt: new Date(json['createdAt']),
     updatedAt: new Date(json['updatedAt']),
@@ -154,20 +154,20 @@ export function DevicePreviewShareLinkDtoToJSON(
       value.expiresAt === undefined
         ? undefined
         : value.expiresAt === null
-        ? null
-        : value.expiresAt.toISOString(),
+          ? null
+          : value.expiresAt.toISOString(),
     revokedAt:
       value.revokedAt === undefined
         ? undefined
         : value.revokedAt === null
-        ? null
-        : value.revokedAt.toISOString(),
+          ? null
+          : value.revokedAt.toISOString(),
     lastAccessedAt:
       value.lastAccessedAt === undefined
         ? undefined
         : value.lastAccessedAt === null
-        ? null
-        : value.lastAccessedAt.toISOString(),
+          ? null
+          : value.lastAccessedAt.toISOString(),
     accessCount: value.accessCount,
     createdAt: value.createdAt.toISOString(),
     updatedAt: value.updatedAt.toISOString(),

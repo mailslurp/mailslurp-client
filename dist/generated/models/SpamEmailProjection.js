@@ -26,14 +26,14 @@ function SpamEmailProjectionFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         from: !(0, runtime_1.exists)(json, 'from') ? undefined : json['from'],
+        id: json['id'],
+        createdAt: new Date(json['createdAt']),
         userId: json['userId'],
         inboxId: json['inboxId'],
         to: json['to'],
-        createdAt: new Date(json['createdAt']),
         subjectSnippet: !(0, runtime_1.exists)(json, 'subjectSnippet')
             ? undefined
             : json['subjectSnippet'],
-        id: json['id'],
     };
 }
 function SpamEmailProjectionToJSON(value) {
@@ -45,11 +45,11 @@ function SpamEmailProjectionToJSON(value) {
     }
     return {
         from: value.from,
+        id: value.id,
+        createdAt: value.createdAt.toISOString(),
         userId: value.userId,
         inboxId: value.inboxId,
         to: value.to,
-        createdAt: value.createdAt.toISOString(),
         subjectSnippet: value.subjectSnippet,
-        id: value.id,
     };
 }

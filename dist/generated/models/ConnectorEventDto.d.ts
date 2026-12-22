@@ -80,8 +80,7 @@ export declare enum ConnectorEventDtoStatusEnum {
     SUBSCRIPTION_ERROR = "SUBSCRIPTION_ERROR",
     CONNECTION_ERROR = "CONNECTION_ERROR",
     NOT_FOUND = "NOT_FOUND"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

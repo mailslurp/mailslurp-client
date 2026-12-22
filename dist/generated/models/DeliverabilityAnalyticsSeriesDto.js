@@ -27,8 +27,7 @@ var DeliverabilityAnalyticsSeriesDtoScopeEnum;
 (function (DeliverabilityAnalyticsSeriesDtoScopeEnum) {
     DeliverabilityAnalyticsSeriesDtoScopeEnum["INBOX"] = "INBOX";
     DeliverabilityAnalyticsSeriesDtoScopeEnum["PHONE"] = "PHONE";
-})(DeliverabilityAnalyticsSeriesDtoScopeEnum || (exports.DeliverabilityAnalyticsSeriesDtoScopeEnum = DeliverabilityAnalyticsSeriesDtoScopeEnum = {}));
-/**
+})(DeliverabilityAnalyticsSeriesDtoScopeEnum || (exports.DeliverabilityAnalyticsSeriesDtoScopeEnum = DeliverabilityAnalyticsSeriesDtoScopeEnum = {})); /**
  * @export
  * @enum {string}
  */

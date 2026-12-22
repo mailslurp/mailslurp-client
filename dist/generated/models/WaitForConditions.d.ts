@@ -90,8 +90,7 @@ export interface WaitForConditions {
 export declare enum WaitForConditionsCountTypeEnum {
     EXACTLY = "EXACTLY",
     ATLEAST = "ATLEAST"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

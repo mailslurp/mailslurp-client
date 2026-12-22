@@ -120,13 +120,13 @@ export function TenantReputationFindingDtoFromJSONTyped(
     createdTimestamp: !exists(json, 'createdTimestamp')
       ? undefined
       : json['createdTimestamp'] === null
-      ? null
-      : new Date(json['createdTimestamp']),
+        ? null
+        : new Date(json['createdTimestamp']),
     lastUpdatedTimestamp: !exists(json, 'lastUpdatedTimestamp')
       ? undefined
       : json['lastUpdatedTimestamp'] === null
-      ? null
-      : new Date(json['lastUpdatedTimestamp']),
+        ? null
+        : new Date(json['lastUpdatedTimestamp']),
   };
 }
 
@@ -151,13 +151,13 @@ export function TenantReputationFindingDtoToJSON(
       value.createdTimestamp === undefined
         ? undefined
         : value.createdTimestamp === null
-        ? null
-        : value.createdTimestamp.toISOString(),
+          ? null
+          : value.createdTimestamp.toISOString(),
     lastUpdatedTimestamp:
       value.lastUpdatedTimestamp === undefined
         ? undefined
         : value.lastUpdatedTimestamp === null
-        ? null
-        : value.lastUpdatedTimestamp.toISOString(),
+          ? null
+          : value.lastUpdatedTimestamp.toISOString(),
   };
 }

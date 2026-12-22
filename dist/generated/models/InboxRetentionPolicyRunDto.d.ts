@@ -85,8 +85,7 @@ export declare enum InboxRetentionPolicyRunDtoStatusEnum {
     RUNNING = "RUNNING",
     COMPLETED = "COMPLETED",
     FAILED = "FAILED"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

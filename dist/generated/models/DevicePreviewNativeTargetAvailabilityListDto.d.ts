@@ -40,6 +40,12 @@ export interface DevicePreviewNativeTargetAvailabilityListDto {
      * @memberof DevicePreviewNativeTargetAvailabilityListDto
      */
     error?: string | null;
+    /**
+     * Render credits one captured inbox list uses, for runs created now. Null when unknown.
+     * @type {number}
+     * @memberof DevicePreviewNativeTargetAvailabilityListDto
+     */
+    inboxListCreditCost?: number | null;
 }
 export declare function DevicePreviewNativeTargetAvailabilityListDtoFromJSON(json: any): DevicePreviewNativeTargetAvailabilityListDto;
 export declare function DevicePreviewNativeTargetAvailabilityListDtoFromJSONTyped(json: any, ignoreDiscriminator: boolean): DevicePreviewNativeTargetAvailabilityListDto;

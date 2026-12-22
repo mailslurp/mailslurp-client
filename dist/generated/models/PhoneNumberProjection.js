@@ -46,11 +46,13 @@ function PhoneNumberProjectionFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        name: !(0, runtime_1.exists)(json, 'name') ? undefined : json['name'],
+        id: json['id'],
         tags: !(0, runtime_1.exists)(json, 'tags') ? undefined : json['tags'],
-        userId: json['userId'],
         phoneCountry: json['phoneCountry'],
-        phoneNumber: json['phoneNumber'],
         createdAt: new Date(json['createdAt']),
+        userId: json['userId'],
+        phoneNumber: json['phoneNumber'],
         providerLabel: !(0, runtime_1.exists)(json, 'providerLabel')
             ? undefined
             : json['providerLabel'],
@@ -62,8 +64,6 @@ function PhoneNumberProjectionFromJSONTyped(json, ignoreDiscriminator) {
         mobileNetworkCode: !(0, runtime_1.exists)(json, 'mobileNetworkCode')
             ? undefined
             : json['mobileNetworkCode'],
-        name: !(0, runtime_1.exists)(json, 'name') ? undefined : json['name'],
-        id: json['id'],
     };
 }
 function PhoneNumberProjectionToJSON(value) {
@@ -74,17 +74,17 @@ function PhoneNumberProjectionToJSON(value) {
         return null;
     }
     return {
+        name: value.name,
+        id: value.id,
         tags: value.tags,
-        userId: value.userId,
         phoneCountry: value.phoneCountry,
-        phoneNumber: value.phoneNumber,
         createdAt: value.createdAt.toISOString(),
+        userId: value.userId,
+        phoneNumber: value.phoneNumber,
         providerLabel: value.providerLabel,
         lineType: value.lineType,
         carrierName: value.carrierName,
         mobileCountryCode: value.mobileCountryCode,
         mobileNetworkCode: value.mobileNetworkCode,
-        name: value.name,
-        id: value.id,
     };
 }

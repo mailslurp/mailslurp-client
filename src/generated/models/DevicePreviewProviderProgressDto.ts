@@ -104,8 +104,7 @@ export enum DevicePreviewProviderProgressDtoProviderEnum {
   GMAIL = 'GMAIL',
   OUTLOOK = 'OUTLOOK',
   YAHOO = 'YAHOO',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

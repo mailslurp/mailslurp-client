@@ -199,8 +199,7 @@ export declare enum InboxPlacementDomainMonitorSummaryDtoStateEnum {
     QUICK_CHECK_READY = "QUICK_CHECK_READY",
     PROVIDER_MANAGED = "PROVIDER_MANAGED",
     ERROR = "ERROR"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -209,8 +208,7 @@ export declare enum InboxPlacementDomainMonitorSummaryDtoSourceEnum {
     QUICK_CHECK = "QUICK_CHECK",
     OBSERVED_MESSAGE = "OBSERVED_MESSAGE",
     PERSISTENT_MONITOR = "PERSISTENT_MONITOR"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -219,8 +217,7 @@ export declare enum InboxPlacementDomainMonitorSummaryDtoStatusEnum {
     DEGRADED = "DEGRADED",
     CRITICAL = "CRITICAL",
     FAILED = "FAILED"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

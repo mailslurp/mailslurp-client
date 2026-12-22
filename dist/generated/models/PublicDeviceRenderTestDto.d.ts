@@ -119,14 +119,14 @@ export declare enum PublicDeviceRenderTestDtoStatusEnum {
     REJECTED = "REJECTED",
     FAILED = "FAILED",
     EXPIRED = "EXPIRED"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
 export declare enum PublicDeviceRenderTestDtoPreviewModeEnum {
     DEVICE_RENDER = "DEVICE_RENDER",
-    LIGHT_DARK = "LIGHT_DARK"
+    LIGHT_DARK = "LIGHT_DARK",
+    INBOX_LIST = "INBOX_LIST"
 }
 export declare function PublicDeviceRenderTestDtoFromJSON(json: any): PublicDeviceRenderTestDto;
 export declare function PublicDeviceRenderTestDtoFromJSONTyped(json: any, ignoreDiscriminator: boolean): PublicDeviceRenderTestDto;

@@ -95,13 +95,13 @@ export interface EmailAuditAnalysisResult {
      */
     spellingIssueCount: number;
     /**
-     *
+     * Links a reader can't open, including placeholder links that go nowhere. Each occurrence is listed.
      * @type {Array<EmailAuditUrlIssue>}
      * @memberof EmailAuditAnalysisResult
      */
     brokenLinks: Array<EmailAuditUrlIssue>;
     /**
-     *
+     * Images that won't load. Each occurrence is listed.
      * @type {Array<EmailAuditUrlIssue>}
      * @memberof EmailAuditAnalysisResult
      */
@@ -112,6 +112,18 @@ export interface EmailAuditAnalysisResult {
      * @memberof EmailAuditAnalysisResult
      */
     spellingIssues: Array<EmailAuditSpellingIssue>;
+    /**
+     * Links that weren't requested, or whose site refused or didn't answer the check, with the reason. They are not counted as broken. Each occurrence is listed.
+     * @type {Array<EmailAuditUrlIssue>}
+     * @memberof EmailAuditAnalysisResult
+     */
+    uncheckedLinks: Array<EmailAuditUrlIssue>;
+    /**
+     * Images that weren't requested, or whose server refused or didn't answer the check, with the reason. They are not counted as broken.
+     * @type {Array<EmailAuditUrlIssue>}
+     * @memberof EmailAuditAnalysisResult
+     */
+    uncheckedImages: Array<EmailAuditUrlIssue>;
     /**
      *
      * @type {number}

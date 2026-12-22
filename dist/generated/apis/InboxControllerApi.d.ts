@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import { CountDto, CreateInboxDto, CreateRulesetOptions, Email, EmailAvailableResult, EmailPreview, FlushExpiredInboxesResult, ImapAccessDetails, ImapSmtpAccessDetails, ImapSmtpAccessServers, ImportEmailOptions, InboxByEmailAddressResult, InboxByNameResult, InboxDto, InboxExistsDto, InboxIdsResult, PageDeliveryStatus, PageEmailPreview, PageInboxProjection, PageInboxTags, PageOrganizationInboxProjection, PagePlusAddressProjection, PageRulesetDto, PageScheduledJobs, PageSentEmailProjection, PageTrackingPixelProjection, PlusAddressDto, RulesetDto, ScheduledJobDto, SearchInboxesOptions, SendEmailOptions, SendSMTPEnvelopeFromS3Options, SendSMTPEnvelopeOptions, SentEmailDto, SetInboxFavouritedOptions, SmtpAccessDetails, UpdateImapAccessOptions, UpdateInboxOptions, UpdateSmtpAccessOptions } from '../models';
+import { BounceSimulationEvent, BounceSimulationInbox, CountDto, CreateInboxDto, CreateRulesetOptions, CreatedSmtpCaptureCredential, Email, EmailAvailableResult, EmailPreview, FlushExpiredInboxesResult, ImapAccessDetails, ImapSmtpAccessDetails, ImapSmtpAccessServers, ImportEmailOptions, InboxByEmailAddressResult, InboxByNameResult, InboxDto, InboxExistsDto, InboxIdsResult, PageDeliveryStatus, PageEmailPreview, PageInboxProjection, PageInboxTags, PageOrganizationInboxProjection, PagePlusAddressProjection, PageRulesetDto, PageScheduledJobs, PageSentEmailProjection, PageTrackingPixelProjection, PlusAddressDto, RulesetDto, ScheduledJobDto, SearchInboxesOptions, SendEmailOptions, SendSMTPEnvelopeFromS3Options, SendSMTPEnvelopeOptions, SentEmailDto, SetInboxFavouritedOptions, SmtpAccessDetails, SmtpCaptureCredential, UpdateImapAccessOptions, UpdateInboxOptions, UpdateSmtpAccessOptions } from '../models';
 export interface CancelScheduledJobRequest {
     jobId: string;
 }
@@ -30,6 +30,7 @@ export interface CreateInboxRequest {
     domainId?: string;
     domainName?: string;
     prefix?: string;
+    addWelcomeEmail?: boolean;
 }
 export interface CreateInboxRulesetRequest {
     inboxId: string;
@@ -37,6 +38,10 @@ export interface CreateInboxRulesetRequest {
 }
 export interface CreateInboxWithOptionsRequest {
     createInboxDto: CreateInboxDto;
+}
+export interface CreateSmtpCaptureCredentialRequest {
+    inboxId: string;
+    label: string;
 }
 export interface DeleteAllInboxEmailsRequest {
     inboxId: string;
@@ -93,6 +98,8 @@ export interface GetAllInboxesOffsetPaginatedRequest {
     inboxType?: GetAllInboxesOffsetPaginatedInboxTypeEnum;
     inboxFunction?: GetAllInboxesOffsetPaginatedInboxFunctionEnum;
     domainId?: string;
+    sandboxOnly?: boolean;
+    bounceSimulationOnly?: boolean;
 }
 export interface GetAllPlusAddressesRequest {
     page?: number;
@@ -107,6 +114,9 @@ export interface GetAllScheduledJobsRequest {
     since?: Date;
     before?: Date;
     inboxId?: string;
+}
+export interface GetBounceSimulationEventsRequest {
+    inboxId: string;
 }
 export interface GetDeliveryStatusesByInboxIdRequest {
     inboxId: string;
@@ -240,6 +250,10 @@ export interface GetOrCreateInboxPlusAddressRequest {
 export interface GetOrCreatePlusAddressByFullAddressRequest {
     fullAddress: string;
 }
+export interface GetOrCreateSandboxSmtpAccessRequest {
+    inboxId: string;
+    replaceRevoked?: boolean;
+}
 export interface GetOrganizationInboxesRequest {
     page?: number;
     size?: number;
@@ -287,6 +301,9 @@ export interface ImportEmailIntoInboxMultipartRequest {
 export interface IsEmailAddressAvailableRequest {
     emailAddress: string;
 }
+export interface ListBounceSimulationInboxesRequest {
+    page?: number;
+}
 export interface ListInboxRulesetsRequest {
     inboxId: string;
     page?: number;
@@ -304,6 +321,13 @@ export interface ListInboxTrackingPixelsRequest {
     searchFilter?: string;
     since?: Date;
     before?: Date;
+}
+export interface ListSmtpCaptureCredentialsRequest {
+    inboxId: string;
+}
+export interface RevokeSmtpCaptureCredentialRequest {
+    inboxId: string;
+    credentialId: string;
 }
 export interface SearchInboxesRequest {
     searchInboxesOptions: SearchInboxesOptions;
@@ -362,6 +386,20 @@ export interface UpdateSmtpAccessRequest {
     updateSmtpAccessOptions: UpdateSmtpAccessOptions;
     inboxId?: string;
 }
+export interface WaitForCapturedEmailRequest {
+    inboxId: string;
+    since: Date;
+    to?: string;
+    subjectContains?: string;
+    timeout?: number;
+}
+export interface WaitForMatchingSentEmailRequest {
+    inboxId: string;
+    since: Date;
+    to?: string;
+    subjectContains?: string;
+    timeout?: number;
+}
 /**
  *
  */
@@ -414,6 +452,16 @@ export declare class InboxControllerApi extends runtime.BaseAPI {
      * Create an inbox with options. Extended options for inbox creation.
      */
     createInboxWithOptions(requestParameters: CreateInboxWithOptionsRequest, initOverrides?: RequestInit): Promise<InboxDto>;
+    /**
+     * Returns a one-time password for implicit TLS. Use a different label for each environment. These credentials cannot relay email.
+     * Create a capture-only SMTP login for a virtual inbox
+     */
+    createSmtpCaptureCredentialRaw(requestParameters: CreateSmtpCaptureCredentialRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<CreatedSmtpCaptureCredential>>;
+    /**
+     * Returns a one-time password for implicit TLS. Use a different label for each environment. These credentials cannot relay email.
+     * Create a capture-only SMTP login for a virtual inbox
+     */
+    createSmtpCaptureCredential(requestParameters: CreateSmtpCaptureCredentialRequest, initOverrides?: RequestInit): Promise<CreatedSmtpCaptureCredential>;
     /**
      * Deletes all emails in an inbox. Be careful as emails cannot be recovered
      * Delete all emails in a given inboxes.
@@ -544,6 +592,16 @@ export declare class InboxControllerApi extends runtime.BaseAPI {
      * Get all scheduled email sending jobs for account
      */
     getAllScheduledJobs(requestParameters: GetAllScheduledJobsRequest, initOverrides?: RequestInit): Promise<PageScheduledJobs>;
+    /**
+     * Returns up to 100 observed SMTP rejections, newest first. Accepted messages are available through the inbox emails endpoint.
+     * Recent simulated SMTP rejections for this inbox
+     */
+    getBounceSimulationEventsRaw(requestParameters: GetBounceSimulationEventsRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<Array<BounceSimulationEvent>>>;
+    /**
+     * Returns up to 100 observed SMTP rejections, newest first. Accepted messages are available through the inbox emails endpoint.
+     * Recent simulated SMTP rejections for this inbox
+     */
+    getBounceSimulationEvents(requestParameters: GetBounceSimulationEventsRequest, initOverrides?: RequestInit): Promise<Array<BounceSimulationEvent>>;
     /**
      * Get all email delivery statuses for an inbox
      */
@@ -799,6 +857,16 @@ export declare class InboxControllerApi extends runtime.BaseAPI {
      */
     getOrCreatePlusAddressByFullAddress(requestParameters: GetOrCreatePlusAddressByFullAddressRequest, initOverrides?: RequestInit): Promise<PlusAddressDto>;
     /**
+     * Creates the default login once and returns it on later visits. Only request replacement after explicitly revoking the login. Named credentials are separate.
+     * Open the capture-only SMTP login for a virtual inbox
+     */
+    getOrCreateSandboxSmtpAccessRaw(requestParameters: GetOrCreateSandboxSmtpAccessRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<CreatedSmtpCaptureCredential>>;
+    /**
+     * Creates the default login once and returns it on later visits. Only request replacement after explicitly revoking the login. Named credentials are separate.
+     * Open the capture-only SMTP login for a virtual inbox
+     */
+    getOrCreateSandboxSmtpAccess(requestParameters: GetOrCreateSandboxSmtpAccessRequest, initOverrides?: RequestInit): Promise<CreatedSmtpCaptureCredential>;
+    /**
      * List organization inboxes in paginated form. These are inboxes created with `allowTeamAccess` flag enabled. Organization inboxes are `readOnly` for non-admin users. The results are available on the `content` property of the returned object. This method allows for page index (zero based), page size (how many results to return), and a sort direction (based on createdAt time).
      * List Organization Inboxes Paginated
      */
@@ -887,6 +955,14 @@ export declare class InboxControllerApi extends runtime.BaseAPI {
      */
     isEmailAddressAvailable(requestParameters: IsEmailAddressAvailableRequest, initOverrides?: RequestInit): Promise<EmailAvailableResult>;
     /**
+     * List receive-only bounce simulators, newest first
+     */
+    listBounceSimulationInboxesRaw(requestParameters: ListBounceSimulationInboxesRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<Array<BounceSimulationInbox>>>;
+    /**
+     * List receive-only bounce simulators, newest first
+     */
+    listBounceSimulationInboxes(requestParameters: ListBounceSimulationInboxesRequest, initOverrides?: RequestInit): Promise<Array<BounceSimulationInbox>>;
+    /**
      * List all rulesets attached to an inbox
      * List inbox rulesets
      */
@@ -906,6 +982,22 @@ export declare class InboxControllerApi extends runtime.BaseAPI {
      * List inbox tracking pixels
      */
     listInboxTrackingPixels(requestParameters: ListInboxTrackingPixelsRequest, initOverrides?: RequestInit): Promise<PageTrackingPixelProjection>;
+    /**
+     * List active capture logins without passwords
+     */
+    listSmtpCaptureCredentialsRaw(requestParameters: ListSmtpCaptureCredentialsRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<Array<SmtpCaptureCredential>>>;
+    /**
+     * List active capture logins without passwords
+     */
+    listSmtpCaptureCredentials(requestParameters: ListSmtpCaptureCredentialsRequest, initOverrides?: RequestInit): Promise<Array<SmtpCaptureCredential>>;
+    /**
+     * Revoke one capture-only login
+     */
+    revokeSmtpCaptureCredentialRaw(requestParameters: RevokeSmtpCaptureCredentialRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<void>>;
+    /**
+     * Revoke one capture-only login
+     */
+    revokeSmtpCaptureCredential(requestParameters: RevokeSmtpCaptureCredentialRequest, initOverrides?: RequestInit): Promise<void>;
     /**
      * Search inboxes and return in paginated form. The results are available on the `content` property of the returned object. This method allows for page index (zero based), page size (how many results to return), and a sort direction (based on createdAt time). You Can also filter by whether an inbox is favorited or use email address pattern. This method is the recommended way to query inboxes. The alternative `getInboxes` method returns a full list of inboxes but is limited to 100 results.
      * Search all inboxes and return matching inboxes
@@ -1032,6 +1124,26 @@ export declare class InboxControllerApi extends runtime.BaseAPI {
      * Update SMTP access usernames and passwords
      */
     updateSmtpAccess(requestParameters: UpdateSmtpAccessRequest, initOverrides?: RequestInit): Promise<void>;
+    /**
+     * Return the newest matching receipt for this inbox. Only virtual outgoing messages, excluding internal sandbox delivery. Both SMTP and API submissions can match. Use a fresh since timestamp and a unique subject per test. Returns HTTP 408 if no message matches.
+     * Wait for a virtual inbox capture
+     */
+    waitForCapturedEmailRaw(requestParameters: WaitForCapturedEmailRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<SentEmailDto>>;
+    /**
+     * Return the newest matching receipt for this inbox. Only virtual outgoing messages, excluding internal sandbox delivery. Both SMTP and API submissions can match. Use a fresh since timestamp and a unique subject per test. Returns HTTP 408 if no message matches.
+     * Wait for a virtual inbox capture
+     */
+    waitForCapturedEmail(requestParameters: WaitForCapturedEmailRequest, initOverrides?: RequestInit): Promise<SentEmailDto>;
+    /**
+     * Return the newest matching receipt for this inbox. Includes real sends, virtual captures and internal sandbox deliveries. A receipt does not prove delivery. Use a fresh since timestamp and a unique subject per test. Returns HTTP 408 if no message matches.
+     * Wait for a matching sent email
+     */
+    waitForMatchingSentEmailRaw(requestParameters: WaitForMatchingSentEmailRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<SentEmailDto>>;
+    /**
+     * Return the newest matching receipt for this inbox. Includes real sends, virtual captures and internal sandbox deliveries. A receipt does not prove delivery. Use a fresh since timestamp and a unique subject per test. Returns HTTP 408 if no message matches.
+     * Wait for a matching sent email
+     */
+    waitForMatchingSentEmail(requestParameters: WaitForMatchingSentEmailRequest, initOverrides?: RequestInit): Promise<SentEmailDto>;
 }
 /**
  * @export

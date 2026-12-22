@@ -109,8 +109,8 @@ export function CreateDeliverabilityTestOptionsFromJSONTyped(
     startAt: !exists(json, 'startAt')
       ? undefined
       : json['startAt'] === null
-      ? null
-      : new Date(json['startAt']),
+        ? null
+        : new Date(json['startAt']),
     maxDurationSeconds: !exists(json, 'maxDurationSeconds')
       ? undefined
       : json['maxDurationSeconds'],
@@ -141,8 +141,8 @@ export function CreateDeliverabilityTestOptionsToJSON(
       value.startAt === undefined
         ? undefined
         : value.startAt === null
-        ? null
-        : value.startAt.toISOString(),
+          ? null
+          : value.startAt.toISOString(),
     maxDurationSeconds: value.maxDurationSeconds,
     successThresholdPercent: value.successThresholdPercent,
     selector: DeliverabilitySelectorOptionsToJSON(value.selector),

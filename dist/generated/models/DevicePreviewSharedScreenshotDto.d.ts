@@ -9,6 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { DevicePreviewScreenshotObservationsDto } from './';
 /**
  *
  * @export
@@ -93,6 +94,12 @@ export interface DevicePreviewSharedScreenshotDto {
      * @memberof DevicePreviewSharedScreenshotDto
      */
     updatedAt: Date;
+    /**
+     *
+     * @type {DevicePreviewScreenshotObservationsDto}
+     * @memberof DevicePreviewSharedScreenshotDto
+     */
+    observations?: DevicePreviewScreenshotObservationsDto | null;
 }
 export declare function DevicePreviewSharedScreenshotDtoFromJSON(json: any): DevicePreviewSharedScreenshotDto;
 export declare function DevicePreviewSharedScreenshotDtoFromJSONTyped(json: any, ignoreDiscriminator: boolean): DevicePreviewSharedScreenshotDto;

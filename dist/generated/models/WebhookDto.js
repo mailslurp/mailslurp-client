@@ -33,8 +33,7 @@ var WebhookDtoMethodEnum;
     WebhookDtoMethodEnum["HEAD"] = "HEAD";
     WebhookDtoMethodEnum["OPTIONS"] = "OPTIONS";
     WebhookDtoMethodEnum["TRACE"] = "TRACE";
-})(WebhookDtoMethodEnum || (exports.WebhookDtoMethodEnum = WebhookDtoMethodEnum = {}));
-/**
+})(WebhookDtoMethodEnum || (exports.WebhookDtoMethodEnum = WebhookDtoMethodEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -52,8 +51,13 @@ var WebhookDtoEventNameEnum;
     WebhookDtoEventNameEnum["BOUNCE_RECIPIENT"] = "BOUNCE_RECIPIENT";
     WebhookDtoEventNameEnum["NEW_SMS"] = "NEW_SMS";
     WebhookDtoEventNameEnum["NEW_GUEST_USER"] = "NEW_GUEST_USER";
-})(WebhookDtoEventNameEnum || (exports.WebhookDtoEventNameEnum = WebhookDtoEventNameEnum = {}));
-/**
+    WebhookDtoEventNameEnum["TRACKED_EMAIL_OPENED"] = "TRACKED_EMAIL_OPENED";
+    WebhookDtoEventNameEnum["TRACKED_LINK_CLICKED"] = "TRACKED_LINK_CLICKED";
+    WebhookDtoEventNameEnum["TRACKED_EMAIL_REPLIED"] = "TRACKED_EMAIL_REPLIED";
+    WebhookDtoEventNameEnum["DEVICE_PREVIEW_COMPLETED"] = "DEVICE_PREVIEW_COMPLETED";
+    WebhookDtoEventNameEnum["DEVICE_PREVIEW_REVIEWED"] = "DEVICE_PREVIEW_REVIEWED";
+    WebhookDtoEventNameEnum["INBOX_PLACEMENT_COMPLETED"] = "INBOX_PLACEMENT_COMPLETED";
+})(WebhookDtoEventNameEnum || (exports.WebhookDtoEventNameEnum = WebhookDtoEventNameEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -101,6 +105,7 @@ function WebhookDtoFromJSONTyped(json, ignoreDiscriminator) {
             ? undefined
             : json['healthStatus'],
         enabled: !(0, runtime_1.exists)(json, 'enabled') ? undefined : json['enabled'],
+        entityId: !(0, runtime_1.exists)(json, 'entityId') ? undefined : json['entityId'],
     };
 }
 function WebhookDtoToJSON(value) {
@@ -130,5 +135,6 @@ function WebhookDtoToJSON(value) {
         useStaticIpRange: value.useStaticIpRange,
         healthStatus: value.healthStatus,
         enabled: value.enabled,
+        entityId: value.entityId,
     };
 }

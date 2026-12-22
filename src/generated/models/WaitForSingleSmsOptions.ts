@@ -92,13 +92,13 @@ export function WaitForSingleSmsOptionsFromJSONTyped(
     before: !exists(json, 'before')
       ? undefined
       : json['before'] === null
-      ? null
-      : new Date(json['before']),
+        ? null
+        : new Date(json['before']),
     since: !exists(json, 'since')
       ? undefined
       : json['since'] === null
-      ? null
-      : new Date(json['since']),
+        ? null
+        : new Date(json['since']),
     sortDirection: !exists(json, 'sortDirection')
       ? undefined
       : json['sortDirection'],
@@ -123,14 +123,14 @@ export function WaitForSingleSmsOptionsToJSON(
       value.before === undefined
         ? undefined
         : value.before === null
-        ? null
-        : value.before.toISOString(),
+          ? null
+          : value.before.toISOString(),
     since:
       value.since === undefined
         ? undefined
         : value.since === null
-        ? null
-        : value.since.toISOString(),
+          ? null
+          : value.since.toISOString(),
     sortDirection: value.sortDirection,
     delay: value.delay,
   };

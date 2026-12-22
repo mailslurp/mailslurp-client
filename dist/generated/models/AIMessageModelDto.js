@@ -26,8 +26,7 @@ var AIMessageModelDtoModelEnum;
     AIMessageModelDtoModelEnum["BALANCED_V1"] = "BALANCED_V1";
     AIMessageModelDtoModelEnum["FLASH_LATEST"] = "FLASH_LATEST";
     AIMessageModelDtoModelEnum["QUALITY_V1"] = "QUALITY_V1";
-})(AIMessageModelDtoModelEnum || (exports.AIMessageModelDtoModelEnum = AIMessageModelDtoModelEnum = {}));
-/**
+})(AIMessageModelDtoModelEnum || (exports.AIMessageModelDtoModelEnum = AIMessageModelDtoModelEnum = {})); /**
  * @export
  * @enum {string}
  */

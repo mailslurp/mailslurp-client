@@ -205,8 +205,7 @@ var EmailFeatureOverviewFeatureEnum;
     EmailFeatureOverviewFeatureEnum["image_svg"] = "image-svg";
     EmailFeatureOverviewFeatureEnum["image_webp"] = "image-webp";
     EmailFeatureOverviewFeatureEnum["unsupported"] = "unsupported";
-})(EmailFeatureOverviewFeatureEnum || (exports.EmailFeatureOverviewFeatureEnum = EmailFeatureOverviewFeatureEnum = {}));
-/**
+})(EmailFeatureOverviewFeatureEnum || (exports.EmailFeatureOverviewFeatureEnum = EmailFeatureOverviewFeatureEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -216,8 +215,7 @@ var EmailFeatureOverviewCategoryEnum;
     EmailFeatureOverviewCategoryEnum["html"] = "html";
     EmailFeatureOverviewCategoryEnum["image"] = "image";
     EmailFeatureOverviewCategoryEnum["others"] = "others";
-})(EmailFeatureOverviewCategoryEnum || (exports.EmailFeatureOverviewCategoryEnum = EmailFeatureOverviewCategoryEnum = {}));
-/**
+})(EmailFeatureOverviewCategoryEnum || (exports.EmailFeatureOverviewCategoryEnum = EmailFeatureOverviewCategoryEnum = {})); /**
  * @export
  * @enum {string}
  */

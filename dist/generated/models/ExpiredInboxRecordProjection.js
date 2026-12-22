@@ -24,10 +24,10 @@ function ExpiredInboxRecordProjectionFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        userId: json['userId'],
-        createdAt: new Date(json['createdAt']),
-        emailAddress: json['emailAddress'],
         id: json['id'],
+        createdAt: new Date(json['createdAt']),
+        userId: json['userId'],
+        emailAddress: json['emailAddress'],
     };
 }
 function ExpiredInboxRecordProjectionToJSON(value) {
@@ -38,9 +38,9 @@ function ExpiredInboxRecordProjectionToJSON(value) {
         return null;
     }
     return {
-        userId: value.userId,
-        createdAt: value.createdAt.toISOString(),
-        emailAddress: value.emailAddress,
         id: value.id,
+        createdAt: value.createdAt.toISOString(),
+        userId: value.userId,
+        emailAddress: value.emailAddress,
     };
 }

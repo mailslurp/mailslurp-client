@@ -13,10 +13,22 @@
  * Do not edit the class manually.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.EmailAuditUrlIssueKindEnum = void 0;
 exports.EmailAuditUrlIssueFromJSON = EmailAuditUrlIssueFromJSON;
 exports.EmailAuditUrlIssueFromJSONTyped = EmailAuditUrlIssueFromJSONTyped;
 exports.EmailAuditUrlIssueToJSON = EmailAuditUrlIssueToJSON;
 var runtime_1 = require("../runtime");
+/**
+ * @export
+ * @enum {string}
+ */
+var EmailAuditUrlIssueKindEnum;
+(function (EmailAuditUrlIssueKindEnum) {
+    EmailAuditUrlIssueKindEnum["BROKEN"] = "BROKEN";
+    EmailAuditUrlIssueKindEnum["PLACEHOLDER"] = "PLACEHOLDER";
+    EmailAuditUrlIssueKindEnum["NOT_CHECKED"] = "NOT_CHECKED";
+    EmailAuditUrlIssueKindEnum["NOT_VERIFIED"] = "NOT_VERIFIED";
+})(EmailAuditUrlIssueKindEnum || (exports.EmailAuditUrlIssueKindEnum = EmailAuditUrlIssueKindEnum = {}));
 function EmailAuditUrlIssueFromJSON(json) {
     return EmailAuditUrlIssueFromJSONTyped(json, false);
 }
@@ -28,6 +40,7 @@ function EmailAuditUrlIssueFromJSONTyped(json, ignoreDiscriminator) {
         url: json['url'],
         statusCode: !(0, runtime_1.exists)(json, 'statusCode') ? undefined : json['statusCode'],
         message: json['message'],
+        kind: !(0, runtime_1.exists)(json, 'kind') ? undefined : json['kind'],
     };
 }
 function EmailAuditUrlIssueToJSON(value) {
@@ -41,5 +54,6 @@ function EmailAuditUrlIssueToJSON(value) {
         url: value.url,
         statusCode: value.statusCode,
         message: value.message,
+        kind: value.kind,
     };
 }

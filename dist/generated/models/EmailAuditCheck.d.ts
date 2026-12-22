@@ -72,8 +72,7 @@ export declare enum EmailAuditCheckCategoryEnum {
     ACCESSIBILITY = "ACCESSIBILITY",
     TEMPLATE = "TEMPLATE",
     COMPLIANCE = "COMPLIANCE"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

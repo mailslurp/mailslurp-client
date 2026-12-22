@@ -79,8 +79,7 @@ export declare enum RulesetDtoScopeEnum {
     SENDING_EMAILS = "SENDING_EMAILS",
     RECEIVING_SMS = "RECEIVING_SMS",
     SENDING_SMS = "SENDING_SMS"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -89,9 +88,12 @@ export declare enum RulesetDtoActionEnum {
     ALLOW = "ALLOW",
     FILTER_REMOVE = "FILTER_REMOVE",
     BOUNCE_SOFT = "BOUNCE_SOFT",
-    BOUNCE_HARD = "BOUNCE_HARD"
-}
-/**
+    BOUNCE_HARD = "BOUNCE_HARD",
+    BOUNCE_MAILBOX_FULL = "BOUNCE_MAILBOX_FULL",
+    BOUNCE_POLICY_REJECTED = "BOUNCE_POLICY_REJECTED",
+    BOUNCE_MESSAGE_TOO_LARGE = "BOUNCE_MESSAGE_TOO_LARGE",
+    BOUNCE_TEMPORARILY_UNAVAILABLE = "BOUNCE_TEMPORARILY_UNAVAILABLE"
+} /**
  * @export
  * @enum {string}
  */

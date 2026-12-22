@@ -26,6 +26,18 @@ export interface EntityAutomationItemProjection {
      * @type {string}
      * @memberof EntityAutomationItemProjection
      */
+    name?: string | null;
+    /**
+     *
+     * @type {string}
+     * @memberof EntityAutomationItemProjection
+     */
+    id: string;
+    /**
+     *
+     * @type {string}
+     * @memberof EntityAutomationItemProjection
+     */
     inboxId?: string | null;
     /**
      *
@@ -39,18 +51,6 @@ export interface EntityAutomationItemProjection {
      * @memberof EntityAutomationItemProjection
      */
     phoneId?: string | null;
-    /**
-     *
-     * @type {string}
-     * @memberof EntityAutomationItemProjection
-     */
-    name?: string | null;
-    /**
-     *
-     * @type {string}
-     * @memberof EntityAutomationItemProjection
-     */
-    id: string;
 }
 /**
  * @export

@@ -26,6 +26,9 @@ import {
   DomainHealthEventDto,
   DomainHealthEventDtoFromJSON,
   DomainHealthEventDtoToJSON,
+  DomainInformation,
+  DomainInformationFromJSON,
+  DomainInformationToJSON,
   DomainIssuesDto,
   DomainIssuesDtoFromJSON,
   DomainIssuesDtoToJSON,
@@ -355,6 +358,47 @@ export class DomainControllerApi extends runtime.BaseAPI {
       requestParameters,
       initOverrides
     );
+    return await response.value();
+  }
+
+  /**
+   * Pass the returned domainName and SMTP_INBOX to createInboxWithOptions. Add a RECEIVING_EMAILS bounce simulation ruleset and send from an external provider. These inboxes cannot send. Returns 404 when unavailable.
+   * Get a receive-only domain for SMTP bounce simulation
+   */
+  async getBounceSimulationDomainRaw(
+    initOverrides?: RequestInit
+  ): Promise<runtime.ApiResponse<DomainInformation>> {
+    const queryParameters: any = {};
+
+    const headerParameters: runtime.HTTPHeaders = {};
+
+    if (this.configuration && this.configuration.apiKey) {
+      headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+    }
+
+    const response = await this.request(
+      {
+        path: `/domains/bounce-simulation-domain`,
+        method: 'GET',
+        headers: headerParameters,
+        query: queryParameters,
+      },
+      initOverrides
+    );
+
+    return new runtime.JSONApiResponse(response, (jsonValue) =>
+      DomainInformationFromJSON(jsonValue)
+    );
+  }
+
+  /**
+   * Pass the returned domainName and SMTP_INBOX to createInboxWithOptions. Add a RECEIVING_EMAILS bounce simulation ruleset and send from an external provider. These inboxes cannot send. Returns 404 when unavailable.
+   * Get a receive-only domain for SMTP bounce simulation
+   */
+  async getBounceSimulationDomain(
+    initOverrides?: RequestInit
+  ): Promise<DomainInformation> {
+    const response = await this.getBounceSimulationDomainRaw(initOverrides);
     return await response.value();
   }
 

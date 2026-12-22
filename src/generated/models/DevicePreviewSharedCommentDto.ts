@@ -112,13 +112,13 @@ export function DevicePreviewSharedCommentDtoFromJSONTyped(
     createdAt: !exists(json, 'createdAt')
       ? undefined
       : json['createdAt'] === null
-      ? null
-      : new Date(json['createdAt']),
+        ? null
+        : new Date(json['createdAt']),
     updatedAt: !exists(json, 'updatedAt')
       ? undefined
       : json['updatedAt'] === null
-      ? null
-      : new Date(json['updatedAt']),
+        ? null
+        : new Date(json['updatedAt']),
   };
 }
 
@@ -143,13 +143,13 @@ export function DevicePreviewSharedCommentDtoToJSON(
       value.createdAt === undefined
         ? undefined
         : value.createdAt === null
-        ? null
-        : value.createdAt.toISOString(),
+          ? null
+          : value.createdAt.toISOString(),
     updatedAt:
       value.updatedAt === undefined
         ? undefined
         : value.updatedAt === null
-        ? null
-        : value.updatedAt.toISOString(),
+          ? null
+          : value.updatedAt.toISOString(),
   };
 }

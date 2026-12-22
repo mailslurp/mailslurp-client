@@ -1,4 +1,10 @@
 # Changelog
+## [17.8.0]
+- Use `attachmentController.uploadMultipartForm({ file })` to upload a Blob as multipart form data. Earlier `inlineObject` file wrappers and their numbered variants remain available for compatibility.
+- Remove MCP transport and OAuth protocol endpoints from the generated client. MCP clients still use the same URLs.
+- Keep Auth V2, prepaid checks and the public inbox placement result claim in the admin SDK only. SCIM and the other inbox placement methods remain available.
+- Restore support for runtimes without `URLSearchParams` after SDK regeneration.
+
 ## [17.7.0]
 - Throw `MailSlurpApiError` for API errors from both convenience methods and controllers. It is a real `Error` whose `message` is the API's explanation (for example an upgrade-required limit), so test runners print the reason instead of `[object Object]` or a bare `Response`.
 - Controller errors keep the Response members earlier versions threw (`status`, `statusText`, `ok`, `headers`, `url`, `text()`, `json()`, `blob()`, `arrayBuffer()`, `formData()`, `clone()`), and `response` is the original `Response`. Code that checks `e instanceof Response` should use `e.response` instead.

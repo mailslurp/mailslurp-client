@@ -64,8 +64,7 @@ export interface UserInfoDto {
 export enum UserInfoDtoAccountStateEnum {
   FROZEN = 'FROZEN',
   ACTIVE = 'ACTIVE',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -75,8 +74,8 @@ export enum UserInfoDtoSubscriptionTypeEnum {
   PRO = 'PRO',
   TEAM = 'TEAM',
   ENTERPRISE = 'ENTERPRISE',
-}
-/**
+  WORKFLOW = 'WORKFLOW',
+} /**
  * @export
  * @enum {string}
  */

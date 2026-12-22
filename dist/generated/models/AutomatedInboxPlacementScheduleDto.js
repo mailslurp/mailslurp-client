@@ -27,8 +27,7 @@ var AutomatedInboxPlacementScheduleDtoRequestedSegmentEnum;
     AutomatedInboxPlacementScheduleDtoRequestedSegmentEnum["ALL_INBOXES"] = "ALL_INBOXES";
     AutomatedInboxPlacementScheduleDtoRequestedSegmentEnum["PERSONAL_INBOXES"] = "PERSONAL_INBOXES";
     AutomatedInboxPlacementScheduleDtoRequestedSegmentEnum["PROFESSIONAL_INBOXES"] = "PROFESSIONAL_INBOXES";
-})(AutomatedInboxPlacementScheduleDtoRequestedSegmentEnum || (exports.AutomatedInboxPlacementScheduleDtoRequestedSegmentEnum = AutomatedInboxPlacementScheduleDtoRequestedSegmentEnum = {}));
-/**
+})(AutomatedInboxPlacementScheduleDtoRequestedSegmentEnum || (exports.AutomatedInboxPlacementScheduleDtoRequestedSegmentEnum = AutomatedInboxPlacementScheduleDtoRequestedSegmentEnum = {})); /**
  * @export
  * @enum {string}
  */

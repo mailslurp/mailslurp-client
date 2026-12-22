@@ -3774,6 +3774,9 @@ var AgentListAutomationEventsEventTypeEnum;
     AgentListAutomationEventsEventTypeEnum["AGENT_DRAFT_CREATED"] = "AGENT_DRAFT_CREATED";
     AgentListAutomationEventsEventTypeEnum["AGENT_DRAFT_SENT"] = "AGENT_DRAFT_SENT";
     AgentListAutomationEventsEventTypeEnum["AGENT_ACTION_FAILED"] = "AGENT_ACTION_FAILED";
+    AgentListAutomationEventsEventTypeEnum["TRACKED_EMAIL_OPENED"] = "TRACKED_EMAIL_OPENED";
+    AgentListAutomationEventsEventTypeEnum["TRACKED_LINK_CLICKED"] = "TRACKED_LINK_CLICKED";
+    AgentListAutomationEventsEventTypeEnum["TRACKED_EMAIL_REPLIED"] = "TRACKED_EMAIL_REPLIED";
 })(AgentListAutomationEventsEventTypeEnum || (exports.AgentListAutomationEventsEventTypeEnum = AgentListAutomationEventsEventTypeEnum = {}));
 /**
  * @export

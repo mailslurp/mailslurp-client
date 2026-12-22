@@ -72,8 +72,8 @@ export function ExpirationDefaultsFromJSONTyped(
     defaultExpiresAt: !exists(json, 'defaultExpiresAt')
       ? undefined
       : json['defaultExpiresAt'] === null
-      ? null
-      : new Date(json['defaultExpiresAt']),
+        ? null
+        : new Date(json['defaultExpiresAt']),
     canPermanentInbox: json['canPermanentInbox'],
     nextInboxAllowsPermanent: json['nextInboxAllowsPermanent'],
   };
@@ -95,8 +95,8 @@ export function ExpirationDefaultsToJSON(
       value.defaultExpiresAt === undefined
         ? undefined
         : value.defaultExpiresAt === null
-        ? null
-        : value.defaultExpiresAt.toISOString(),
+          ? null
+          : value.defaultExpiresAt.toISOString(),
     canPermanentInbox: value.canPermanentInbox,
     nextInboxAllowsPermanent: value.nextInboxAllowsPermanent,
   };

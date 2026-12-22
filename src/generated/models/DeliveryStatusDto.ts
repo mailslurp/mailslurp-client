@@ -138,8 +138,8 @@ export function DeliveryStatusDtoFromJSONTyped(
     received: !exists(json, 'received')
       ? undefined
       : json['received'] === null
-      ? null
-      : new Date(json['received']),
+        ? null
+        : new Date(json['received']),
     subject: !exists(json, 'subject') ? undefined : json['subject'],
     createdAt: new Date(json['createdAt']),
     updatedAt: new Date(json['updatedAt']),
@@ -168,8 +168,8 @@ export function DeliveryStatusDtoToJSON(value?: DeliveryStatusDto | null): any {
       value.received === undefined
         ? undefined
         : value.received === null
-        ? null
-        : value.received.toISOString(),
+          ? null
+          : value.received.toISOString(),
     subject: value.subject,
     createdAt: value.createdAt.toISOString(),
     updatedAt: value.updatedAt.toISOString(),

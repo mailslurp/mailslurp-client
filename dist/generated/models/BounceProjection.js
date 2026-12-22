@@ -25,12 +25,12 @@ function BounceProjectionFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        id: !(0, runtime_1.exists)(json, 'id') ? undefined : json['id'],
         subject: !(0, runtime_1.exists)(json, 'subject') ? undefined : json['subject'],
         createdAt: new Date(json['createdAt']),
         sender: json['sender'],
         bounceType: !(0, runtime_1.exists)(json, 'bounceType') ? undefined : json['bounceType'],
         bounceMta: !(0, runtime_1.exists)(json, 'bounceMta') ? undefined : json['bounceMta'],
-        id: !(0, runtime_1.exists)(json, 'id') ? undefined : json['id'],
     };
 }
 function BounceProjectionToJSON(value) {
@@ -41,11 +41,11 @@ function BounceProjectionToJSON(value) {
         return null;
     }
     return {
+        id: value.id,
         subject: value.subject,
         createdAt: value.createdAt.toISOString(),
         sender: value.sender,
         bounceType: value.bounceType,
         bounceMta: value.bounceMta,
-        id: value.id,
     };
 }

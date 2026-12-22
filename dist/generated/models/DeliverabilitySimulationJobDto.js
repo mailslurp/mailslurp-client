@@ -27,8 +27,7 @@ var DeliverabilitySimulationJobDtoScopeEnum;
 (function (DeliverabilitySimulationJobDtoScopeEnum) {
     DeliverabilitySimulationJobDtoScopeEnum["INBOX"] = "INBOX";
     DeliverabilitySimulationJobDtoScopeEnum["PHONE"] = "PHONE";
-})(DeliverabilitySimulationJobDtoScopeEnum || (exports.DeliverabilitySimulationJobDtoScopeEnum = DeliverabilitySimulationJobDtoScopeEnum = {}));
-/**
+})(DeliverabilitySimulationJobDtoScopeEnum || (exports.DeliverabilitySimulationJobDtoScopeEnum = DeliverabilitySimulationJobDtoScopeEnum = {})); /**
  * @export
  * @enum {string}
  */

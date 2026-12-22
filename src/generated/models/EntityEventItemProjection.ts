@@ -36,6 +36,12 @@ export interface EntityEventItemProjection {
    * @type {string}
    * @memberof EntityEventItemProjection
    */
+  id: string;
+  /**
+   *
+   * @type {string}
+   * @memberof EntityEventItemProjection
+   */
   inboxId?: string | null;
   /**
    *
@@ -43,12 +49,6 @@ export interface EntityEventItemProjection {
    * @memberof EntityEventItemProjection
    */
   phoneId?: string | null;
-  /**
-   *
-   * @type {string}
-   * @memberof EntityEventItemProjection
-   */
-  id: string;
 }
 
 /**
@@ -60,8 +60,7 @@ export enum EntityEventItemProjectionSeverityEnum {
   SUCCESS = 'SUCCESS',
   WARNING = 'WARNING',
   DANGER = 'DANGER',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -89,9 +88,9 @@ export function EntityEventItemProjectionFromJSONTyped(
   return {
     severity: json['severity'],
     eventType: json['eventType'],
+    id: json['id'],
     inboxId: !exists(json, 'inboxId') ? undefined : json['inboxId'],
     phoneId: !exists(json, 'phoneId') ? undefined : json['phoneId'],
-    id: json['id'],
   };
 }
 
@@ -107,8 +106,8 @@ export function EntityEventItemProjectionToJSON(
   return {
     severity: value.severity,
     eventType: value.eventType,
+    id: value.id,
     inboxId: value.inboxId,
     phoneId: value.phoneId,
-    id: value.id,
   };
 }

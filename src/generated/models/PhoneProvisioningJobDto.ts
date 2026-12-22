@@ -124,8 +124,7 @@ export enum PhoneProvisioningJobDtoPhoneCountryEnum {
   IL = 'IL',
   FI = 'FI',
   SE = 'SE',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -133,8 +132,7 @@ export enum PhoneProvisioningJobDtoPhoneVariantEnum {
   LOCAL = 'LOCAL',
   MOBILE = 'MOBILE',
   TOLL_FREE = 'TOLL_FREE',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

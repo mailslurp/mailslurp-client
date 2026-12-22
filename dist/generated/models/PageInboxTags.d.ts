@@ -33,13 +33,13 @@ export interface PageInboxTags {
      * @type {number}
      * @memberof PageInboxTags
      */
-    totalPages: number;
+    totalElements: number;
     /**
      *
      * @type {number}
      * @memberof PageInboxTags
      */
-    totalElements: number;
+    totalPages: number;
     /**
      *
      * @type {boolean}
@@ -51,13 +51,13 @@ export interface PageInboxTags {
      * @type {number}
      * @memberof PageInboxTags
      */
-    number?: number;
+    size?: number;
     /**
      *
-     * @type {boolean}
+     * @type {number}
      * @memberof PageInboxTags
      */
-    first?: boolean;
+    number?: number;
     /**
      *
      * @type {SortObject}
@@ -66,16 +66,16 @@ export interface PageInboxTags {
     sort?: SortObject;
     /**
      *
-     * @type {number}
+     * @type {boolean}
      * @memberof PageInboxTags
      */
-    numberOfElements?: number;
+    first?: boolean;
     /**
      *
      * @type {number}
      * @memberof PageInboxTags
      */
-    size?: number;
+    numberOfElements?: number;
     /**
      *
      * @type {boolean}

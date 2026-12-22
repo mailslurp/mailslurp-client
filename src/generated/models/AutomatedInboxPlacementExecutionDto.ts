@@ -124,8 +124,7 @@ export interface AutomatedInboxPlacementExecutionDto {
 export enum AutomatedInboxPlacementExecutionDtoTriggerSourceEnum {
   SCHEDULE = 'SCHEDULE',
   API = 'API',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -172,13 +171,13 @@ export function AutomatedInboxPlacementExecutionDtoFromJSONTyped(
     startedAt: !exists(json, 'startedAt')
       ? undefined
       : json['startedAt'] === null
-      ? null
-      : new Date(json['startedAt']),
+        ? null
+        : new Date(json['startedAt']),
     finishedAt: !exists(json, 'finishedAt')
       ? undefined
       : json['finishedAt'] === null
-      ? null
-      : new Date(json['finishedAt']),
+        ? null
+        : new Date(json['finishedAt']),
     createdAt: new Date(json['createdAt']),
     updatedAt: new Date(json['updatedAt']),
   };
@@ -210,14 +209,14 @@ export function AutomatedInboxPlacementExecutionDtoToJSON(
       value.startedAt === undefined
         ? undefined
         : value.startedAt === null
-        ? null
-        : value.startedAt.toISOString(),
+          ? null
+          : value.startedAt.toISOString(),
     finishedAt:
       value.finishedAt === undefined
         ? undefined
         : value.finishedAt === null
-        ? null
-        : value.finishedAt.toISOString(),
+          ? null
+          : value.finishedAt.toISOString(),
     createdAt: value.createdAt.toISOString(),
     updatedAt: value.updatedAt.toISOString(),
   };

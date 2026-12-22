@@ -75,18 +75,18 @@ export function PostmasterDomainDtoFromJSONTyped(
     createTime: !exists(json, 'createTime')
       ? undefined
       : json['createTime'] === null
-      ? null
-      : new Date(json['createTime']),
+        ? null
+        : new Date(json['createTime']),
     firstSeenAt: !exists(json, 'firstSeenAt')
       ? undefined
       : json['firstSeenAt'] === null
-      ? null
-      : new Date(json['firstSeenAt']),
+        ? null
+        : new Date(json['firstSeenAt']),
     lastSyncedAt: !exists(json, 'lastSyncedAt')
       ? undefined
       : json['lastSyncedAt'] === null
-      ? null
-      : new Date(json['lastSyncedAt']),
+        ? null
+        : new Date(json['lastSyncedAt']),
   };
 }
 
@@ -107,19 +107,19 @@ export function PostmasterDomainDtoToJSON(
       value.createTime === undefined
         ? undefined
         : value.createTime === null
-        ? null
-        : value.createTime.toISOString(),
+          ? null
+          : value.createTime.toISOString(),
     firstSeenAt:
       value.firstSeenAt === undefined
         ? undefined
         : value.firstSeenAt === null
-        ? null
-        : value.firstSeenAt.toISOString(),
+          ? null
+          : value.firstSeenAt.toISOString(),
     lastSyncedAt:
       value.lastSyncedAt === undefined
         ? undefined
         : value.lastSyncedAt === null
-        ? null
-        : value.lastSyncedAt.toISOString(),
+          ? null
+          : value.lastSyncedAt.toISOString(),
   };
 }

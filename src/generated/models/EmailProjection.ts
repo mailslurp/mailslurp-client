@@ -35,19 +35,19 @@ export interface EmailProjection {
    * @type {string}
    * @memberof EmailProjection
    */
-  threadId?: string | null;
-  /**
-   *
-   * @type {string}
-   * @memberof EmailProjection
-   */
   from: string | null;
   /**
    *
    * @type {string}
    * @memberof EmailProjection
    */
-  inboxId: string;
+  id: string;
+  /**
+   *
+   * @type {string}
+   * @memberof EmailProjection
+   */
+  threadId?: string | null;
   /**
    *
    * @type {EmailRecipients}
@@ -74,10 +74,40 @@ export interface EmailProjection {
   subject?: string | null;
   /**
    *
-   * @type {number}
+   * @type {Date}
    * @memberof EmailProjection
    */
-  sizeBytes?: number | null;
+  createdAt: Date;
+  /**
+   *
+   * @type {string}
+   * @memberof EmailProjection
+   */
+  inboxId: string;
+  /**
+   *
+   * @type {Array<string>}
+   * @memberof EmailProjection
+   */
+  bodyPartContentTypes?: Array<string> | null;
+  /**
+   *
+   * @type {Array<string>}
+   * @memberof EmailProjection
+   */
+  to: Array<string>;
+  /**
+   *
+   * @type {boolean}
+   * @memberof EmailProjection
+   */
+  favourite?: boolean | null;
+  /**
+   *
+   * @type {string}
+   * @memberof EmailProjection
+   */
+  domainId?: string | null;
   /**
    *
    * @type {string}
@@ -90,18 +120,6 @@ export interface EmailProjection {
    * @memberof EmailProjection
    */
   bodyExcerpt?: string | null;
-  /**
-   *
-   * @type {Array<string>}
-   * @memberof EmailProjection
-   */
-  to: Array<string>;
-  /**
-   *
-   * @type {Date}
-   * @memberof EmailProjection
-   */
-  createdAt: Date;
   /**
    *
    * @type {Array<string>}
@@ -128,28 +146,16 @@ export interface EmailProjection {
   inReplyTo?: string | null;
   /**
    *
-   * @type {boolean}
+   * @type {number}
    * @memberof EmailProjection
    */
-  favourite?: boolean | null;
+  sizeBytes?: number | null;
   /**
    *
    * @type {Sender}
    * @memberof EmailProjection
    */
   sender?: Sender | null;
-  /**
-   *
-   * @type {string}
-   * @memberof EmailProjection
-   */
-  domainId?: string | null;
-  /**
-   *
-   * @type {Array<string>}
-   * @memberof EmailProjection
-   */
-  bodyPartContentTypes?: Array<string> | null;
   /**
    *
    * @type {string}
@@ -174,12 +180,6 @@ export interface EmailProjection {
    * @memberof EmailProjection
    */
   teamAccess: boolean;
-  /**
-   *
-   * @type {string}
-   * @memberof EmailProjection
-   */
-  id: string;
 }
 
 export function EmailProjectionFromJSON(json: any): EmailProjection {
@@ -194,37 +194,37 @@ export function EmailProjectionFromJSONTyped(
     return json;
   }
   return {
-    threadId: !exists(json, 'threadId') ? undefined : json['threadId'],
     from: json['from'],
-    inboxId: json['inboxId'],
+    id: json['id'],
+    threadId: !exists(json, 'threadId') ? undefined : json['threadId'],
     recipients: !exists(json, 'recipients')
       ? undefined
       : EmailRecipientsFromJSON(json['recipients']),
     attachments: !exists(json, 'attachments') ? undefined : json['attachments'],
     read: json['read'],
     subject: !exists(json, 'subject') ? undefined : json['subject'],
-    sizeBytes: !exists(json, 'sizeBytes') ? undefined : json['sizeBytes'],
+    createdAt: new Date(json['createdAt']),
+    inboxId: json['inboxId'],
+    bodyPartContentTypes: !exists(json, 'bodyPartContentTypes')
+      ? undefined
+      : json['bodyPartContentTypes'],
+    to: json['to'],
+    favourite: !exists(json, 'favourite') ? undefined : json['favourite'],
+    domainId: !exists(json, 'domainId') ? undefined : json['domainId'],
     textExcerpt: !exists(json, 'textExcerpt') ? undefined : json['textExcerpt'],
     bodyExcerpt: !exists(json, 'bodyExcerpt') ? undefined : json['bodyExcerpt'],
-    to: json['to'],
-    createdAt: new Date(json['createdAt']),
     cc: !exists(json, 'cc') ? undefined : json['cc'],
     bcc: !exists(json, 'bcc') ? undefined : json['bcc'],
     messageId: !exists(json, 'messageId') ? undefined : json['messageId'],
     inReplyTo: !exists(json, 'inReplyTo') ? undefined : json['inReplyTo'],
-    favourite: !exists(json, 'favourite') ? undefined : json['favourite'],
+    sizeBytes: !exists(json, 'sizeBytes') ? undefined : json['sizeBytes'],
     sender: !exists(json, 'sender')
       ? undefined
       : SenderFromJSON(json['sender']),
-    domainId: !exists(json, 'domainId') ? undefined : json['domainId'],
-    bodyPartContentTypes: !exists(json, 'bodyPartContentTypes')
-      ? undefined
-      : json['bodyPartContentTypes'],
     bodyMD5Hash: !exists(json, 'bodyMD5Hash') ? undefined : json['bodyMD5Hash'],
     plusAddress: !exists(json, 'plusAddress') ? undefined : json['plusAddress'],
     imapUid: !exists(json, 'imapUid') ? undefined : json['imapUid'],
     teamAccess: json['teamAccess'],
-    id: json['id'],
   };
 }
 
@@ -236,30 +236,30 @@ export function EmailProjectionToJSON(value?: EmailProjection | null): any {
     return null;
   }
   return {
-    threadId: value.threadId,
     from: value.from,
-    inboxId: value.inboxId,
+    id: value.id,
+    threadId: value.threadId,
     recipients: EmailRecipientsToJSON(value.recipients),
     attachments: value.attachments,
     read: value.read,
     subject: value.subject,
-    sizeBytes: value.sizeBytes,
+    createdAt: value.createdAt.toISOString(),
+    inboxId: value.inboxId,
+    bodyPartContentTypes: value.bodyPartContentTypes,
+    to: value.to,
+    favourite: value.favourite,
+    domainId: value.domainId,
     textExcerpt: value.textExcerpt,
     bodyExcerpt: value.bodyExcerpt,
-    to: value.to,
-    createdAt: value.createdAt.toISOString(),
     cc: value.cc,
     bcc: value.bcc,
     messageId: value.messageId,
     inReplyTo: value.inReplyTo,
-    favourite: value.favourite,
+    sizeBytes: value.sizeBytes,
     sender: SenderToJSON(value.sender),
-    domainId: value.domainId,
-    bodyPartContentTypes: value.bodyPartContentTypes,
     bodyMD5Hash: value.bodyMD5Hash,
     plusAddress: value.plusAddress,
     imapUid: value.imapUid,
     teamAccess: value.teamAccess,
-    id: value.id,
   };
 }

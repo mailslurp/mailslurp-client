@@ -136,8 +136,7 @@ export interface InboxDto {
 export enum InboxDtoInboxTypeEnum {
   HTTP_INBOX = 'HTTP_INBOX',
   SMTP_INBOX = 'SMTP_INBOX',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -150,8 +149,7 @@ export enum InboxDtoFunctionsAsEnum {
   GUIDED_TOUR = 'GUIDED_TOUR',
   GUEST = 'GUEST',
   OAUTH_CONNECTION_GMAIL = 'OAUTH_CONNECTION_GMAIL',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -194,8 +192,8 @@ export function InboxDtoFromJSONTyped(
     expiresAt: !exists(json, 'expiresAt')
       ? undefined
       : json['expiresAt'] === null
-      ? null
-      : new Date(json['expiresAt']),
+        ? null
+        : new Date(json['expiresAt']),
     favourite: json['favourite'],
     tags: !exists(json, 'tags') ? undefined : json['tags'],
     inboxType: !exists(json, 'inboxType') ? undefined : json['inboxType'],
@@ -232,8 +230,8 @@ export function InboxDtoToJSON(value?: InboxDto | null): any {
       value.expiresAt === undefined
         ? undefined
         : value.expiresAt === null
-        ? null
-        : value.expiresAt.toISOString(),
+          ? null
+          : value.expiresAt.toISOString(),
     favourite: value.favourite,
     tags: value.tags,
     inboxType: value.inboxType,

@@ -74,7 +74,8 @@ export class BaseAPI {
     }
     const body =
       (typeof FormData !== 'undefined' && context.body instanceof FormData) ||
-      context.body instanceof URLSearchParams ||
+      (typeof URLSearchParams !== 'undefined' &&
+        context.body instanceof URLSearchParams) ||
       isBlob(context.body)
         ? context.body
         : JSON.stringify(context.body);
@@ -137,7 +138,10 @@ export class BaseAPI {
 
 export class RequiredError extends Error {
   name: 'RequiredError' = 'RequiredError';
-  constructor(public field: string, msg?: string) {
+  constructor(
+    public field: string,
+    msg?: string
+  ) {
     super(msg);
   }
 }
@@ -281,16 +285,12 @@ export function querystring(params: HTTPQuery, prefix: string = ''): string {
         return `${encodeURIComponent(fullKey)}=${multiValue}`;
       }
       if (value instanceof Date) {
-        return `${encodeURIComponent(fullKey)}=${encodeURIComponent(
-          value.toISOString()
-        )}`;
+        return `${encodeURIComponent(fullKey)}=${encodeURIComponent(value.toISOString())}`;
       }
       if (value instanceof Object) {
         return querystring(value as HTTPQuery, fullKey);
       }
-      return `${encodeURIComponent(fullKey)}=${encodeURIComponent(
-        String(value)
-      )}`;
+      return `${encodeURIComponent(fullKey)}=${encodeURIComponent(String(value))}`;
     })
     .filter((part) => part.length > 0)
     .join('&');

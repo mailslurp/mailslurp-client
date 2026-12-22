@@ -169,8 +169,8 @@ export function TenantReputationStatusRowDtoFromJSONTyped(
     metricTimestamp: !exists(json, 'metricTimestamp')
       ? undefined
       : json['metricTimestamp'] === null
-      ? null
-      : new Date(json['metricTimestamp']),
+        ? null
+        : new Date(json['metricTimestamp']),
     error: !exists(json, 'error') ? undefined : json['error'],
   };
 }
@@ -201,8 +201,8 @@ export function TenantReputationStatusRowDtoToJSON(
       value.metricTimestamp === undefined
         ? undefined
         : value.metricTimestamp === null
-        ? null
-        : value.metricTimestamp.toISOString(),
+          ? null
+          : value.metricTimestamp.toISOString(),
     error: value.error,
   };
 }

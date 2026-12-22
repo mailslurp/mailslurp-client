@@ -66,8 +66,7 @@ export interface DeliverabilityAnalyticsSeriesDto {
 export declare enum DeliverabilityAnalyticsSeriesDtoScopeEnum {
     INBOX = "INBOX",
     PHONE = "PHONE"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

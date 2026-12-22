@@ -28,8 +28,7 @@ var DevicePreviewFeedbackDtoSourceEnum;
     DevicePreviewFeedbackDtoSourceEnum["LAB_USER"] = "LAB_USER";
     DevicePreviewFeedbackDtoSourceEnum["END_USER"] = "END_USER";
     DevicePreviewFeedbackDtoSourceEnum["SYSTEM"] = "SYSTEM";
-})(DevicePreviewFeedbackDtoSourceEnum || (exports.DevicePreviewFeedbackDtoSourceEnum = DevicePreviewFeedbackDtoSourceEnum = {}));
-/**
+})(DevicePreviewFeedbackDtoSourceEnum || (exports.DevicePreviewFeedbackDtoSourceEnum = DevicePreviewFeedbackDtoSourceEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -42,8 +41,7 @@ var DevicePreviewFeedbackDtoCategoryEnum;
     DevicePreviewFeedbackDtoCategoryEnum["BUG_REPORT"] = "BUG_REPORT";
     DevicePreviewFeedbackDtoCategoryEnum["FEATURE_REQUEST"] = "FEATURE_REQUEST";
     DevicePreviewFeedbackDtoCategoryEnum["NOTE"] = "NOTE";
-})(DevicePreviewFeedbackDtoCategoryEnum || (exports.DevicePreviewFeedbackDtoCategoryEnum = DevicePreviewFeedbackDtoCategoryEnum = {}));
-/**
+})(DevicePreviewFeedbackDtoCategoryEnum || (exports.DevicePreviewFeedbackDtoCategoryEnum = DevicePreviewFeedbackDtoCategoryEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -53,8 +51,7 @@ var DevicePreviewFeedbackDtoStatusEnum;
     DevicePreviewFeedbackDtoStatusEnum["ACKNOWLEDGED"] = "ACKNOWLEDGED";
     DevicePreviewFeedbackDtoStatusEnum["RESOLVED"] = "RESOLVED";
     DevicePreviewFeedbackDtoStatusEnum["DISMISSED"] = "DISMISSED";
-})(DevicePreviewFeedbackDtoStatusEnum || (exports.DevicePreviewFeedbackDtoStatusEnum = DevicePreviewFeedbackDtoStatusEnum = {}));
-/**
+})(DevicePreviewFeedbackDtoStatusEnum || (exports.DevicePreviewFeedbackDtoStatusEnum = DevicePreviewFeedbackDtoStatusEnum = {})); /**
  * @export
  * @enum {string}
  */

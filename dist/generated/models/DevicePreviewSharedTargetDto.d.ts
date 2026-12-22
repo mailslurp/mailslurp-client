@@ -9,6 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { DevicePreviewTargetCaptureDto } from './';
 /**
  *
  * @export
@@ -93,6 +94,12 @@ export interface DevicePreviewSharedTargetDto {
      * @memberof DevicePreviewSharedTargetDto
      */
     updatedAt: Date;
+    /**
+     * Extra captures this run asked for on this target, such as the inbox list. Null when the run asked for none.
+     * @type {Array<DevicePreviewTargetCaptureDto>}
+     * @memberof DevicePreviewSharedTargetDto
+     */
+    captures?: Array<DevicePreviewTargetCaptureDto> | null;
 }
 /**
  * @export

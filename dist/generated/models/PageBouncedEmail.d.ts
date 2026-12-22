@@ -33,13 +33,13 @@ export interface PageBouncedEmail {
      * @type {number}
      * @memberof PageBouncedEmail
      */
-    totalPages: number;
+    totalElements: number;
     /**
      *
      * @type {number}
      * @memberof PageBouncedEmail
      */
-    totalElements: number;
+    totalPages: number;
     /**
      *
      * @type {boolean}
@@ -51,13 +51,13 @@ export interface PageBouncedEmail {
      * @type {number}
      * @memberof PageBouncedEmail
      */
-    number?: number;
+    size?: number;
     /**
      *
-     * @type {boolean}
+     * @type {number}
      * @memberof PageBouncedEmail
      */
-    first?: boolean;
+    number?: number;
     /**
      *
      * @type {SortObject}
@@ -66,16 +66,16 @@ export interface PageBouncedEmail {
     sort?: SortObject;
     /**
      *
-     * @type {number}
+     * @type {boolean}
      * @memberof PageBouncedEmail
      */
-    numberOfElements?: number;
+    first?: boolean;
     /**
      *
      * @type {number}
      * @memberof PageBouncedEmail
      */
-    size?: number;
+    numberOfElements?: number;
     /**
      *
      * @type {boolean}

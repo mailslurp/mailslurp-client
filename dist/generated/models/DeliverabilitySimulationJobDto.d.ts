@@ -138,8 +138,7 @@ export interface DeliverabilitySimulationJobDto {
 export declare enum DeliverabilitySimulationJobDtoScopeEnum {
     INBOX = "INBOX",
     PHONE = "PHONE"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

@@ -235,7 +235,7 @@ export interface SentEmailDto {
      * @type {boolean}
      * @memberof SentEmailDto
      */
-    html?: boolean;
+    hTML?: boolean;
 }
 /**
  * @export

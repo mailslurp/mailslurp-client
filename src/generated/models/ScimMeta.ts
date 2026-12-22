@@ -61,13 +61,13 @@ export function ScimMetaFromJSONTyped(
     created: !exists(json, 'created')
       ? undefined
       : json['created'] === null
-      ? null
-      : new Date(json['created']),
+        ? null
+        : new Date(json['created']),
     lastModified: !exists(json, 'lastModified')
       ? undefined
       : json['lastModified'] === null
-      ? null
-      : new Date(json['lastModified']),
+        ? null
+        : new Date(json['lastModified']),
     location: !exists(json, 'location') ? undefined : json['location'],
   };
 }
@@ -85,14 +85,14 @@ export function ScimMetaToJSON(value?: ScimMeta | null): any {
       value.created === undefined
         ? undefined
         : value.created === null
-        ? null
-        : value.created.toISOString(),
+          ? null
+          : value.created.toISOString(),
     lastModified:
       value.lastModified === undefined
         ? undefined
         : value.lastModified === null
-        ? null
-        : value.lastModified.toISOString(),
+          ? null
+          : value.lastModified.toISOString(),
     location: value.location,
   };
 }

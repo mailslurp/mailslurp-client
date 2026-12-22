@@ -14,6 +14,12 @@
 
 import * as runtime from '../runtime';
 import {
+  BounceSimulationEvent,
+  BounceSimulationEventFromJSON,
+  BounceSimulationEventToJSON,
+  BounceSimulationInbox,
+  BounceSimulationInboxFromJSON,
+  BounceSimulationInboxToJSON,
   CountDto,
   CountDtoFromJSON,
   CountDtoToJSON,
@@ -23,6 +29,9 @@ import {
   CreateRulesetOptions,
   CreateRulesetOptionsFromJSON,
   CreateRulesetOptionsToJSON,
+  CreatedSmtpCaptureCredential,
+  CreatedSmtpCaptureCredentialFromJSON,
+  CreatedSmtpCaptureCredentialToJSON,
   Email,
   EmailFromJSON,
   EmailToJSON,
@@ -122,6 +131,9 @@ import {
   SmtpAccessDetails,
   SmtpAccessDetailsFromJSON,
   SmtpAccessDetailsToJSON,
+  SmtpCaptureCredential,
+  SmtpCaptureCredentialFromJSON,
+  SmtpCaptureCredentialToJSON,
   UpdateImapAccessOptions,
   UpdateImapAccessOptionsFromJSON,
   UpdateImapAccessOptionsToJSON,
@@ -153,6 +165,7 @@ export interface CreateInboxRequest {
   domainId?: string;
   domainName?: string;
   prefix?: string;
+  addWelcomeEmail?: boolean;
 }
 
 export interface CreateInboxRulesetRequest {
@@ -162,6 +175,11 @@ export interface CreateInboxRulesetRequest {
 
 export interface CreateInboxWithOptionsRequest {
   createInboxDto: CreateInboxDto;
+}
+
+export interface CreateSmtpCaptureCredentialRequest {
+  inboxId: string;
+  label: string;
 }
 
 export interface DeleteAllInboxEmailsRequest {
@@ -228,6 +246,8 @@ export interface GetAllInboxesOffsetPaginatedRequest {
   inboxType?: GetAllInboxesOffsetPaginatedInboxTypeEnum;
   inboxFunction?: GetAllInboxesOffsetPaginatedInboxFunctionEnum;
   domainId?: string;
+  sandboxOnly?: boolean;
+  bounceSimulationOnly?: boolean;
 }
 
 export interface GetAllPlusAddressesRequest {
@@ -244,6 +264,10 @@ export interface GetAllScheduledJobsRequest {
   since?: Date;
   before?: Date;
   inboxId?: string;
+}
+
+export interface GetBounceSimulationEventsRequest {
+  inboxId: string;
 }
 
 export interface GetDeliveryStatusesByInboxIdRequest {
@@ -402,6 +426,11 @@ export interface GetOrCreatePlusAddressByFullAddressRequest {
   fullAddress: string;
 }
 
+export interface GetOrCreateSandboxSmtpAccessRequest {
+  inboxId: string;
+  replaceRevoked?: boolean;
+}
+
 export interface GetOrganizationInboxesRequest {
   page?: number;
   size?: number;
@@ -458,6 +487,10 @@ export interface IsEmailAddressAvailableRequest {
   emailAddress: string;
 }
 
+export interface ListBounceSimulationInboxesRequest {
+  page?: number;
+}
+
 export interface ListInboxRulesetsRequest {
   inboxId: string;
   page?: number;
@@ -476,6 +509,15 @@ export interface ListInboxTrackingPixelsRequest {
   searchFilter?: string;
   since?: Date;
   before?: Date;
+}
+
+export interface ListSmtpCaptureCredentialsRequest {
+  inboxId: string;
+}
+
+export interface RevokeSmtpCaptureCredentialRequest {
+  inboxId: string;
+  credentialId: string;
 }
 
 export interface SearchInboxesRequest {
@@ -546,6 +588,22 @@ export interface UpdateInboxRequest {
 export interface UpdateSmtpAccessRequest {
   updateSmtpAccessOptions: UpdateSmtpAccessOptions;
   inboxId?: string;
+}
+
+export interface WaitForCapturedEmailRequest {
+  inboxId: string;
+  since: Date;
+  to?: string;
+  subjectContains?: string;
+  timeout?: number;
+}
+
+export interface WaitForMatchingSentEmailRequest {
+  inboxId: string;
+  since: Date;
+  to?: string;
+  subjectContains?: string;
+  timeout?: number;
 }
 
 /**
@@ -681,6 +739,10 @@ export class InboxControllerApi extends runtime.BaseAPI {
 
     if (requestParameters.prefix !== undefined) {
       queryParameters['prefix'] = requestParameters.prefix;
+    }
+
+    if (requestParameters.addWelcomeEmail !== undefined) {
+      queryParameters['addWelcomeEmail'] = requestParameters.addWelcomeEmail;
     }
 
     const headerParameters: runtime.HTTPHeaders = {};
@@ -885,6 +947,79 @@ export class InboxControllerApi extends runtime.BaseAPI {
     initOverrides?: RequestInit
   ): Promise<InboxDto> {
     const response = await this.createInboxWithOptionsRaw(
+      requestParameters,
+      initOverrides
+    );
+    return await response.value();
+  }
+
+  /**
+   * Returns a one-time password for implicit TLS. Use a different label for each environment. These credentials cannot relay email.
+   * Create a capture-only SMTP login for a virtual inbox
+   */
+  async createSmtpCaptureCredentialRaw(
+    requestParameters: CreateSmtpCaptureCredentialRequest,
+    initOverrides?: RequestInit
+  ): Promise<runtime.ApiResponse<CreatedSmtpCaptureCredential>> {
+    if (
+      requestParameters.inboxId === null ||
+      requestParameters.inboxId === undefined
+    ) {
+      throw new runtime.RequiredError(
+        'inboxId',
+        'Required parameter requestParameters.inboxId was null or undefined when calling createSmtpCaptureCredential.'
+      );
+    }
+
+    if (
+      requestParameters.label === null ||
+      requestParameters.label === undefined
+    ) {
+      throw new runtime.RequiredError(
+        'label',
+        'Required parameter requestParameters.label was null or undefined when calling createSmtpCaptureCredential.'
+      );
+    }
+
+    const queryParameters: any = {};
+
+    if (requestParameters.label !== undefined) {
+      queryParameters['label'] = requestParameters.label;
+    }
+
+    const headerParameters: runtime.HTTPHeaders = {};
+
+    if (this.configuration && this.configuration.apiKey) {
+      headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+    }
+
+    const response = await this.request(
+      {
+        path: `/inboxes/{inboxId}/smtp-capture-credentials`.replace(
+          `{${'inboxId'}}`,
+          encodeURIComponent(String(requestParameters.inboxId))
+        ),
+        method: 'POST',
+        headers: headerParameters,
+        query: queryParameters,
+      },
+      initOverrides
+    );
+
+    return new runtime.JSONApiResponse(response, (jsonValue) =>
+      CreatedSmtpCaptureCredentialFromJSON(jsonValue)
+    );
+  }
+
+  /**
+   * Returns a one-time password for implicit TLS. Use a different label for each environment. These credentials cannot relay email.
+   * Create a capture-only SMTP login for a virtual inbox
+   */
+  async createSmtpCaptureCredential(
+    requestParameters: CreateSmtpCaptureCredentialRequest,
+    initOverrides?: RequestInit
+  ): Promise<CreatedSmtpCaptureCredential> {
+    const response = await this.createSmtpCaptureCredentialRaw(
       requestParameters,
       initOverrides
     );
@@ -1527,6 +1662,15 @@ export class InboxControllerApi extends runtime.BaseAPI {
       queryParameters['domainId'] = requestParameters.domainId;
     }
 
+    if (requestParameters.sandboxOnly !== undefined) {
+      queryParameters['sandboxOnly'] = requestParameters.sandboxOnly;
+    }
+
+    if (requestParameters.bounceSimulationOnly !== undefined) {
+      queryParameters['bounceSimulationOnly'] =
+        requestParameters.bounceSimulationOnly;
+    }
+
     const headerParameters: runtime.HTTPHeaders = {};
 
     if (this.configuration && this.configuration.apiKey) {
@@ -1691,6 +1835,65 @@ export class InboxControllerApi extends runtime.BaseAPI {
     initOverrides?: RequestInit
   ): Promise<PageScheduledJobs> {
     const response = await this.getAllScheduledJobsRaw(
+      requestParameters,
+      initOverrides
+    );
+    return await response.value();
+  }
+
+  /**
+   * Returns up to 100 observed SMTP rejections, newest first. Accepted messages are available through the inbox emails endpoint.
+   * Recent simulated SMTP rejections for this inbox
+   */
+  async getBounceSimulationEventsRaw(
+    requestParameters: GetBounceSimulationEventsRequest,
+    initOverrides?: RequestInit
+  ): Promise<runtime.ApiResponse<Array<BounceSimulationEvent>>> {
+    if (
+      requestParameters.inboxId === null ||
+      requestParameters.inboxId === undefined
+    ) {
+      throw new runtime.RequiredError(
+        'inboxId',
+        'Required parameter requestParameters.inboxId was null or undefined when calling getBounceSimulationEvents.'
+      );
+    }
+
+    const queryParameters: any = {};
+
+    const headerParameters: runtime.HTTPHeaders = {};
+
+    if (this.configuration && this.configuration.apiKey) {
+      headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+    }
+
+    const response = await this.request(
+      {
+        path: `/inboxes/{inboxId}/bounce-simulation-events`.replace(
+          `{${'inboxId'}}`,
+          encodeURIComponent(String(requestParameters.inboxId))
+        ),
+        method: 'GET',
+        headers: headerParameters,
+        query: queryParameters,
+      },
+      initOverrides
+    );
+
+    return new runtime.JSONApiResponse(response, (jsonValue) =>
+      jsonValue.map(BounceSimulationEventFromJSON)
+    );
+  }
+
+  /**
+   * Returns up to 100 observed SMTP rejections, newest first. Accepted messages are available through the inbox emails endpoint.
+   * Recent simulated SMTP rejections for this inbox
+   */
+  async getBounceSimulationEvents(
+    requestParameters: GetBounceSimulationEventsRequest,
+    initOverrides?: RequestInit
+  ): Promise<Array<BounceSimulationEvent>> {
+    const response = await this.getBounceSimulationEventsRaw(
       requestParameters,
       initOverrides
     );
@@ -3459,6 +3662,69 @@ export class InboxControllerApi extends runtime.BaseAPI {
   }
 
   /**
+   * Creates the default login once and returns it on later visits. Only request replacement after explicitly revoking the login. Named credentials are separate.
+   * Open the capture-only SMTP login for a virtual inbox
+   */
+  async getOrCreateSandboxSmtpAccessRaw(
+    requestParameters: GetOrCreateSandboxSmtpAccessRequest,
+    initOverrides?: RequestInit
+  ): Promise<runtime.ApiResponse<CreatedSmtpCaptureCredential>> {
+    if (
+      requestParameters.inboxId === null ||
+      requestParameters.inboxId === undefined
+    ) {
+      throw new runtime.RequiredError(
+        'inboxId',
+        'Required parameter requestParameters.inboxId was null or undefined when calling getOrCreateSandboxSmtpAccess.'
+      );
+    }
+
+    const queryParameters: any = {};
+
+    if (requestParameters.replaceRevoked !== undefined) {
+      queryParameters['replaceRevoked'] = requestParameters.replaceRevoked;
+    }
+
+    const headerParameters: runtime.HTTPHeaders = {};
+
+    if (this.configuration && this.configuration.apiKey) {
+      headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+    }
+
+    const response = await this.request(
+      {
+        path: `/inboxes/{inboxId}/smtp-capture-credentials/setup`.replace(
+          `{${'inboxId'}}`,
+          encodeURIComponent(String(requestParameters.inboxId))
+        ),
+        method: 'POST',
+        headers: headerParameters,
+        query: queryParameters,
+      },
+      initOverrides
+    );
+
+    return new runtime.JSONApiResponse(response, (jsonValue) =>
+      CreatedSmtpCaptureCredentialFromJSON(jsonValue)
+    );
+  }
+
+  /**
+   * Creates the default login once and returns it on later visits. Only request replacement after explicitly revoking the login. Named credentials are separate.
+   * Open the capture-only SMTP login for a virtual inbox
+   */
+  async getOrCreateSandboxSmtpAccess(
+    requestParameters: GetOrCreateSandboxSmtpAccessRequest,
+    initOverrides?: RequestInit
+  ): Promise<CreatedSmtpCaptureCredential> {
+    const response = await this.getOrCreateSandboxSmtpAccessRaw(
+      requestParameters,
+      initOverrides
+    );
+    return await response.value();
+  }
+
+  /**
    * List organization inboxes in paginated form. These are inboxes created with `allowTeamAccess` flag enabled. Organization inboxes are `readOnly` for non-admin users. The results are available on the `content` property of the returned object. This method allows for page index (zero based), page size (how many results to return), and a sort direction (based on createdAt time).
    * List Organization Inboxes Paginated
    */
@@ -4084,6 +4350,54 @@ export class InboxControllerApi extends runtime.BaseAPI {
   }
 
   /**
+   * List receive-only bounce simulators, newest first
+   */
+  async listBounceSimulationInboxesRaw(
+    requestParameters: ListBounceSimulationInboxesRequest,
+    initOverrides?: RequestInit
+  ): Promise<runtime.ApiResponse<Array<BounceSimulationInbox>>> {
+    const queryParameters: any = {};
+
+    if (requestParameters.page !== undefined) {
+      queryParameters['page'] = requestParameters.page;
+    }
+
+    const headerParameters: runtime.HTTPHeaders = {};
+
+    if (this.configuration && this.configuration.apiKey) {
+      headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+    }
+
+    const response = await this.request(
+      {
+        path: `/inboxes/bounce-simulations`,
+        method: 'GET',
+        headers: headerParameters,
+        query: queryParameters,
+      },
+      initOverrides
+    );
+
+    return new runtime.JSONApiResponse(response, (jsonValue) =>
+      jsonValue.map(BounceSimulationInboxFromJSON)
+    );
+  }
+
+  /**
+   * List receive-only bounce simulators, newest first
+   */
+  async listBounceSimulationInboxes(
+    requestParameters: ListBounceSimulationInboxesRequest,
+    initOverrides?: RequestInit
+  ): Promise<Array<BounceSimulationInbox>> {
+    const response = await this.listBounceSimulationInboxesRaw(
+      requestParameters,
+      initOverrides
+    );
+    return await response.value();
+  }
+
+  /**
    * List all rulesets attached to an inbox
    * List inbox rulesets
    */
@@ -4251,6 +4565,129 @@ export class InboxControllerApi extends runtime.BaseAPI {
       initOverrides
     );
     return await response.value();
+  }
+
+  /**
+   * List active capture logins without passwords
+   */
+  async listSmtpCaptureCredentialsRaw(
+    requestParameters: ListSmtpCaptureCredentialsRequest,
+    initOverrides?: RequestInit
+  ): Promise<runtime.ApiResponse<Array<SmtpCaptureCredential>>> {
+    if (
+      requestParameters.inboxId === null ||
+      requestParameters.inboxId === undefined
+    ) {
+      throw new runtime.RequiredError(
+        'inboxId',
+        'Required parameter requestParameters.inboxId was null or undefined when calling listSmtpCaptureCredentials.'
+      );
+    }
+
+    const queryParameters: any = {};
+
+    const headerParameters: runtime.HTTPHeaders = {};
+
+    if (this.configuration && this.configuration.apiKey) {
+      headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+    }
+
+    const response = await this.request(
+      {
+        path: `/inboxes/{inboxId}/smtp-capture-credentials`.replace(
+          `{${'inboxId'}}`,
+          encodeURIComponent(String(requestParameters.inboxId))
+        ),
+        method: 'GET',
+        headers: headerParameters,
+        query: queryParameters,
+      },
+      initOverrides
+    );
+
+    return new runtime.JSONApiResponse(response, (jsonValue) =>
+      jsonValue.map(SmtpCaptureCredentialFromJSON)
+    );
+  }
+
+  /**
+   * List active capture logins without passwords
+   */
+  async listSmtpCaptureCredentials(
+    requestParameters: ListSmtpCaptureCredentialsRequest,
+    initOverrides?: RequestInit
+  ): Promise<Array<SmtpCaptureCredential>> {
+    const response = await this.listSmtpCaptureCredentialsRaw(
+      requestParameters,
+      initOverrides
+    );
+    return await response.value();
+  }
+
+  /**
+   * Revoke one capture-only login
+   */
+  async revokeSmtpCaptureCredentialRaw(
+    requestParameters: RevokeSmtpCaptureCredentialRequest,
+    initOverrides?: RequestInit
+  ): Promise<runtime.ApiResponse<void>> {
+    if (
+      requestParameters.inboxId === null ||
+      requestParameters.inboxId === undefined
+    ) {
+      throw new runtime.RequiredError(
+        'inboxId',
+        'Required parameter requestParameters.inboxId was null or undefined when calling revokeSmtpCaptureCredential.'
+      );
+    }
+
+    if (
+      requestParameters.credentialId === null ||
+      requestParameters.credentialId === undefined
+    ) {
+      throw new runtime.RequiredError(
+        'credentialId',
+        'Required parameter requestParameters.credentialId was null or undefined when calling revokeSmtpCaptureCredential.'
+      );
+    }
+
+    const queryParameters: any = {};
+
+    const headerParameters: runtime.HTTPHeaders = {};
+
+    if (this.configuration && this.configuration.apiKey) {
+      headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+    }
+
+    const response = await this.request(
+      {
+        path: `/inboxes/{inboxId}/smtp-capture-credentials/{credentialId}`
+          .replace(
+            `{${'inboxId'}}`,
+            encodeURIComponent(String(requestParameters.inboxId))
+          )
+          .replace(
+            `{${'credentialId'}}`,
+            encodeURIComponent(String(requestParameters.credentialId))
+          ),
+        method: 'DELETE',
+        headers: headerParameters,
+        query: queryParameters,
+      },
+      initOverrides
+    );
+
+    return new runtime.VoidApiResponse(response);
+  }
+
+  /**
+   * Revoke one capture-only login
+   */
+  async revokeSmtpCaptureCredential(
+    requestParameters: RevokeSmtpCaptureCredentialRequest,
+    initOverrides?: RequestInit
+  ): Promise<void> {
+    await this.revokeSmtpCaptureCredentialRaw(requestParameters, initOverrides);
   }
 
   /**
@@ -5189,6 +5626,176 @@ export class InboxControllerApi extends runtime.BaseAPI {
     initOverrides?: RequestInit
   ): Promise<void> {
     await this.updateSmtpAccessRaw(requestParameters, initOverrides);
+  }
+
+  /**
+   * Return the newest matching receipt for this inbox. Only virtual outgoing messages, excluding internal sandbox delivery. Both SMTP and API submissions can match. Use a fresh since timestamp and a unique subject per test. Returns HTTP 408 if no message matches.
+   * Wait for a virtual inbox capture
+   */
+  async waitForCapturedEmailRaw(
+    requestParameters: WaitForCapturedEmailRequest,
+    initOverrides?: RequestInit
+  ): Promise<runtime.ApiResponse<SentEmailDto>> {
+    if (
+      requestParameters.inboxId === null ||
+      requestParameters.inboxId === undefined
+    ) {
+      throw new runtime.RequiredError(
+        'inboxId',
+        'Required parameter requestParameters.inboxId was null or undefined when calling waitForCapturedEmail.'
+      );
+    }
+
+    if (
+      requestParameters.since === null ||
+      requestParameters.since === undefined
+    ) {
+      throw new runtime.RequiredError(
+        'since',
+        'Required parameter requestParameters.since was null or undefined when calling waitForCapturedEmail.'
+      );
+    }
+
+    const queryParameters: any = {};
+
+    if (requestParameters.since !== undefined) {
+      queryParameters['since'] = (requestParameters.since as any).toISOString();
+    }
+
+    if (requestParameters.to !== undefined) {
+      queryParameters['to'] = requestParameters.to;
+    }
+
+    if (requestParameters.subjectContains !== undefined) {
+      queryParameters['subjectContains'] = requestParameters.subjectContains;
+    }
+
+    if (requestParameters.timeout !== undefined) {
+      queryParameters['timeout'] = requestParameters.timeout;
+    }
+
+    const headerParameters: runtime.HTTPHeaders = {};
+
+    if (this.configuration && this.configuration.apiKey) {
+      headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+    }
+
+    const response = await this.request(
+      {
+        path: `/inboxes/{inboxId}/sent/wait-for-captured`.replace(
+          `{${'inboxId'}}`,
+          encodeURIComponent(String(requestParameters.inboxId))
+        ),
+        method: 'GET',
+        headers: headerParameters,
+        query: queryParameters,
+      },
+      initOverrides
+    );
+
+    return new runtime.JSONApiResponse(response, (jsonValue) =>
+      SentEmailDtoFromJSON(jsonValue)
+    );
+  }
+
+  /**
+   * Return the newest matching receipt for this inbox. Only virtual outgoing messages, excluding internal sandbox delivery. Both SMTP and API submissions can match. Use a fresh since timestamp and a unique subject per test. Returns HTTP 408 if no message matches.
+   * Wait for a virtual inbox capture
+   */
+  async waitForCapturedEmail(
+    requestParameters: WaitForCapturedEmailRequest,
+    initOverrides?: RequestInit
+  ): Promise<SentEmailDto> {
+    const response = await this.waitForCapturedEmailRaw(
+      requestParameters,
+      initOverrides
+    );
+    return await response.value();
+  }
+
+  /**
+   * Return the newest matching receipt for this inbox. Includes real sends, virtual captures and internal sandbox deliveries. A receipt does not prove delivery. Use a fresh since timestamp and a unique subject per test. Returns HTTP 408 if no message matches.
+   * Wait for a matching sent email
+   */
+  async waitForMatchingSentEmailRaw(
+    requestParameters: WaitForMatchingSentEmailRequest,
+    initOverrides?: RequestInit
+  ): Promise<runtime.ApiResponse<SentEmailDto>> {
+    if (
+      requestParameters.inboxId === null ||
+      requestParameters.inboxId === undefined
+    ) {
+      throw new runtime.RequiredError(
+        'inboxId',
+        'Required parameter requestParameters.inboxId was null or undefined when calling waitForMatchingSentEmail.'
+      );
+    }
+
+    if (
+      requestParameters.since === null ||
+      requestParameters.since === undefined
+    ) {
+      throw new runtime.RequiredError(
+        'since',
+        'Required parameter requestParameters.since was null or undefined when calling waitForMatchingSentEmail.'
+      );
+    }
+
+    const queryParameters: any = {};
+
+    if (requestParameters.since !== undefined) {
+      queryParameters['since'] = (requestParameters.since as any).toISOString();
+    }
+
+    if (requestParameters.to !== undefined) {
+      queryParameters['to'] = requestParameters.to;
+    }
+
+    if (requestParameters.subjectContains !== undefined) {
+      queryParameters['subjectContains'] = requestParameters.subjectContains;
+    }
+
+    if (requestParameters.timeout !== undefined) {
+      queryParameters['timeout'] = requestParameters.timeout;
+    }
+
+    const headerParameters: runtime.HTTPHeaders = {};
+
+    if (this.configuration && this.configuration.apiKey) {
+      headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+    }
+
+    const response = await this.request(
+      {
+        path: `/inboxes/{inboxId}/sent/wait-for-matching`.replace(
+          `{${'inboxId'}}`,
+          encodeURIComponent(String(requestParameters.inboxId))
+        ),
+        method: 'GET',
+        headers: headerParameters,
+        query: queryParameters,
+      },
+      initOverrides
+    );
+
+    return new runtime.JSONApiResponse(response, (jsonValue) =>
+      SentEmailDtoFromJSON(jsonValue)
+    );
+  }
+
+  /**
+   * Return the newest matching receipt for this inbox. Includes real sends, virtual captures and internal sandbox deliveries. A receipt does not prove delivery. Use a fresh since timestamp and a unique subject per test. Returns HTTP 408 if no message matches.
+   * Wait for a matching sent email
+   */
+  async waitForMatchingSentEmail(
+    requestParameters: WaitForMatchingSentEmailRequest,
+    initOverrides?: RequestInit
+  ): Promise<SentEmailDto> {
+    const response = await this.waitForMatchingSentEmailRaw(
+      requestParameters,
+      initOverrides
+    );
+    return await response.value();
   }
 }
 

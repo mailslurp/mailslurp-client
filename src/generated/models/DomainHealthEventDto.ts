@@ -112,8 +112,7 @@ export enum DomainHealthEventDtoAccountRegionEnum {
   US_WEST_2 = 'US_WEST_2',
   EU_WEST_1 = 'EU_WEST_1',
   US_EAST_1 = 'US_EAST_1',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -127,16 +126,14 @@ export enum DomainHealthEventDtoEventTypeEnum {
   SENDING_DISABLED = 'SENDING_DISABLED',
   SENDING_ENABLED = 'SENDING_ENABLED',
   DOMAIN_AUTHENTICATION_ISSUE = 'DOMAIN_AUTHENTICATION_ISSUE',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
 export enum DomainHealthEventDtoStatusEnum {
   OPEN = 'OPEN',
   RESOLVED = 'RESOLVED',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

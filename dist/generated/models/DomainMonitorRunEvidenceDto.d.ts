@@ -84,8 +84,7 @@ export interface DomainMonitorRunEvidenceDto {
 export declare enum DomainMonitorRunEvidenceDtoScoreScopeEnum {
     POSTURE = "CONFIGURATION_POSTURE",
     AND_OBSERVED_MESSAGE = "CONFIGURATION_AND_OBSERVED_MESSAGE"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -94,8 +93,7 @@ export declare enum DomainMonitorRunEvidenceDtoObservedSpfStatusEnum {
     FAIL = "FAIL",
     WARNING = "WARNING",
     NOT_CHECKED = "NOT_CHECKED"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -104,8 +102,7 @@ export declare enum DomainMonitorRunEvidenceDtoObservedDkimStatusEnum {
     FAIL = "FAIL",
     WARNING = "WARNING",
     NOT_CHECKED = "NOT_CHECKED"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

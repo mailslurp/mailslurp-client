@@ -24,19 +24,31 @@ export interface PhoneMessageThreadItemProjection {
    * @type {string}
    * @memberof PhoneMessageThreadItemProjection
    */
-  fromPhoneNumber: string;
-  /**
-   *
-   * @type {string}
-   * @memberof PhoneMessageThreadItemProjection
-   */
   toPhoneNumber: string;
   /**
    *
    * @type {string}
    * @memberof PhoneMessageThreadItemProjection
    */
+  fromPhoneNumber: string;
+  /**
+   *
+   * @type {string}
+   * @memberof PhoneMessageThreadItemProjection
+   */
   body: string;
+  /**
+   *
+   * @type {string}
+   * @memberof PhoneMessageThreadItemProjection
+   */
+  id: string;
+  /**
+   *
+   * @type {string}
+   * @memberof PhoneMessageThreadItemProjection
+   */
+  phoneNumberId: string;
   /**
    *
    * @type {Date}
@@ -48,19 +60,7 @@ export interface PhoneMessageThreadItemProjection {
    * @type {string}
    * @memberof PhoneMessageThreadItemProjection
    */
-  phoneNumberId: string;
-  /**
-   *
-   * @type {string}
-   * @memberof PhoneMessageThreadItemProjection
-   */
   messageDirection: PhoneMessageThreadItemProjectionMessageDirectionEnum;
-  /**
-   *
-   * @type {string}
-   * @memberof PhoneMessageThreadItemProjection
-   */
-  id: string;
 }
 
 /**
@@ -86,13 +86,13 @@ export function PhoneMessageThreadItemProjectionFromJSONTyped(
     return json;
   }
   return {
-    fromPhoneNumber: json['fromPhoneNumber'],
     toPhoneNumber: json['toPhoneNumber'],
+    fromPhoneNumber: json['fromPhoneNumber'],
     body: json['body'],
-    created: new Date(json['created']),
-    phoneNumberId: json['phoneNumberId'],
-    messageDirection: json['messageDirection'],
     id: json['id'],
+    phoneNumberId: json['phoneNumberId'],
+    created: new Date(json['created']),
+    messageDirection: json['messageDirection'],
   };
 }
 
@@ -106,12 +106,12 @@ export function PhoneMessageThreadItemProjectionToJSON(
     return null;
   }
   return {
-    fromPhoneNumber: value.fromPhoneNumber,
     toPhoneNumber: value.toPhoneNumber,
+    fromPhoneNumber: value.fromPhoneNumber,
     body: value.body,
-    created: value.created.toISOString(),
-    phoneNumberId: value.phoneNumberId,
-    messageDirection: value.messageDirection,
     id: value.id,
+    phoneNumberId: value.phoneNumberId,
+    created: value.created.toISOString(),
+    messageDirection: value.messageDirection,
   };
 }

@@ -28,15 +28,15 @@ function AttachmentProjectionFromJSONTyped(json, ignoreDiscriminator) {
         contentLength: !(0, runtime_1.exists)(json, 'contentLength')
             ? undefined
             : json['contentLength'],
+        name: !(0, runtime_1.exists)(json, 'name') ? undefined : json['name'],
+        id: json['id'],
         contentType: !(0, runtime_1.exists)(json, 'contentType') ? undefined : json['contentType'],
+        createdAt: new Date(json['createdAt']),
         userId: json['userId'],
         inboxId: !(0, runtime_1.exists)(json, 'inboxId') ? undefined : json['inboxId'],
         contentId: !(0, runtime_1.exists)(json, 'contentId') ? undefined : json['contentId'],
-        createdAt: new Date(json['createdAt']),
-        updatedAt: new Date(json['updatedAt']),
         attachmentId: json['attachmentId'],
-        name: !(0, runtime_1.exists)(json, 'name') ? undefined : json['name'],
-        id: json['id'],
+        updatedAt: new Date(json['updatedAt']),
     };
 }
 function AttachmentProjectionToJSON(value) {
@@ -48,14 +48,14 @@ function AttachmentProjectionToJSON(value) {
     }
     return {
         contentLength: value.contentLength,
+        name: value.name,
+        id: value.id,
         contentType: value.contentType,
+        createdAt: value.createdAt.toISOString(),
         userId: value.userId,
         inboxId: value.inboxId,
         contentId: value.contentId,
-        createdAt: value.createdAt.toISOString(),
-        updatedAt: value.updatedAt.toISOString(),
         attachmentId: value.attachmentId,
-        name: value.name,
-        id: value.id,
+        updatedAt: value.updatedAt.toISOString(),
     };
 }

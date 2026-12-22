@@ -24,6 +24,24 @@ export interface AliasProjection {
    * @type {string}
    * @memberof AliasProjection
    */
+  name?: string | null;
+  /**
+   *
+   * @type {string}
+   * @memberof AliasProjection
+   */
+  id: string;
+  /**
+   *
+   * @type {Date}
+   * @memberof AliasProjection
+   */
+  createdAt: Date;
+  /**
+   *
+   * @type {string}
+   * @memberof AliasProjection
+   */
   userId: string;
   /**
    *
@@ -33,10 +51,10 @@ export interface AliasProjection {
   inboxId: string;
   /**
    *
-   * @type {Date}
+   * @type {string}
    * @memberof AliasProjection
    */
-  createdAt: Date;
+  emailAddress: string;
   /**
    *
    * @type {Date}
@@ -45,28 +63,10 @@ export interface AliasProjection {
   updatedAt: Date;
   /**
    *
-   * @type {string}
-   * @memberof AliasProjection
-   */
-  emailAddress: string;
-  /**
-   *
    * @type {boolean}
    * @memberof AliasProjection
    */
   useThreads?: boolean | null;
-  /**
-   *
-   * @type {string}
-   * @memberof AliasProjection
-   */
-  name?: string | null;
-  /**
-   *
-   * @type {string}
-   * @memberof AliasProjection
-   */
-  id: string;
 }
 
 export function AliasProjectionFromJSON(json: any): AliasProjection {
@@ -81,14 +81,14 @@ export function AliasProjectionFromJSONTyped(
     return json;
   }
   return {
-    userId: json['userId'],
-    inboxId: json['inboxId'],
-    createdAt: new Date(json['createdAt']),
-    updatedAt: new Date(json['updatedAt']),
-    emailAddress: json['emailAddress'],
-    useThreads: !exists(json, 'useThreads') ? undefined : json['useThreads'],
     name: !exists(json, 'name') ? undefined : json['name'],
     id: json['id'],
+    createdAt: new Date(json['createdAt']),
+    userId: json['userId'],
+    inboxId: json['inboxId'],
+    emailAddress: json['emailAddress'],
+    updatedAt: new Date(json['updatedAt']),
+    useThreads: !exists(json, 'useThreads') ? undefined : json['useThreads'],
   };
 }
 
@@ -100,13 +100,13 @@ export function AliasProjectionToJSON(value?: AliasProjection | null): any {
     return null;
   }
   return {
-    userId: value.userId,
-    inboxId: value.inboxId,
-    createdAt: value.createdAt.toISOString(),
-    updatedAt: value.updatedAt.toISOString(),
-    emailAddress: value.emailAddress,
-    useThreads: value.useThreads,
     name: value.name,
     id: value.id,
+    createdAt: value.createdAt.toISOString(),
+    userId: value.userId,
+    inboxId: value.inboxId,
+    emailAddress: value.emailAddress,
+    updatedAt: value.updatedAt.toISOString(),
+    useThreads: value.useThreads,
   };
 }

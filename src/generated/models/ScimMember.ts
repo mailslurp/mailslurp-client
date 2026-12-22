@@ -30,7 +30,7 @@ export interface ScimMember {
    * @type {string}
    * @memberof ScimMember
    */
-  $ref?: string;
+  $ref?: string | null;
   /**
    *
    * @type {string}

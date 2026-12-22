@@ -69,8 +69,7 @@ export enum DeliverabilityFailurePhoneDimensionHotspotDtoPhoneCountryEnum {
   IL = 'IL',
   FI = 'FI',
   SE = 'SE',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

@@ -97,8 +97,8 @@ export function TrackingPixelDtoFromJSONTyped(
     seenAt: !exists(json, 'seenAt')
       ? undefined
       : json['seenAt'] === null
-      ? null
-      : new Date(json['seenAt']),
+        ? null
+        : new Date(json['seenAt']),
     createdAt: new Date(json['createdAt']),
   };
 }
@@ -122,8 +122,8 @@ export function TrackingPixelDtoToJSON(value?: TrackingPixelDto | null): any {
       value.seenAt === undefined
         ? undefined
         : value.seenAt === null
-        ? null
-        : value.seenAt.toISOString(),
+          ? null
+          : value.seenAt.toISOString(),
     createdAt: value.createdAt.toISOString(),
   };
 }

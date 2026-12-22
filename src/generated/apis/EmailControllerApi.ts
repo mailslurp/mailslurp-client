@@ -2307,7 +2307,7 @@ export class EmailControllerApi extends runtime.BaseAPI {
   }
 
   /**
-   * Parses HTML content and extracts link URLs (`href`). For non-HTML emails this endpoint returns a validation error.
+   * Parses HTML content and extracts link URLs (`href`), each listed once in the order it first appears. For non-HTML emails this endpoint returns a validation error.
    * Extract links from an email HTML body
    */
   async getEmailLinksRaw(
@@ -2355,7 +2355,7 @@ export class EmailControllerApi extends runtime.BaseAPI {
   }
 
   /**
-   * Parses HTML content and extracts link URLs (`href`). For non-HTML emails this endpoint returns a validation error.
+   * Parses HTML content and extracts link URLs (`href`), each listed once in the order it first appears. For non-HTML emails this endpoint returns a validation error.
    * Extract links from an email HTML body
    */
   async getEmailLinks(
@@ -2760,7 +2760,7 @@ export class EmailControllerApi extends runtime.BaseAPI {
   }
 
   /**
-   * Converts email body content to line-based plain text with optional HTML entity decoding and custom line separator.
+   * Converts email body content to line-based plain text with optional HTML entity decoding and custom line separator. Text from adjacent HTML blocks with no whitespace between them starts a new line.
    * Extract normalized text lines from email body
    */
   async getEmailTextLinesRaw(
@@ -2813,7 +2813,7 @@ export class EmailControllerApi extends runtime.BaseAPI {
   }
 
   /**
-   * Converts email body content to line-based plain text with optional HTML entity decoding and custom line separator.
+   * Converts email body content to line-based plain text with optional HTML entity decoding and custom line separator. Text from adjacent HTML blocks with no whitespace between them starts a new line.
    * Extract normalized text lines from email body
    */
   async getEmailTextLines(

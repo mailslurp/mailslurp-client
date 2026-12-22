@@ -51,7 +51,7 @@ export interface SendEmailOptions {
    */
   from?: string | null;
   /**
-   * Optional from name if not passed with address. If you set `useInboxName` to `true` the from field will include the inbox name as a display name
+   * Optional sender display name, for example `Harbor & Pine Outfitters`. Overrides the inbox name when set. If you set `useInboxName` to `true` the from field will include the inbox name as a display name
    * @type {string}
    * @memberof SendEmailOptions
    */
@@ -171,7 +171,7 @@ export interface SendEmailOptions {
    */
   isXAmpHtml?: boolean | null;
   /**
-   * Email body content parts for multipart mime message. Will override body.
+   * Email body alternatives for a multipart MIME message, in the supplied order. A non-empty list overrides body and template; each part's contentType determines its format independently of isHTML. Template variables apply to each part. Null or an empty list uses the normal body/template behavior. Tracking pixels are added only to text/html alternatives.
    * @type {Array<SendEmailBodyPart>}
    * @memberof SendEmailOptions
    */
@@ -182,6 +182,12 @@ export interface SendEmailOptions {
    * @memberof SendEmailOptions
    */
   inboxId?: string | null;
+  /**
+   *
+   * @type {boolean}
+   * @memberof SendEmailOptions
+   */
+  hTML?: boolean;
 }
 
 /**
@@ -190,8 +196,7 @@ export interface SendEmailOptions {
  */
 export enum SendEmailOptionsSendStrategyEnum {
   SINGLE_MESSAGE = 'SINGLE_MESSAGE',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -256,9 +261,10 @@ export function SendEmailOptionsFromJSONTyped(
     bodyParts: !exists(json, 'bodyParts')
       ? undefined
       : json['bodyParts'] === null
-      ? null
-      : (json['bodyParts'] as Array<any>).map(SendEmailBodyPartFromJSON),
+        ? null
+        : (json['bodyParts'] as Array<any>).map(SendEmailBodyPartFromJSON),
     inboxId: !exists(json, 'inboxId') ? undefined : json['inboxId'],
+    hTML: !exists(json, 'HTML') ? undefined : json['HTML'],
   };
 }
 
@@ -298,8 +304,9 @@ export function SendEmailOptionsToJSON(value?: SendEmailOptions | null): any {
       value.bodyParts === undefined
         ? undefined
         : value.bodyParts === null
-        ? null
-        : (value.bodyParts as Array<any>).map(SendEmailBodyPartToJSON),
+          ? null
+          : (value.bodyParts as Array<any>).map(SendEmailBodyPartToJSON),
     inboxId: value.inboxId,
+    HTML: value.hTML,
   };
 }

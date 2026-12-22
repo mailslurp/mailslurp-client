@@ -28,8 +28,7 @@ var CreateDevicePreviewFeedbackOptionsSourceEnum;
     CreateDevicePreviewFeedbackOptionsSourceEnum["LAB_USER"] = "LAB_USER";
     CreateDevicePreviewFeedbackOptionsSourceEnum["END_USER"] = "END_USER";
     CreateDevicePreviewFeedbackOptionsSourceEnum["SYSTEM"] = "SYSTEM";
-})(CreateDevicePreviewFeedbackOptionsSourceEnum || (exports.CreateDevicePreviewFeedbackOptionsSourceEnum = CreateDevicePreviewFeedbackOptionsSourceEnum = {}));
-/**
+})(CreateDevicePreviewFeedbackOptionsSourceEnum || (exports.CreateDevicePreviewFeedbackOptionsSourceEnum = CreateDevicePreviewFeedbackOptionsSourceEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -42,8 +41,7 @@ var CreateDevicePreviewFeedbackOptionsCategoryEnum;
     CreateDevicePreviewFeedbackOptionsCategoryEnum["BUG_REPORT"] = "BUG_REPORT";
     CreateDevicePreviewFeedbackOptionsCategoryEnum["FEATURE_REQUEST"] = "FEATURE_REQUEST";
     CreateDevicePreviewFeedbackOptionsCategoryEnum["NOTE"] = "NOTE";
-})(CreateDevicePreviewFeedbackOptionsCategoryEnum || (exports.CreateDevicePreviewFeedbackOptionsCategoryEnum = CreateDevicePreviewFeedbackOptionsCategoryEnum = {}));
-/**
+})(CreateDevicePreviewFeedbackOptionsCategoryEnum || (exports.CreateDevicePreviewFeedbackOptionsCategoryEnum = CreateDevicePreviewFeedbackOptionsCategoryEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -53,8 +51,7 @@ var CreateDevicePreviewFeedbackOptionsStatusEnum;
     CreateDevicePreviewFeedbackOptionsStatusEnum["ACKNOWLEDGED"] = "ACKNOWLEDGED";
     CreateDevicePreviewFeedbackOptionsStatusEnum["RESOLVED"] = "RESOLVED";
     CreateDevicePreviewFeedbackOptionsStatusEnum["DISMISSED"] = "DISMISSED";
-})(CreateDevicePreviewFeedbackOptionsStatusEnum || (exports.CreateDevicePreviewFeedbackOptionsStatusEnum = CreateDevicePreviewFeedbackOptionsStatusEnum = {}));
-/**
+})(CreateDevicePreviewFeedbackOptionsStatusEnum || (exports.CreateDevicePreviewFeedbackOptionsStatusEnum = CreateDevicePreviewFeedbackOptionsStatusEnum = {})); /**
  * @export
  * @enum {string}
  */

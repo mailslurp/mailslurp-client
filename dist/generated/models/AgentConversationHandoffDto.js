@@ -28,8 +28,7 @@ var AgentConversationHandoffDtoPriorityEnum;
     AgentConversationHandoffDtoPriorityEnum["NORMAL"] = "NORMAL";
     AgentConversationHandoffDtoPriorityEnum["HIGH"] = "HIGH";
     AgentConversationHandoffDtoPriorityEnum["URGENT"] = "URGENT";
-})(AgentConversationHandoffDtoPriorityEnum || (exports.AgentConversationHandoffDtoPriorityEnum = AgentConversationHandoffDtoPriorityEnum = {}));
-/**
+})(AgentConversationHandoffDtoPriorityEnum || (exports.AgentConversationHandoffDtoPriorityEnum = AgentConversationHandoffDtoPriorityEnum = {})); /**
  * @export
  * @enum {string}
  */

@@ -204,6 +204,7 @@ export enum PublicSpamTestRunDtoErrorCodeEnum {
   W_401_MULTIPLE_ACCOUNTS = 'W_401_MULTIPLE_ACCOUNTS',
   W_402_ACCOUNT_PAYMENT_OVERDUE = 'W_402_ACCOUNT_PAYMENT_OVERDUE',
   W_403_FORBIDDEN = 'W_403_FORBIDDEN',
+  W_403_ORGANIZATION_PLAN_RESTRICTED = 'W_403_ORGANIZATION_PLAN_RESTRICTED',
   W_403_FORBIDDEN_PHONE_NUMBER = 'W_403_FORBIDDEN_PHONE_NUMBER',
   W_403_PHONE_VERIFICATION_GEO_BLOCKED = 'W_403_PHONE_VERIFICATION_GEO_BLOCKED',
   W_403_SAML_IP_ADDRESS_NOT_ALLOWED = 'W_403_SAML_IP_ADDRESS_NOT_ALLOWED',
@@ -212,6 +213,7 @@ export enum PublicSpamTestRunDtoErrorCodeEnum {
   W_409_CONFLICT = 'W_409_CONFLICT',
   W_409_ORGANIZATION_EMAIL_LOGIN_DISABLED = 'W_409_ORGANIZATION_EMAIL_LOGIN_DISABLED',
   W_409_PERSONAL_ACCOUNT_RESTRICTED_BY_ORGANIZATION = 'W_409_PERSONAL_ACCOUNT_RESTRICTED_BY_ORGANIZATION',
+  W_409_ACCOUNT_DELETION_NOTICE = 'W_409_ACCOUNT_DELETION_NOTICE',
   W_409_LINK_ACCESS_BLOCKED = 'W_409_LINK_ACCESS_BLOCKED',
   W_409_SUBSCRIPTION_TRIAL_NOT_AVAILABLE = 'W_409_SUBSCRIPTION_TRIAL_NOT_AVAILABLE',
   W_409_SUBSCRIPTION_TRIAL_ACCOUNT_INELIGIBLE = 'W_409_SUBSCRIPTION_TRIAL_ACCOUNT_INELIGIBLE',
@@ -242,6 +244,10 @@ export enum PublicSpamTestRunDtoErrorCodeEnum {
   W_429_PHONE_NUMBER_LIMIT_REACHED = 'W_429_PHONE_NUMBER_LIMIT_REACHED',
   W_429_AGENT_CONNECTION_LIMIT_REACHED = 'W_429_AGENT_CONNECTION_LIMIT_REACHED',
   W_429_SUBSCRIPTION_LIMIT_REACHED = 'W_429_SUBSCRIPTION_LIMIT_REACHED',
+  W_426_TRACKING_FREE_LIMIT_REACHED = 'W_426_TRACKING_FREE_LIMIT_REACHED',
+  W_426_TRACKING_ALLOWANCE_REACHED = 'W_426_TRACKING_ALLOWANCE_REACHED',
+  W_426_TRACKING_SPEND_CAP_REACHED = 'W_426_TRACKING_SPEND_CAP_REACHED',
+  W_426_TRACKING_BATCH_TOO_LARGE_FOR_REMAINING = 'W_426_TRACKING_BATCH_TOO_LARGE_FOR_REMAINING',
   W_429_SUBSCRIPTION_LIMIT_REACHED_FEATURE_BULK_CREATE = 'W_429_SUBSCRIPTION_LIMIT_REACHED_FEATURE_BULK_CREATE',
   W_429_SUBSCRIPTION_LIMIT_REACHED_FEATURE_BULK_SEND = 'W_429_SUBSCRIPTION_LIMIT_REACHED_FEATURE_BULK_SEND',
   W_429_SUBSCRIPTION_LIMIT_REACHED_FEATURE_BULK_DELETE = 'W_429_SUBSCRIPTION_LIMIT_REACHED_FEATURE_BULK_DELETE',
@@ -359,38 +365,38 @@ export function PublicSpamTestRunDtoFromJSONTyped(
     submittedAt: !exists(json, 'submittedAt')
       ? undefined
       : json['submittedAt'] === null
-      ? null
-      : new Date(json['submittedAt']),
+        ? null
+        : new Date(json['submittedAt']),
     startedAt: !exists(json, 'startedAt')
       ? undefined
       : json['startedAt'] === null
-      ? null
-      : new Date(json['startedAt']),
+        ? null
+        : new Date(json['startedAt']),
     firstMatchAt: !exists(json, 'firstMatchAt')
       ? undefined
       : json['firstMatchAt'] === null
-      ? null
-      : new Date(json['firstMatchAt']),
+        ? null
+        : new Date(json['firstMatchAt']),
     completedAt: !exists(json, 'completedAt')
       ? undefined
       : json['completedAt'] === null
-      ? null
-      : new Date(json['completedAt']),
+        ? null
+        : new Date(json['completedAt']),
     expiresAt: !exists(json, 'expiresAt')
       ? undefined
       : json['expiresAt'] === null
-      ? null
-      : new Date(json['expiresAt']),
+        ? null
+        : new Date(json['expiresAt']),
     lastEventAt: !exists(json, 'lastEventAt')
       ? undefined
       : json['lastEventAt'] === null
-      ? null
-      : new Date(json['lastEventAt']),
+        ? null
+        : new Date(json['lastEventAt']),
     lastSyncedAt: !exists(json, 'lastSyncedAt')
       ? undefined
       : json['lastSyncedAt'] === null
-      ? null
-      : new Date(json['lastSyncedAt']),
+        ? null
+        : new Date(json['lastSyncedAt']),
     freeLimitReached: json['freeLimitReached'],
     errorCode: !exists(json, 'errorCode') ? undefined : json['errorCode'],
     createdAt: new Date(json['createdAt']),
@@ -428,44 +434,44 @@ export function PublicSpamTestRunDtoToJSON(
       value.submittedAt === undefined
         ? undefined
         : value.submittedAt === null
-        ? null
-        : value.submittedAt.toISOString(),
+          ? null
+          : value.submittedAt.toISOString(),
     startedAt:
       value.startedAt === undefined
         ? undefined
         : value.startedAt === null
-        ? null
-        : value.startedAt.toISOString(),
+          ? null
+          : value.startedAt.toISOString(),
     firstMatchAt:
       value.firstMatchAt === undefined
         ? undefined
         : value.firstMatchAt === null
-        ? null
-        : value.firstMatchAt.toISOString(),
+          ? null
+          : value.firstMatchAt.toISOString(),
     completedAt:
       value.completedAt === undefined
         ? undefined
         : value.completedAt === null
-        ? null
-        : value.completedAt.toISOString(),
+          ? null
+          : value.completedAt.toISOString(),
     expiresAt:
       value.expiresAt === undefined
         ? undefined
         : value.expiresAt === null
-        ? null
-        : value.expiresAt.toISOString(),
+          ? null
+          : value.expiresAt.toISOString(),
     lastEventAt:
       value.lastEventAt === undefined
         ? undefined
         : value.lastEventAt === null
-        ? null
-        : value.lastEventAt.toISOString(),
+          ? null
+          : value.lastEventAt.toISOString(),
     lastSyncedAt:
       value.lastSyncedAt === undefined
         ? undefined
         : value.lastSyncedAt === null
-        ? null
-        : value.lastSyncedAt.toISOString(),
+          ? null
+          : value.lastSyncedAt.toISOString(),
     freeLimitReached: value.freeLimitReached,
     errorCode: value.errorCode,
     createdAt: value.createdAt.toISOString(),

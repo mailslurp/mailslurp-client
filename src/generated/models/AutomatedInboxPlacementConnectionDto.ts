@@ -110,16 +110,14 @@ export enum AutomatedInboxPlacementConnectionDtoProviderEnum {
   RESEND = 'RESEND',
   MAILGUN = 'MAILGUN',
   POSTMARK = 'POSTMARK',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
 export enum AutomatedInboxPlacementConnectionDtoSmtpSecurityEnum {
   START_TLS = 'START_TLS',
   TLS = 'TLS',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -160,8 +158,8 @@ export function AutomatedInboxPlacementConnectionDtoFromJSONTyped(
     lastVerifiedAt: !exists(json, 'lastVerifiedAt')
       ? undefined
       : json['lastVerifiedAt'] === null
-      ? null
-      : new Date(json['lastVerifiedAt']),
+        ? null
+        : new Date(json['lastVerifiedAt']),
     lastErrorCode: !exists(json, 'lastErrorCode')
       ? undefined
       : json['lastErrorCode'],
@@ -193,8 +191,8 @@ export function AutomatedInboxPlacementConnectionDtoToJSON(
       value.lastVerifiedAt === undefined
         ? undefined
         : value.lastVerifiedAt === null
-        ? null
-        : value.lastVerifiedAt.toISOString(),
+          ? null
+          : value.lastVerifiedAt.toISOString(),
     lastErrorCode: value.lastErrorCode,
     createdAt: value.createdAt.toISOString(),
     updatedAt: value.updatedAt.toISOString(),

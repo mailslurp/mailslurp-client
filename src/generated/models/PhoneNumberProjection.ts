@@ -21,10 +21,34 @@ import { exists, mapValues } from '../runtime';
 export interface PhoneNumberProjection {
   /**
    *
+   * @type {string}
+   * @memberof PhoneNumberProjection
+   */
+  name?: string | null;
+  /**
+   *
+   * @type {string}
+   * @memberof PhoneNumberProjection
+   */
+  id: string;
+  /**
+   *
    * @type {Array<string>}
    * @memberof PhoneNumberProjection
    */
   tags?: Array<string> | null;
+  /**
+   *
+   * @type {string}
+   * @memberof PhoneNumberProjection
+   */
+  phoneCountry: PhoneNumberProjectionPhoneCountryEnum;
+  /**
+   *
+   * @type {Date}
+   * @memberof PhoneNumberProjection
+   */
+  createdAt: Date;
   /**
    *
    * @type {string}
@@ -36,19 +60,7 @@ export interface PhoneNumberProjection {
    * @type {string}
    * @memberof PhoneNumberProjection
    */
-  phoneCountry: PhoneNumberProjectionPhoneCountryEnum;
-  /**
-   *
-   * @type {string}
-   * @memberof PhoneNumberProjection
-   */
   phoneNumber: string;
-  /**
-   *
-   * @type {Date}
-   * @memberof PhoneNumberProjection
-   */
-  createdAt: Date;
   /**
    *
    * @type {string}
@@ -79,18 +91,6 @@ export interface PhoneNumberProjection {
    * @memberof PhoneNumberProjection
    */
   mobileNetworkCode?: string | null;
-  /**
-   *
-   * @type {string}
-   * @memberof PhoneNumberProjection
-   */
-  name?: string | null;
-  /**
-   *
-   * @type {string}
-   * @memberof PhoneNumberProjection
-   */
-  id: string;
 }
 
 /**
@@ -127,11 +127,13 @@ export function PhoneNumberProjectionFromJSONTyped(
     return json;
   }
   return {
+    name: !exists(json, 'name') ? undefined : json['name'],
+    id: json['id'],
     tags: !exists(json, 'tags') ? undefined : json['tags'],
-    userId: json['userId'],
     phoneCountry: json['phoneCountry'],
-    phoneNumber: json['phoneNumber'],
     createdAt: new Date(json['createdAt']),
+    userId: json['userId'],
+    phoneNumber: json['phoneNumber'],
     providerLabel: !exists(json, 'providerLabel')
       ? undefined
       : json['providerLabel'],
@@ -143,8 +145,6 @@ export function PhoneNumberProjectionFromJSONTyped(
     mobileNetworkCode: !exists(json, 'mobileNetworkCode')
       ? undefined
       : json['mobileNetworkCode'],
-    name: !exists(json, 'name') ? undefined : json['name'],
-    id: json['id'],
   };
 }
 
@@ -158,17 +158,17 @@ export function PhoneNumberProjectionToJSON(
     return null;
   }
   return {
+    name: value.name,
+    id: value.id,
     tags: value.tags,
-    userId: value.userId,
     phoneCountry: value.phoneCountry,
-    phoneNumber: value.phoneNumber,
     createdAt: value.createdAt.toISOString(),
+    userId: value.userId,
+    phoneNumber: value.phoneNumber,
     providerLabel: value.providerLabel,
     lineType: value.lineType,
     carrierName: value.carrierName,
     mobileCountryCode: value.mobileCountryCode,
     mobileNetworkCode: value.mobileNetworkCode,
-    name: value.name,
-    id: value.id,
   };
 }

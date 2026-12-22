@@ -87,6 +87,12 @@ export interface DevicePreviewNativeTargetDto {
      * @memberof DevicePreviewNativeTargetDto
      */
     timeoutSeconds: number;
+    /**
+     * Captures this target supports, for example message_open and inbox_list.
+     * @type {Array<string>}
+     * @memberof DevicePreviewNativeTargetDto
+     */
+    supportedCaptures?: Array<string> | null;
 }
 /**
  * @export

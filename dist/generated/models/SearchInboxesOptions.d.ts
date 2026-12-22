@@ -89,16 +89,14 @@ export interface SearchInboxesOptions {
 export declare enum SearchInboxesOptionsSortDirectionEnum {
     ASC = "ASC",
     DESC = "DESC"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
 export declare enum SearchInboxesOptionsInboxTypeEnum {
     HTTP_INBOX = "HTTP_INBOX",
     SMTP_INBOX = "SMTP_INBOX"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

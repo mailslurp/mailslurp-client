@@ -153,8 +153,7 @@ export interface DeliverabilitySimulationJobDto {
 export enum DeliverabilitySimulationJobDtoScopeEnum {
   INBOX = 'INBOX',
   PHONE = 'PHONE',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -189,13 +188,13 @@ export function DeliverabilitySimulationJobDtoFromJSONTyped(
     startedAt: !exists(json, 'startedAt')
       ? undefined
       : json['startedAt'] === null
-      ? null
-      : new Date(json['startedAt']),
+        ? null
+        : new Date(json['startedAt']),
     completedAt: !exists(json, 'completedAt')
       ? undefined
       : json['completedAt'] === null
-      ? null
-      : new Date(json['completedAt']),
+        ? null
+        : new Date(json['completedAt']),
     totalTargets: json['totalTargets'],
     totalPlannedSends: json['totalPlannedSends'],
     nextSendIndex: json['nextSendIndex'],
@@ -238,14 +237,14 @@ export function DeliverabilitySimulationJobDtoToJSON(
       value.startedAt === undefined
         ? undefined
         : value.startedAt === null
-        ? null
-        : value.startedAt.toISOString(),
+          ? null
+          : value.startedAt.toISOString(),
     completedAt:
       value.completedAt === undefined
         ? undefined
         : value.completedAt === null
-        ? null
-        : value.completedAt.toISOString(),
+          ? null
+          : value.completedAt.toISOString(),
     totalTargets: value.totalTargets,
     totalPlannedSends: value.totalPlannedSends,
     nextSendIndex: value.nextSendIndex,

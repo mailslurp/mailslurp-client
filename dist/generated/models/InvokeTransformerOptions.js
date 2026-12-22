@@ -28,8 +28,7 @@ var InvokeTransformerOptionsEntityTypeEnum;
     InvokeTransformerOptionsEntityTypeEnum["EMAIL"] = "EMAIL";
     InvokeTransformerOptionsEntityTypeEnum["SMS"] = "SMS";
     InvokeTransformerOptionsEntityTypeEnum["ATTACHMENT"] = "ATTACHMENT";
-})(InvokeTransformerOptionsEntityTypeEnum || (exports.InvokeTransformerOptionsEntityTypeEnum = InvokeTransformerOptionsEntityTypeEnum = {}));
-/**
+})(InvokeTransformerOptionsEntityTypeEnum || (exports.InvokeTransformerOptionsEntityTypeEnum = InvokeTransformerOptionsEntityTypeEnum = {})); /**
  * @export
  * @enum {string}
  */

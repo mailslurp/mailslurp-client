@@ -47,6 +47,9 @@ function DevicePreviewNativeTargetDtoFromJSONTyped(json, ignoreDiscriminator) {
         creditCost: json['creditCost'],
         tier: json['tier'],
         timeoutSeconds: json['timeoutSeconds'],
+        supportedCaptures: !(0, runtime_1.exists)(json, 'supportedCaptures')
+            ? undefined
+            : json['supportedCaptures'],
     };
 }
 function DevicePreviewNativeTargetDtoToJSON(value) {
@@ -69,5 +72,6 @@ function DevicePreviewNativeTargetDtoToJSON(value) {
         creditCost: value.creditCost,
         tier: value.tier,
         timeoutSeconds: value.timeoutSeconds,
+        supportedCaptures: value.supportedCaptures,
     };
 }

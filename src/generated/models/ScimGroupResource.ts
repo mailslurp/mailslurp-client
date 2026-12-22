@@ -87,8 +87,8 @@ export function ScimGroupResourceFromJSONTyped(
     members: !exists(json, 'members')
       ? undefined
       : json['members'] === null
-      ? null
-      : (json['members'] as Array<any>).map(ScimMemberFromJSON),
+        ? null
+        : (json['members'] as Array<any>).map(ScimMemberFromJSON),
     meta: !exists(json, 'meta') ? undefined : ScimMetaFromJSON(json['meta']),
   };
 }
@@ -109,8 +109,8 @@ export function ScimGroupResourceToJSON(value?: ScimGroupResource | null): any {
       value.members === undefined
         ? undefined
         : value.members === null
-        ? null
-        : (value.members as Array<any>).map(ScimMemberToJSON),
+          ? null
+          : (value.members as Array<any>).map(ScimMemberToJSON),
     meta: ScimMetaToJSON(value.meta),
   };
 }

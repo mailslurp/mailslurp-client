@@ -30,6 +30,9 @@ function DevicePreviewNativeTargetAvailabilityListDtoFromJSONTyped(json, ignoreD
         heartbeatOfflineAfterSeconds: json['heartbeatOfflineAfterSeconds'],
         targets: json['targets'].map(_1.DevicePreviewNativeTargetAvailabilityDtoFromJSON),
         error: !(0, runtime_1.exists)(json, 'error') ? undefined : json['error'],
+        inboxListCreditCost: !(0, runtime_1.exists)(json, 'inboxListCreditCost')
+            ? undefined
+            : json['inboxListCreditCost'],
     };
 }
 function DevicePreviewNativeTargetAvailabilityListDtoToJSON(value) {
@@ -44,5 +47,6 @@ function DevicePreviewNativeTargetAvailabilityListDtoToJSON(value) {
         heartbeatOfflineAfterSeconds: value.heartbeatOfflineAfterSeconds,
         targets: value.targets.map(_1.DevicePreviewNativeTargetAvailabilityDtoToJSON),
         error: value.error,
+        inboxListCreditCost: value.inboxListCreditCost,
     };
 }

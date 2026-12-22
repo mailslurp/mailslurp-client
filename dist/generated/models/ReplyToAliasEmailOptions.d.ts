@@ -78,7 +78,7 @@ export interface ReplyToAliasEmailOptions {
      * @type {boolean}
      * @memberof ReplyToAliasEmailOptions
      */
-    html?: boolean;
+    hTML?: boolean;
 }
 /**
  * @export

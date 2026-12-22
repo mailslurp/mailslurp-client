@@ -106,8 +106,7 @@ export interface DeliverabilityAnalyticsRunDto {
 export enum DeliverabilityAnalyticsRunDtoScopeEnum {
   INBOX = 'INBOX',
   PHONE = 'PHONE',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -119,8 +118,7 @@ export enum DeliverabilityAnalyticsRunDtoStatusEnum {
   STOPPED = 'STOPPED',
   COMPLETE = 'COMPLETE',
   FAILED = 'FAILED',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -153,8 +151,8 @@ export function DeliverabilityAnalyticsRunDtoFromJSONTyped(
     completedAt: !exists(json, 'completedAt')
       ? undefined
       : json['completedAt'] === null
-      ? null
-      : new Date(json['completedAt']),
+        ? null
+        : new Date(json['completedAt']),
     totalEntities: json['totalEntities'],
     matchedEntities: json['matchedEntities'],
     unmatchedEntities: json['unmatchedEntities'],
@@ -186,8 +184,8 @@ export function DeliverabilityAnalyticsRunDtoToJSON(
       value.completedAt === undefined
         ? undefined
         : value.completedAt === null
-        ? null
-        : value.completedAt.toISOString(),
+          ? null
+          : value.completedAt.toISOString(),
     totalEntities: value.totalEntities,
     matchedEntities: value.matchedEntities,
     unmatchedEntities: value.unmatchedEntities,

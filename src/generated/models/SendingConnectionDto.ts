@@ -140,8 +140,7 @@ export enum SendingConnectionDtoProviderEnum {
   RESEND = 'RESEND',
   MAILGUN = 'MAILGUN',
   POSTMARK = 'POSTMARK',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -173,8 +172,7 @@ export enum SendingConnectionDtoProviderPresetEnum {
   MAILERSEND = 'MAILERSEND',
   MANDRILL = 'MANDRILL',
   ELASTIC_EMAIL = 'ELASTIC_EMAIL',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -183,24 +181,21 @@ export enum SendingConnectionDtoCapabilitiesEnum {
   VERIFY_CONNECTION = 'VERIFY_CONNECTION',
   ROTATE_CREDENTIALS = 'ROTATE_CREDENTIALS',
   DELIVERY_PROBE = 'DELIVERY_PROBE',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
 export enum SendingConnectionDtoSmtpSecurityEnum {
   START_TLS = 'START_TLS',
   TLS = 'TLS',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
 export enum SendingConnectionDtoApiRegionEnum {
   US = 'US',
   EU = 'EU',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -246,8 +241,8 @@ export function SendingConnectionDtoFromJSONTyped(
     lastVerifiedAt: !exists(json, 'lastVerifiedAt')
       ? undefined
       : json['lastVerifiedAt'] === null
-      ? null
-      : new Date(json['lastVerifiedAt']),
+        ? null
+        : new Date(json['lastVerifiedAt']),
     lastErrorCode: !exists(json, 'lastErrorCode')
       ? undefined
       : json['lastErrorCode'],
@@ -284,8 +279,8 @@ export function SendingConnectionDtoToJSON(
       value.lastVerifiedAt === undefined
         ? undefined
         : value.lastVerifiedAt === null
-        ? null
-        : value.lastVerifiedAt.toISOString(),
+          ? null
+          : value.lastVerifiedAt.toISOString(),
     lastErrorCode: value.lastErrorCode,
     createdAt: value.createdAt.toISOString(),
     updatedAt: value.updatedAt.toISOString(),

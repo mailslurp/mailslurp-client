@@ -25,12 +25,12 @@ function SmsProjectionFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         body: json['body'],
-        userId: json['userId'],
-        read: json['read'],
-        phoneNumber: json['phoneNumber'],
-        createdAt: new Date(json['createdAt']),
-        fromNumber: json['fromNumber'],
         id: json['id'],
+        read: json['read'],
+        createdAt: new Date(json['createdAt']),
+        userId: json['userId'],
+        phoneNumber: json['phoneNumber'],
+        fromNumber: json['fromNumber'],
     };
 }
 function SmsProjectionToJSON(value) {
@@ -42,11 +42,11 @@ function SmsProjectionToJSON(value) {
     }
     return {
         body: value.body,
-        userId: value.userId,
-        read: value.read,
-        phoneNumber: value.phoneNumber,
-        createdAt: value.createdAt.toISOString(),
-        fromNumber: value.fromNumber,
         id: value.id,
+        read: value.read,
+        createdAt: value.createdAt.toISOString(),
+        userId: value.userId,
+        phoneNumber: value.phoneNumber,
+        fromNumber: value.fromNumber,
     };
 }

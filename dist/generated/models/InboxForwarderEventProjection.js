@@ -35,15 +35,15 @@ function InboxForwarderEventProjectionFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        status: !(0, runtime_1.exists)(json, 'status') ? undefined : json['status'],
-        userId: !(0, runtime_1.exists)(json, 'userId') ? undefined : json['userId'],
-        inboxId: !(0, runtime_1.exists)(json, 'inboxId') ? undefined : json['inboxId'],
-        createdAt: new Date(json['createdAt']),
-        emailId: !(0, runtime_1.exists)(json, 'emailId') ? undefined : json['emailId'],
-        sentId: !(0, runtime_1.exists)(json, 'sentId') ? undefined : json['sentId'],
-        forwarderId: !(0, runtime_1.exists)(json, 'forwarderId') ? undefined : json['forwarderId'],
         message: !(0, runtime_1.exists)(json, 'message') ? undefined : json['message'],
         id: !(0, runtime_1.exists)(json, 'id') ? undefined : json['id'],
+        status: !(0, runtime_1.exists)(json, 'status') ? undefined : json['status'],
+        emailId: !(0, runtime_1.exists)(json, 'emailId') ? undefined : json['emailId'],
+        createdAt: new Date(json['createdAt']),
+        userId: !(0, runtime_1.exists)(json, 'userId') ? undefined : json['userId'],
+        inboxId: !(0, runtime_1.exists)(json, 'inboxId') ? undefined : json['inboxId'],
+        sentId: !(0, runtime_1.exists)(json, 'sentId') ? undefined : json['sentId'],
+        forwarderId: !(0, runtime_1.exists)(json, 'forwarderId') ? undefined : json['forwarderId'],
     };
 }
 function InboxForwarderEventProjectionToJSON(value) {
@@ -54,14 +54,14 @@ function InboxForwarderEventProjectionToJSON(value) {
         return null;
     }
     return {
-        status: value.status,
-        userId: value.userId,
-        inboxId: value.inboxId,
-        createdAt: value.createdAt.toISOString(),
-        emailId: value.emailId,
-        sentId: value.sentId,
-        forwarderId: value.forwarderId,
         message: value.message,
         id: value.id,
+        status: value.status,
+        emailId: value.emailId,
+        createdAt: value.createdAt.toISOString(),
+        userId: value.userId,
+        inboxId: value.inboxId,
+        sentId: value.sentId,
+        forwarderId: value.forwarderId,
     };
 }

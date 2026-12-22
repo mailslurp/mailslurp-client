@@ -20,13 +20,13 @@ export interface TrackingPixelProjection {
      * @type {string}
      * @memberof TrackingPixelProjection
      */
-    userId: string;
+    name?: string | null;
     /**
      *
      * @type {string}
      * @memberof TrackingPixelProjection
      */
-    inboxId?: string | null;
+    id: string;
     /**
      *
      * @type {Date}
@@ -39,6 +39,18 @@ export interface TrackingPixelProjection {
      * @memberof TrackingPixelProjection
      */
     recipient?: string | null;
+    /**
+     *
+     * @type {string}
+     * @memberof TrackingPixelProjection
+     */
+    userId: string;
+    /**
+     *
+     * @type {string}
+     * @memberof TrackingPixelProjection
+     */
+    inboxId?: string | null;
     /**
      *
      * @type {string}
@@ -57,18 +69,6 @@ export interface TrackingPixelProjection {
      * @memberof TrackingPixelProjection
      */
     seenAt?: Date | null;
-    /**
-     *
-     * @type {string}
-     * @memberof TrackingPixelProjection
-     */
-    name?: string | null;
-    /**
-     *
-     * @type {string}
-     * @memberof TrackingPixelProjection
-     */
-    id: string;
 }
 export declare function TrackingPixelProjectionFromJSON(json: any): TrackingPixelProjection;
 export declare function TrackingPixelProjectionFromJSONTyped(json: any, ignoreDiscriminator: boolean): TrackingPixelProjection;

@@ -20,6 +20,30 @@ import { exists, mapValues } from '../runtime';
  */
 export interface AliasThreadProjection {
   /**
+   * Name of thread
+   * @type {string}
+   * @memberof AliasThreadProjection
+   */
+  name?: string | null;
+  /**
+   * ID of email thread
+   * @type {string}
+   * @memberof AliasThreadProjection
+   */
+  id: string;
+  /**
+   * Thread subject
+   * @type {string}
+   * @memberof AliasThreadProjection
+   */
+  subject?: string | null;
+  /**
+   * Created at DateTime
+   * @type {Date}
+   * @memberof AliasThreadProjection
+   */
+  createdAt: Date;
+  /**
    * User ID
    * @type {string}
    * @memberof AliasThreadProjection
@@ -32,23 +56,11 @@ export interface AliasThreadProjection {
    */
   inboxId: string;
   /**
-   * Thread subject
-   * @type {string}
-   * @memberof AliasThreadProjection
-   */
-  subject?: string | null;
-  /**
    * To recipients
    * @type {Array<string>}
    * @memberof AliasThreadProjection
    */
   to: Array<string>;
-  /**
-   * Created at DateTime
-   * @type {Date}
-   * @memberof AliasThreadProjection
-   */
-  createdAt: Date;
   /**
    * CC recipients
    * @type {Array<string>}
@@ -73,18 +85,6 @@ export interface AliasThreadProjection {
    * @memberof AliasThreadProjection
    */
   aliasId: string;
-  /**
-   * Name of thread
-   * @type {string}
-   * @memberof AliasThreadProjection
-   */
-  name?: string | null;
-  /**
-   * ID of email thread
-   * @type {string}
-   * @memberof AliasThreadProjection
-   */
-  id: string;
 }
 
 export function AliasThreadProjectionFromJSON(
@@ -101,17 +101,17 @@ export function AliasThreadProjectionFromJSONTyped(
     return json;
   }
   return {
+    name: !exists(json, 'name') ? undefined : json['name'],
+    id: json['id'],
+    subject: !exists(json, 'subject') ? undefined : json['subject'],
+    createdAt: new Date(json['createdAt']),
     userId: json['userId'],
     inboxId: json['inboxId'],
-    subject: !exists(json, 'subject') ? undefined : json['subject'],
     to: json['to'],
-    createdAt: new Date(json['createdAt']),
     cc: !exists(json, 'cc') ? undefined : json['cc'],
     bcc: !exists(json, 'bcc') ? undefined : json['bcc'],
     updatedAt: new Date(json['updatedAt']),
     aliasId: json['aliasId'],
-    name: !exists(json, 'name') ? undefined : json['name'],
-    id: json['id'],
   };
 }
 
@@ -125,16 +125,16 @@ export function AliasThreadProjectionToJSON(
     return null;
   }
   return {
+    name: value.name,
+    id: value.id,
+    subject: value.subject,
+    createdAt: value.createdAt.toISOString(),
     userId: value.userId,
     inboxId: value.inboxId,
-    subject: value.subject,
     to: value.to,
-    createdAt: value.createdAt.toISOString(),
     cc: value.cc,
     bcc: value.bcc,
     updatedAt: value.updatedAt.toISOString(),
     aliasId: value.aliasId,
-    name: value.name,
-    id: value.id,
   };
 }

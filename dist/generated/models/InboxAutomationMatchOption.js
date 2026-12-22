@@ -29,8 +29,7 @@ var InboxAutomationMatchOptionFieldEnum;
     InboxAutomationMatchOptionFieldEnum["ATTACHMENTS"] = "ATTACHMENTS";
     InboxAutomationMatchOptionFieldEnum["ATTACHMENT_FILENAME"] = "ATTACHMENT_FILENAME";
     InboxAutomationMatchOptionFieldEnum["ATTACHMENT_TEXT"] = "ATTACHMENT_TEXT";
-})(InboxAutomationMatchOptionFieldEnum || (exports.InboxAutomationMatchOptionFieldEnum = InboxAutomationMatchOptionFieldEnum = {}));
-/**
+})(InboxAutomationMatchOptionFieldEnum || (exports.InboxAutomationMatchOptionFieldEnum = InboxAutomationMatchOptionFieldEnum = {})); /**
  * @export
  * @enum {string}
  */

@@ -26,8 +26,7 @@ var DeliverabilityAnalyticsRunDtoScopeEnum;
 (function (DeliverabilityAnalyticsRunDtoScopeEnum) {
     DeliverabilityAnalyticsRunDtoScopeEnum["INBOX"] = "INBOX";
     DeliverabilityAnalyticsRunDtoScopeEnum["PHONE"] = "PHONE";
-})(DeliverabilityAnalyticsRunDtoScopeEnum || (exports.DeliverabilityAnalyticsRunDtoScopeEnum = DeliverabilityAnalyticsRunDtoScopeEnum = {}));
-/**
+})(DeliverabilityAnalyticsRunDtoScopeEnum || (exports.DeliverabilityAnalyticsRunDtoScopeEnum = DeliverabilityAnalyticsRunDtoScopeEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -40,8 +39,7 @@ var DeliverabilityAnalyticsRunDtoStatusEnum;
     DeliverabilityAnalyticsRunDtoStatusEnum["STOPPED"] = "STOPPED";
     DeliverabilityAnalyticsRunDtoStatusEnum["COMPLETE"] = "COMPLETE";
     DeliverabilityAnalyticsRunDtoStatusEnum["FAILED"] = "FAILED";
-})(DeliverabilityAnalyticsRunDtoStatusEnum || (exports.DeliverabilityAnalyticsRunDtoStatusEnum = DeliverabilityAnalyticsRunDtoStatusEnum = {}));
-/**
+})(DeliverabilityAnalyticsRunDtoStatusEnum || (exports.DeliverabilityAnalyticsRunDtoStatusEnum = DeliverabilityAnalyticsRunDtoStatusEnum = {})); /**
  * @export
  * @enum {string}
  */

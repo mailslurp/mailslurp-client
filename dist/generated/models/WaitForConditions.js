@@ -27,8 +27,7 @@ var WaitForConditionsCountTypeEnum;
 (function (WaitForConditionsCountTypeEnum) {
     WaitForConditionsCountTypeEnum["EXACTLY"] = "EXACTLY";
     WaitForConditionsCountTypeEnum["ATLEAST"] = "ATLEAST";
-})(WaitForConditionsCountTypeEnum || (exports.WaitForConditionsCountTypeEnum = WaitForConditionsCountTypeEnum = {}));
-/**
+})(WaitForConditionsCountTypeEnum || (exports.WaitForConditionsCountTypeEnum = WaitForConditionsCountTypeEnum = {})); /**
  * @export
  * @enum {string}
  */

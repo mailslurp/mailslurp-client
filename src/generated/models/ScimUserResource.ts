@@ -111,8 +111,8 @@ export function ScimUserResourceFromJSONTyped(
     emails: !exists(json, 'emails')
       ? undefined
       : json['emails'] === null
-      ? null
-      : (json['emails'] as Array<any>).map(ScimEmailFromJSON),
+        ? null
+        : (json['emails'] as Array<any>).map(ScimEmailFromJSON),
     active: !exists(json, 'active') ? undefined : json['active'],
     meta: !exists(json, 'meta') ? undefined : ScimMetaFromJSON(json['meta']),
   };
@@ -136,8 +136,8 @@ export function ScimUserResourceToJSON(value?: ScimUserResource | null): any {
       value.emails === undefined
         ? undefined
         : value.emails === null
-        ? null
-        : (value.emails as Array<any>).map(ScimEmailToJSON),
+          ? null
+          : (value.emails as Array<any>).map(ScimEmailToJSON),
     active: value.active,
     meta: ScimMetaToJSON(value.meta),
   };

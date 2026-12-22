@@ -31,8 +31,7 @@ var InboxForwarderDtoFieldEnum;
     InboxForwarderDtoFieldEnum["ATTACHMENTS"] = "ATTACHMENTS";
     InboxForwarderDtoFieldEnum["ATTACHMENT_FILENAME"] = "ATTACHMENT_FILENAME";
     InboxForwarderDtoFieldEnum["ATTACHMENT_TEXT"] = "ATTACHMENT_TEXT";
-})(InboxForwarderDtoFieldEnum || (exports.InboxForwarderDtoFieldEnum = InboxForwarderDtoFieldEnum = {}));
-/**
+})(InboxForwarderDtoFieldEnum || (exports.InboxForwarderDtoFieldEnum = InboxForwarderDtoFieldEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -42,8 +41,7 @@ var InboxForwarderDtoShouldEnum;
     InboxForwarderDtoShouldEnum["MATCH"] = "MATCH";
     InboxForwarderDtoShouldEnum["CONTAIN"] = "CONTAIN";
     InboxForwarderDtoShouldEnum["EQUAL"] = "EQUAL";
-})(InboxForwarderDtoShouldEnum || (exports.InboxForwarderDtoShouldEnum = InboxForwarderDtoShouldEnum = {}));
-/**
+})(InboxForwarderDtoShouldEnum || (exports.InboxForwarderDtoShouldEnum = InboxForwarderDtoShouldEnum = {})); /**
  * @export
  * @enum {string}
  */

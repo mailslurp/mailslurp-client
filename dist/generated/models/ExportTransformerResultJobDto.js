@@ -28,8 +28,7 @@ var ExportTransformerResultJobDtoStatusEnum;
     ExportTransformerResultJobDtoStatusEnum["IN_PROGRESS"] = "IN_PROGRESS";
     ExportTransformerResultJobDtoStatusEnum["ERROR"] = "ERROR";
     ExportTransformerResultJobDtoStatusEnum["SUCCESS"] = "SUCCESS";
-})(ExportTransformerResultJobDtoStatusEnum || (exports.ExportTransformerResultJobDtoStatusEnum = ExportTransformerResultJobDtoStatusEnum = {}));
-/**
+})(ExportTransformerResultJobDtoStatusEnum || (exports.ExportTransformerResultJobDtoStatusEnum = ExportTransformerResultJobDtoStatusEnum = {})); /**
  * @export
  * @enum {string}
  */

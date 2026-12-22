@@ -50,8 +50,7 @@ export enum MatchOptionFieldEnum {
   CC = 'CC',
   FROM = 'FROM',
   HEADERS = 'HEADERS',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

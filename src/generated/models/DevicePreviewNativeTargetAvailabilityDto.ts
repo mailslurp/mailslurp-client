@@ -13,6 +13,13 @@
  */
 
 import { exists, mapValues } from '../runtime';
+import {
+  DevicePreviewTargetIncidentDto,
+  DevicePreviewTargetIncidentDtoFromJSON,
+  DevicePreviewTargetIncidentDtoFromJSONTyped,
+  DevicePreviewTargetIncidentDtoToJSON,
+} from './';
+
 /**
  *
  * @export
@@ -229,6 +236,18 @@ export interface DevicePreviewNativeTargetAvailabilityDto {
    * @memberof DevicePreviewNativeTargetAvailabilityDto
    */
   zeroCapacityLanes: number;
+  /**
+   *
+   * @type {DevicePreviewTargetIncidentDto}
+   * @memberof DevicePreviewNativeTargetAvailabilityDto
+   */
+  incident?: DevicePreviewTargetIncidentDto | null;
+  /**
+   * Captures this target supports, for example message_open and inbox_list.
+   * @type {Array<string>}
+   * @memberof DevicePreviewNativeTargetAvailabilityDto
+   */
+  supportedCaptures?: Array<string> | null;
 }
 
 /**
@@ -238,8 +257,7 @@ export interface DevicePreviewNativeTargetAvailabilityDto {
 export enum DevicePreviewNativeTargetAvailabilityDtoTierEnum {
   STANDARD = 'STANDARD',
   PREMIUM = 'PREMIUM',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -314,6 +332,12 @@ export function DevicePreviewNativeTargetAvailabilityDtoFromJSONTyped(
     degradedLanes: json['degradedLanes'],
     quarantinedLanes: json['quarantinedLanes'],
     zeroCapacityLanes: json['zeroCapacityLanes'],
+    incident: !exists(json, 'incident')
+      ? undefined
+      : DevicePreviewTargetIncidentDtoFromJSON(json['incident']),
+    supportedCaptures: !exists(json, 'supportedCaptures')
+      ? undefined
+      : json['supportedCaptures'],
   };
 }
 
@@ -363,5 +387,7 @@ export function DevicePreviewNativeTargetAvailabilityDtoToJSON(
     degradedLanes: value.degradedLanes,
     quarantinedLanes: value.quarantinedLanes,
     zeroCapacityLanes: value.zeroCapacityLanes,
+    incident: DevicePreviewTargetIncidentDtoToJSON(value.incident),
+    supportedCaptures: value.supportedCaptures,
   };
 }

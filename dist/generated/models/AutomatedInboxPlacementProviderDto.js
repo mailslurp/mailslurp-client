@@ -29,8 +29,7 @@ var AutomatedInboxPlacementProviderDtoProviderEnum;
     AutomatedInboxPlacementProviderDtoProviderEnum["RESEND"] = "RESEND";
     AutomatedInboxPlacementProviderDtoProviderEnum["MAILGUN"] = "MAILGUN";
     AutomatedInboxPlacementProviderDtoProviderEnum["POSTMARK"] = "POSTMARK";
-})(AutomatedInboxPlacementProviderDtoProviderEnum || (exports.AutomatedInboxPlacementProviderDtoProviderEnum = AutomatedInboxPlacementProviderDtoProviderEnum = {}));
-/**
+})(AutomatedInboxPlacementProviderDtoProviderEnum || (exports.AutomatedInboxPlacementProviderDtoProviderEnum = AutomatedInboxPlacementProviderDtoProviderEnum = {})); /**
  * @export
  * @enum {string}
  */

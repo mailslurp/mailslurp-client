@@ -30,6 +30,18 @@ export interface EntityAutomationItemProjection {
    * @type {string}
    * @memberof EntityAutomationItemProjection
    */
+  name?: string | null;
+  /**
+   *
+   * @type {string}
+   * @memberof EntityAutomationItemProjection
+   */
+  id: string;
+  /**
+   *
+   * @type {string}
+   * @memberof EntityAutomationItemProjection
+   */
   inboxId?: string | null;
   /**
    *
@@ -43,18 +55,6 @@ export interface EntityAutomationItemProjection {
    * @memberof EntityAutomationItemProjection
    */
   phoneId?: string | null;
-  /**
-   *
-   * @type {string}
-   * @memberof EntityAutomationItemProjection
-   */
-  name?: string | null;
-  /**
-   *
-   * @type {string}
-   * @memberof EntityAutomationItemProjection
-   */
-  id: string;
 }
 
 /**
@@ -82,11 +82,11 @@ export function EntityAutomationItemProjectionFromJSONTyped(
   }
   return {
     automationType: json['automationType'],
+    name: !exists(json, 'name') ? undefined : json['name'],
+    id: json['id'],
     inboxId: !exists(json, 'inboxId') ? undefined : json['inboxId'],
     action: !exists(json, 'action') ? undefined : json['action'],
     phoneId: !exists(json, 'phoneId') ? undefined : json['phoneId'],
-    name: !exists(json, 'name') ? undefined : json['name'],
-    id: json['id'],
   };
 }
 
@@ -101,10 +101,10 @@ export function EntityAutomationItemProjectionToJSON(
   }
   return {
     automationType: value.automationType,
+    name: value.name,
+    id: value.id,
     inboxId: value.inboxId,
     action: value.action,
     phoneId: value.phoneId,
-    name: value.name,
-    id: value.id,
   };
 }

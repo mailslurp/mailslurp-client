@@ -33,13 +33,13 @@ export interface PageSmsMessageMedia {
      * @type {number}
      * @memberof PageSmsMessageMedia
      */
-    totalPages: number;
+    totalElements: number;
     /**
      *
      * @type {number}
      * @memberof PageSmsMessageMedia
      */
-    totalElements: number;
+    totalPages: number;
     /**
      *
      * @type {boolean}
@@ -51,13 +51,13 @@ export interface PageSmsMessageMedia {
      * @type {number}
      * @memberof PageSmsMessageMedia
      */
-    number?: number;
+    size?: number;
     /**
      *
-     * @type {boolean}
+     * @type {number}
      * @memberof PageSmsMessageMedia
      */
-    first?: boolean;
+    number?: number;
     /**
      *
      * @type {SortObject}
@@ -66,16 +66,16 @@ export interface PageSmsMessageMedia {
     sort?: SortObject;
     /**
      *
-     * @type {number}
+     * @type {boolean}
      * @memberof PageSmsMessageMedia
      */
-    numberOfElements?: number;
+    first?: boolean;
     /**
      *
      * @type {number}
      * @memberof PageSmsMessageMedia
      */
-    size?: number;
+    numberOfElements?: number;
     /**
      *
      * @type {boolean}

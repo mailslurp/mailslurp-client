@@ -30,8 +30,7 @@ var SendingConnectionDtoProviderEnum;
     SendingConnectionDtoProviderEnum["RESEND"] = "RESEND";
     SendingConnectionDtoProviderEnum["MAILGUN"] = "MAILGUN";
     SendingConnectionDtoProviderEnum["POSTMARK"] = "POSTMARK";
-})(SendingConnectionDtoProviderEnum || (exports.SendingConnectionDtoProviderEnum = SendingConnectionDtoProviderEnum = {}));
-/**
+})(SendingConnectionDtoProviderEnum || (exports.SendingConnectionDtoProviderEnum = SendingConnectionDtoProviderEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -64,8 +63,7 @@ var SendingConnectionDtoProviderPresetEnum;
     SendingConnectionDtoProviderPresetEnum["MAILERSEND"] = "MAILERSEND";
     SendingConnectionDtoProviderPresetEnum["MANDRILL"] = "MANDRILL";
     SendingConnectionDtoProviderPresetEnum["ELASTIC_EMAIL"] = "ELASTIC_EMAIL";
-})(SendingConnectionDtoProviderPresetEnum || (exports.SendingConnectionDtoProviderPresetEnum = SendingConnectionDtoProviderPresetEnum = {}));
-/**
+})(SendingConnectionDtoProviderPresetEnum || (exports.SendingConnectionDtoProviderPresetEnum = SendingConnectionDtoProviderPresetEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -75,8 +73,7 @@ var SendingConnectionDtoCapabilitiesEnum;
     SendingConnectionDtoCapabilitiesEnum["VERIFY_CONNECTION"] = "VERIFY_CONNECTION";
     SendingConnectionDtoCapabilitiesEnum["ROTATE_CREDENTIALS"] = "ROTATE_CREDENTIALS";
     SendingConnectionDtoCapabilitiesEnum["DELIVERY_PROBE"] = "DELIVERY_PROBE";
-})(SendingConnectionDtoCapabilitiesEnum || (exports.SendingConnectionDtoCapabilitiesEnum = SendingConnectionDtoCapabilitiesEnum = {}));
-/**
+})(SendingConnectionDtoCapabilitiesEnum || (exports.SendingConnectionDtoCapabilitiesEnum = SendingConnectionDtoCapabilitiesEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -84,8 +81,7 @@ var SendingConnectionDtoSmtpSecurityEnum;
 (function (SendingConnectionDtoSmtpSecurityEnum) {
     SendingConnectionDtoSmtpSecurityEnum["START_TLS"] = "START_TLS";
     SendingConnectionDtoSmtpSecurityEnum["TLS"] = "TLS";
-})(SendingConnectionDtoSmtpSecurityEnum || (exports.SendingConnectionDtoSmtpSecurityEnum = SendingConnectionDtoSmtpSecurityEnum = {}));
-/**
+})(SendingConnectionDtoSmtpSecurityEnum || (exports.SendingConnectionDtoSmtpSecurityEnum = SendingConnectionDtoSmtpSecurityEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -93,8 +89,7 @@ var SendingConnectionDtoApiRegionEnum;
 (function (SendingConnectionDtoApiRegionEnum) {
     SendingConnectionDtoApiRegionEnum["US"] = "US";
     SendingConnectionDtoApiRegionEnum["EU"] = "EU";
-})(SendingConnectionDtoApiRegionEnum || (exports.SendingConnectionDtoApiRegionEnum = SendingConnectionDtoApiRegionEnum = {}));
-/**
+})(SendingConnectionDtoApiRegionEnum || (exports.SendingConnectionDtoApiRegionEnum = SendingConnectionDtoApiRegionEnum = {})); /**
  * @export
  * @enum {string}
  */

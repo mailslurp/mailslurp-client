@@ -65,8 +65,7 @@ export interface DomainRegionInformation {
 export declare enum DomainRegionInformationDomainTypeEnum {
     HTTP_INBOX = "HTTP_INBOX",
     SMTP_DOMAIN = "SMTP_DOMAIN"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

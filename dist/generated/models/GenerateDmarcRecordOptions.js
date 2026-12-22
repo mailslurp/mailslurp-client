@@ -25,8 +25,7 @@ var runtime_1 = require("../runtime");
 var GenerateDmarcRecordOptionsVersionEnum;
 (function (GenerateDmarcRecordOptionsVersionEnum) {
     GenerateDmarcRecordOptionsVersionEnum["DMARC1"] = "DMARC1";
-})(GenerateDmarcRecordOptionsVersionEnum || (exports.GenerateDmarcRecordOptionsVersionEnum = GenerateDmarcRecordOptionsVersionEnum = {}));
-/**
+})(GenerateDmarcRecordOptionsVersionEnum || (exports.GenerateDmarcRecordOptionsVersionEnum = GenerateDmarcRecordOptionsVersionEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -35,8 +34,7 @@ var GenerateDmarcRecordOptionsPolicyEnum;
     GenerateDmarcRecordOptionsPolicyEnum["NONE"] = "NONE";
     GenerateDmarcRecordOptionsPolicyEnum["QUARANTINE"] = "QUARANTINE";
     GenerateDmarcRecordOptionsPolicyEnum["REJECT"] = "REJECT";
-})(GenerateDmarcRecordOptionsPolicyEnum || (exports.GenerateDmarcRecordOptionsPolicyEnum = GenerateDmarcRecordOptionsPolicyEnum = {}));
-/**
+})(GenerateDmarcRecordOptionsPolicyEnum || (exports.GenerateDmarcRecordOptionsPolicyEnum = GenerateDmarcRecordOptionsPolicyEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -45,16 +43,14 @@ var GenerateDmarcRecordOptionsSubdomainPolicyEnum;
     GenerateDmarcRecordOptionsSubdomainPolicyEnum["NONE"] = "NONE";
     GenerateDmarcRecordOptionsSubdomainPolicyEnum["QUARANTINE"] = "QUARANTINE";
     GenerateDmarcRecordOptionsSubdomainPolicyEnum["REJECT"] = "REJECT";
-})(GenerateDmarcRecordOptionsSubdomainPolicyEnum || (exports.GenerateDmarcRecordOptionsSubdomainPolicyEnum = GenerateDmarcRecordOptionsSubdomainPolicyEnum = {}));
-/**
+})(GenerateDmarcRecordOptionsSubdomainPolicyEnum || (exports.GenerateDmarcRecordOptionsSubdomainPolicyEnum = GenerateDmarcRecordOptionsSubdomainPolicyEnum = {})); /**
  * @export
  * @enum {string}
  */
 var GenerateDmarcRecordOptionsReportFormatEnum;
 (function (GenerateDmarcRecordOptionsReportFormatEnum) {
     GenerateDmarcRecordOptionsReportFormatEnum["AFRF"] = "AFRF";
-})(GenerateDmarcRecordOptionsReportFormatEnum || (exports.GenerateDmarcRecordOptionsReportFormatEnum = GenerateDmarcRecordOptionsReportFormatEnum = {}));
-/**
+})(GenerateDmarcRecordOptionsReportFormatEnum || (exports.GenerateDmarcRecordOptionsReportFormatEnum = GenerateDmarcRecordOptionsReportFormatEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -62,8 +58,7 @@ var GenerateDmarcRecordOptionsAdkimEnum;
 (function (GenerateDmarcRecordOptionsAdkimEnum) {
     GenerateDmarcRecordOptionsAdkimEnum["STRICT"] = "STRICT";
     GenerateDmarcRecordOptionsAdkimEnum["RELAXED"] = "RELAXED";
-})(GenerateDmarcRecordOptionsAdkimEnum || (exports.GenerateDmarcRecordOptionsAdkimEnum = GenerateDmarcRecordOptionsAdkimEnum = {}));
-/**
+})(GenerateDmarcRecordOptionsAdkimEnum || (exports.GenerateDmarcRecordOptionsAdkimEnum = GenerateDmarcRecordOptionsAdkimEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -71,8 +66,7 @@ var GenerateDmarcRecordOptionsAspfEnum;
 (function (GenerateDmarcRecordOptionsAspfEnum) {
     GenerateDmarcRecordOptionsAspfEnum["STRICT"] = "STRICT";
     GenerateDmarcRecordOptionsAspfEnum["RELAXED"] = "RELAXED";
-})(GenerateDmarcRecordOptionsAspfEnum || (exports.GenerateDmarcRecordOptionsAspfEnum = GenerateDmarcRecordOptionsAspfEnum = {}));
-/**
+})(GenerateDmarcRecordOptionsAspfEnum || (exports.GenerateDmarcRecordOptionsAspfEnum = GenerateDmarcRecordOptionsAspfEnum = {})); /**
  * @export
  * @enum {string}
  */

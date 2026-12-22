@@ -24,12 +24,12 @@ function MissedSmsProjectionFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        id: json['id'],
+        createdAt: new Date(json['createdAt']),
         userId: json['userId'],
         phoneNumber: json['phoneNumber'],
-        createdAt: new Date(json['createdAt']),
         fromNumber: json['fromNumber'],
         sid: json['sid'],
-        id: json['id'],
     };
 }
 function MissedSmsProjectionToJSON(value) {
@@ -40,11 +40,11 @@ function MissedSmsProjectionToJSON(value) {
         return null;
     }
     return {
+        id: value.id,
+        createdAt: value.createdAt.toISOString(),
         userId: value.userId,
         phoneNumber: value.phoneNumber,
-        createdAt: value.createdAt.toISOString(),
         fromNumber: value.fromNumber,
         sid: value.sid,
-        id: value.id,
     };
 }

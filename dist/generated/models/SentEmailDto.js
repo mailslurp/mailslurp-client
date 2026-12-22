@@ -77,7 +77,7 @@ function SentEmailDtoFromJSONTyped(json, ignoreDiscriminator) {
         favourite: !(0, runtime_1.exists)(json, 'favourite') ? undefined : json['favourite'],
         sizeBytes: !(0, runtime_1.exists)(json, 'sizeBytes') ? undefined : json['sizeBytes'],
         transport: json['transport'],
-        html: !(0, runtime_1.exists)(json, 'html') ? undefined : json['html'],
+        hTML: !(0, runtime_1.exists)(json, 'HTML') ? undefined : json['HTML'],
     };
 }
 function SentEmailDtoToJSON(value) {
@@ -123,6 +123,6 @@ function SentEmailDtoToJSON(value) {
         favourite: value.favourite,
         sizeBytes: value.sizeBytes,
         transport: value.transport,
-        html: value.html,
+        HTML: value.hTML,
     };
 }

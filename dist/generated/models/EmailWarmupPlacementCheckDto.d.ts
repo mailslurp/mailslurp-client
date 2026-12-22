@@ -133,8 +133,7 @@ export declare enum EmailWarmupPlacementCheckDtoTypeEnum {
     BASELINE = "BASELINE",
     WEEKLY = "WEEKLY",
     FINAL = "FINAL"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

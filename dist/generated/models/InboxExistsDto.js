@@ -13,10 +13,27 @@
  * Do not edit the class manually.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.InboxExistsDtoSimulationActionEnum = void 0;
 exports.InboxExistsDtoFromJSON = InboxExistsDtoFromJSON;
 exports.InboxExistsDtoFromJSONTyped = InboxExistsDtoFromJSONTyped;
 exports.InboxExistsDtoToJSON = InboxExistsDtoToJSON;
 var runtime_1 = require("../runtime");
+/**
+ * @export
+ * @enum {string}
+ */
+var InboxExistsDtoSimulationActionEnum;
+(function (InboxExistsDtoSimulationActionEnum) {
+    InboxExistsDtoSimulationActionEnum["BLOCK"] = "BLOCK";
+    InboxExistsDtoSimulationActionEnum["ALLOW"] = "ALLOW";
+    InboxExistsDtoSimulationActionEnum["FILTER_REMOVE"] = "FILTER_REMOVE";
+    InboxExistsDtoSimulationActionEnum["BOUNCE_SOFT"] = "BOUNCE_SOFT";
+    InboxExistsDtoSimulationActionEnum["BOUNCE_HARD"] = "BOUNCE_HARD";
+    InboxExistsDtoSimulationActionEnum["BOUNCE_MAILBOX_FULL"] = "BOUNCE_MAILBOX_FULL";
+    InboxExistsDtoSimulationActionEnum["BOUNCE_POLICY_REJECTED"] = "BOUNCE_POLICY_REJECTED";
+    InboxExistsDtoSimulationActionEnum["BOUNCE_MESSAGE_TOO_LARGE"] = "BOUNCE_MESSAGE_TOO_LARGE";
+    InboxExistsDtoSimulationActionEnum["BOUNCE_TEMPORARILY_UNAVAILABLE"] = "BOUNCE_TEMPORARILY_UNAVAILABLE";
+})(InboxExistsDtoSimulationActionEnum || (exports.InboxExistsDtoSimulationActionEnum = InboxExistsDtoSimulationActionEnum = {}));
 function InboxExistsDtoFromJSON(json) {
     return InboxExistsDtoFromJSONTyped(json, false);
 }
@@ -28,6 +45,9 @@ function InboxExistsDtoFromJSONTyped(json, ignoreDiscriminator) {
         _exists: json['exists'],
         softBounce: !(0, runtime_1.exists)(json, 'softBounce') ? undefined : json['softBounce'],
         hardBounce: !(0, runtime_1.exists)(json, 'hardBounce') ? undefined : json['hardBounce'],
+        simulationAction: !(0, runtime_1.exists)(json, 'simulationAction')
+            ? undefined
+            : json['simulationAction'],
     };
 }
 function InboxExistsDtoToJSON(value) {
@@ -41,5 +61,6 @@ function InboxExistsDtoToJSON(value) {
         exists: value._exists,
         softBounce: value.softBounce,
         hardBounce: value.hardBounce,
+        simulationAction: value.simulationAction,
     };
 }

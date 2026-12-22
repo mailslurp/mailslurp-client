@@ -53,7 +53,7 @@ function ReplyToEmailOptionsFromJSONTyped(json, ignoreDiscriminator) {
         useInboxName: !(0, runtime_1.exists)(json, 'useInboxName')
             ? undefined
             : json['useInboxName'],
-        html: !(0, runtime_1.exists)(json, 'html') ? undefined : json['html'],
+        hTML: !(0, runtime_1.exists)(json, 'HTML') ? undefined : json['HTML'],
     };
 }
 function ReplyToEmailOptionsToJSON(value) {
@@ -75,6 +75,6 @@ function ReplyToEmailOptionsToJSON(value) {
         template: value.template,
         sendStrategy: value.sendStrategy,
         useInboxName: value.useInboxName,
-        html: value.html,
+        HTML: value.hTML,
     };
 }

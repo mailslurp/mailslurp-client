@@ -32,6 +32,12 @@ export interface EntityEventItemProjection {
      * @type {string}
      * @memberof EntityEventItemProjection
      */
+    id: string;
+    /**
+     *
+     * @type {string}
+     * @memberof EntityEventItemProjection
+     */
     inboxId?: string | null;
     /**
      *
@@ -39,12 +45,6 @@ export interface EntityEventItemProjection {
      * @memberof EntityEventItemProjection
      */
     phoneId?: string | null;
-    /**
-     *
-     * @type {string}
-     * @memberof EntityEventItemProjection
-     */
-    id: string;
 }
 /**
  * @export
@@ -55,8 +55,7 @@ export declare enum EntityEventItemProjectionSeverityEnum {
     SUCCESS = "SUCCESS",
     WARNING = "WARNING",
     DANGER = "DANGER"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

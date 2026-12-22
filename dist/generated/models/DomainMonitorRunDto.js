@@ -29,8 +29,7 @@ var DomainMonitorRunDtoStatusEnum;
     DomainMonitorRunDtoStatusEnum["DEGRADED"] = "DEGRADED";
     DomainMonitorRunDtoStatusEnum["CRITICAL"] = "CRITICAL";
     DomainMonitorRunDtoStatusEnum["FAILED"] = "FAILED";
-})(DomainMonitorRunDtoStatusEnum || (exports.DomainMonitorRunDtoStatusEnum = DomainMonitorRunDtoStatusEnum = {}));
-/**
+})(DomainMonitorRunDtoStatusEnum || (exports.DomainMonitorRunDtoStatusEnum = DomainMonitorRunDtoStatusEnum = {})); /**
  * @export
  * @enum {string}
  */

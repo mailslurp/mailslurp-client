@@ -18,6 +18,7 @@ exports.DevicePreviewTargetDtoFromJSON = DevicePreviewTargetDtoFromJSON;
 exports.DevicePreviewTargetDtoFromJSONTyped = DevicePreviewTargetDtoFromJSONTyped;
 exports.DevicePreviewTargetDtoToJSON = DevicePreviewTargetDtoToJSON;
 var runtime_1 = require("../runtime");
+var _1 = require("./");
 /**
  * @export
  * @enum {string}
@@ -62,6 +63,11 @@ function DevicePreviewTargetDtoFromJSONTyped(json, ignoreDiscriminator) {
             : json['primaryScreenshotId'],
         createdAt: new Date(json['createdAt']),
         updatedAt: new Date(json['updatedAt']),
+        captures: !(0, runtime_1.exists)(json, 'captures')
+            ? undefined
+            : json['captures'] === null
+                ? null
+                : json['captures'].map(_1.DevicePreviewTargetCaptureDtoFromJSON),
     };
 }
 function DevicePreviewTargetDtoToJSON(value) {
@@ -86,5 +92,10 @@ function DevicePreviewTargetDtoToJSON(value) {
         primaryScreenshotId: value.primaryScreenshotId,
         createdAt: value.createdAt.toISOString(),
         updatedAt: value.updatedAt.toISOString(),
+        captures: value.captures === undefined
+            ? undefined
+            : value.captures === null
+                ? null
+                : value.captures.map(_1.DevicePreviewTargetCaptureDtoToJSON),
     };
 }

@@ -18,6 +18,7 @@ exports.DevicePreviewSharedRunDtoFromJSON = DevicePreviewSharedRunDtoFromJSON;
 exports.DevicePreviewSharedRunDtoFromJSONTyped = DevicePreviewSharedRunDtoFromJSONTyped;
 exports.DevicePreviewSharedRunDtoToJSON = DevicePreviewSharedRunDtoToJSON;
 var runtime_1 = require("../runtime");
+var _1 = require("./");
 /**
  * @export
  * @enum {string}
@@ -29,8 +30,7 @@ var DevicePreviewSharedRunDtoSourceTypeEnum;
     DevicePreviewSharedRunDtoSourceTypeEnum["DEVICE_PREVIEW_INGEST"] = "DEVICE_PREVIEW_INGEST";
     DevicePreviewSharedRunDtoSourceTypeEnum["PUBLIC_FREE_TEST"] = "PUBLIC_FREE_TEST";
     DevicePreviewSharedRunDtoSourceTypeEnum["GUIDED_TOUR"] = "GUIDED_TOUR";
-})(DevicePreviewSharedRunDtoSourceTypeEnum || (exports.DevicePreviewSharedRunDtoSourceTypeEnum = DevicePreviewSharedRunDtoSourceTypeEnum = {}));
-/**
+})(DevicePreviewSharedRunDtoSourceTypeEnum || (exports.DevicePreviewSharedRunDtoSourceTypeEnum = DevicePreviewSharedRunDtoSourceTypeEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -79,6 +79,9 @@ function DevicePreviewSharedRunDtoFromJSONTyped(json, ignoreDiscriminator) {
         screenshotCount: json['screenshotCount'],
         createdAt: new Date(json['createdAt']),
         updatedAt: new Date(json['updatedAt']),
+        capture: !(0, runtime_1.exists)(json, 'capture')
+            ? undefined
+            : (0, _1.DevicePreviewCaptureOptionsFromJSON)(json['capture']),
     };
 }
 function DevicePreviewSharedRunDtoToJSON(value) {
@@ -105,5 +108,6 @@ function DevicePreviewSharedRunDtoToJSON(value) {
         screenshotCount: value.screenshotCount,
         createdAt: value.createdAt.toISOString(),
         updatedAt: value.updatedAt.toISOString(),
+        capture: (0, _1.DevicePreviewCaptureOptionsToJSON)(value.capture),
     };
 }

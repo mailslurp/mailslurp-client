@@ -29,8 +29,7 @@ var DomainNameRecordLabelEnum;
     DomainNameRecordLabelEnum["SPF"] = "SPF";
     DomainNameRecordLabelEnum["DKIM"] = "DKIM";
     DomainNameRecordLabelEnum["DMARC"] = "DMARC";
-})(DomainNameRecordLabelEnum || (exports.DomainNameRecordLabelEnum = DomainNameRecordLabelEnum = {}));
-/**
+})(DomainNameRecordLabelEnum || (exports.DomainNameRecordLabelEnum = DomainNameRecordLabelEnum = {})); /**
  * @export
  * @enum {string}
  */

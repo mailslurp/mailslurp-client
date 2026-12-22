@@ -37,8 +37,7 @@ var AvailablePhoneNumberDtoPhoneCountryEnum;
     AvailablePhoneNumberDtoPhoneCountryEnum["IL"] = "IL";
     AvailablePhoneNumberDtoPhoneCountryEnum["FI"] = "FI";
     AvailablePhoneNumberDtoPhoneCountryEnum["SE"] = "SE";
-})(AvailablePhoneNumberDtoPhoneCountryEnum || (exports.AvailablePhoneNumberDtoPhoneCountryEnum = AvailablePhoneNumberDtoPhoneCountryEnum = {}));
-/**
+})(AvailablePhoneNumberDtoPhoneCountryEnum || (exports.AvailablePhoneNumberDtoPhoneCountryEnum = AvailablePhoneNumberDtoPhoneCountryEnum = {})); /**
  * @export
  * @enum {string}
  */

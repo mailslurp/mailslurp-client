@@ -35,16 +35,16 @@ function InboxReplierEventProjectionFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        status: !(0, runtime_1.exists)(json, 'status') ? undefined : json['status'],
-        userId: !(0, runtime_1.exists)(json, 'userId') ? undefined : json['userId'],
-        inboxId: !(0, runtime_1.exists)(json, 'inboxId') ? undefined : json['inboxId'],
-        recipients: !(0, runtime_1.exists)(json, 'recipients') ? undefined : json['recipients'],
-        createdAt: new Date(json['createdAt']),
-        emailId: !(0, runtime_1.exists)(json, 'emailId') ? undefined : json['emailId'],
-        sentId: !(0, runtime_1.exists)(json, 'sentId') ? undefined : json['sentId'],
-        replierId: !(0, runtime_1.exists)(json, 'replierId') ? undefined : json['replierId'],
         message: !(0, runtime_1.exists)(json, 'message') ? undefined : json['message'],
         id: !(0, runtime_1.exists)(json, 'id') ? undefined : json['id'],
+        status: !(0, runtime_1.exists)(json, 'status') ? undefined : json['status'],
+        recipients: !(0, runtime_1.exists)(json, 'recipients') ? undefined : json['recipients'],
+        emailId: !(0, runtime_1.exists)(json, 'emailId') ? undefined : json['emailId'],
+        createdAt: new Date(json['createdAt']),
+        userId: !(0, runtime_1.exists)(json, 'userId') ? undefined : json['userId'],
+        inboxId: !(0, runtime_1.exists)(json, 'inboxId') ? undefined : json['inboxId'],
+        sentId: !(0, runtime_1.exists)(json, 'sentId') ? undefined : json['sentId'],
+        replierId: !(0, runtime_1.exists)(json, 'replierId') ? undefined : json['replierId'],
     };
 }
 function InboxReplierEventProjectionToJSON(value) {
@@ -55,15 +55,15 @@ function InboxReplierEventProjectionToJSON(value) {
         return null;
     }
     return {
-        status: value.status,
-        userId: value.userId,
-        inboxId: value.inboxId,
-        recipients: value.recipients,
-        createdAt: value.createdAt.toISOString(),
-        emailId: value.emailId,
-        sentId: value.sentId,
-        replierId: value.replierId,
         message: value.message,
         id: value.id,
+        status: value.status,
+        recipients: value.recipients,
+        emailId: value.emailId,
+        createdAt: value.createdAt.toISOString(),
+        userId: value.userId,
+        inboxId: value.inboxId,
+        sentId: value.sentId,
+        replierId: value.replierId,
     };
 }

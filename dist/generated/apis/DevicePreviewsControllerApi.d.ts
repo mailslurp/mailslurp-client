@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import { CancelDevicePreviewRunOptions, CancelDevicePreviewRunResult, CreateDevicePreviewFeedbackOptions, CreateDevicePreviewHtmlImportOptions, CreateDevicePreviewImportOptions, CreateDevicePreviewIngestAddressOptions, CreateDevicePreviewOptions, CreateDevicePreviewProfileOptions, CreateDevicePreviewRunResult, CreateDevicePreviewShareLinkOptions, DeleteDevicePreviewProfileResult, DeleteDevicePreviewRunResult, DeleteDevicePreviewShareLinkResult, DevicePreviewAccountSettingsDto, DevicePreviewEmailSubmissionDto, DevicePreviewEmailSubmissionWaitResult, DevicePreviewFeedbackDto, DevicePreviewFeedbackListDto, DevicePreviewIngestAddressDto, DevicePreviewIngestRunWaitResult, DevicePreviewNativeTargetAvailabilityListDto, DevicePreviewNativeTargetListDto, DevicePreviewProfileDto, DevicePreviewProviderProgressDto, DevicePreviewRunDto, DevicePreviewRunResultsDto, DevicePreviewRunWaitResult, DevicePreviewShareLinkDto, DevicePreviewSharedResultDto, DevicePreviewSourceEmailDto, PageDevicePreviewRunProjection, RerunDevicePreviewTargetsOptions, RerunDevicePreviewTargetsResult, UpdateDevicePreviewFeedbackOptions, UpdateDevicePreviewIngestDomainOptions, UpdateDevicePreviewProfileOptions } from '../models';
+import { CancelDevicePreviewRunOptions, CancelDevicePreviewRunResult, CreateDevicePreviewFeedbackOptions, CreateDevicePreviewFolderOptions, CreateDevicePreviewHtmlImportOptions, CreateDevicePreviewImportOptions, CreateDevicePreviewIngestAddressOptions, CreateDevicePreviewOptions, CreateDevicePreviewProfileOptions, CreateDevicePreviewReviewDecisionOptions, CreateDevicePreviewRunResult, CreateDevicePreviewShareLinkOptions, DeleteDevicePreviewFolderResult, DeleteDevicePreviewProfileResult, DeleteDevicePreviewRunResult, DeleteDevicePreviewShareLinkResult, DevicePreviewAccountSettingsDto, DevicePreviewEmailSubmissionDto, DevicePreviewEmailSubmissionWaitResult, DevicePreviewFeedbackDto, DevicePreviewFeedbackListDto, DevicePreviewFolderDto, DevicePreviewIngestAddressDto, DevicePreviewIngestRunWaitResult, DevicePreviewNativeTargetAvailabilityListDto, DevicePreviewNativeTargetListDto, DevicePreviewProfileDto, DevicePreviewProviderProgressDto, DevicePreviewReviewDecisionDto, DevicePreviewReviewSummaryDto, DevicePreviewRunDto, DevicePreviewRunResultsDto, DevicePreviewRunWaitResult, DevicePreviewShareLinkDto, DevicePreviewSharedResultDto, DevicePreviewSourceEmailDto, MoveDevicePreviewRunsOptions, MoveDevicePreviewRunsResult, PageDevicePreviewRunProjection, RerunDevicePreviewTargetsOptions, RerunDevicePreviewTargetsResult, UpdateDevicePreviewFeedbackOptions, UpdateDevicePreviewFolderOptions, UpdateDevicePreviewIngestDomainOptions, UpdateDevicePreviewProfileOptions } from '../models';
 export interface CancelDevicePreviewRunRequest {
     runId: string;
     cancelDevicePreviewRunOptions?: CancelDevicePreviewRunOptions;
@@ -18,8 +18,14 @@ export interface CancelDevicePreviewRunRequest {
 export interface CreateDevicePreviewFeedbackRequest {
     createDevicePreviewFeedbackOptions: CreateDevicePreviewFeedbackOptions;
 }
+export interface CreateDevicePreviewFolderRequest {
+    createDevicePreviewFolderOptions: CreateDevicePreviewFolderOptions;
+}
 export interface CreateDevicePreviewImportAddressRequest {
     createDevicePreviewIngestAddressOptions?: CreateDevicePreviewIngestAddressOptions;
+}
+export interface CreateDevicePreviewInboxListRunRequest {
+    runId: string;
 }
 export interface CreateDevicePreviewProfileRequest {
     createDevicePreviewProfileOptions: CreateDevicePreviewProfileOptions;
@@ -41,6 +47,8 @@ export interface CreateDevicePreviewRunFromFileRequest {
     emailAudit?: boolean;
     domainMonitor?: boolean;
     senderDomain?: string;
+    folderId?: string;
+    captureInboxList?: boolean;
 }
 export interface CreateDevicePreviewRunFromHtmlImportRequest {
     createDevicePreviewHtmlImportOptions: CreateDevicePreviewHtmlImportOptions;
@@ -54,16 +62,27 @@ export interface CreateDevicePreviewRunFromMultipartImportRequest {
     externalId?: string;
     allTargets?: boolean;
     targets?: Array<string>;
+    folderId?: string;
+    captureInboxList?: boolean;
 }
 export interface CreateDevicePreviewRunFromRawImportRequest {
     sourceAlias?: string;
     externalId?: string;
     allTargets?: boolean;
     targets?: Array<string>;
+    folderId?: string;
+    captureInboxList?: boolean;
+}
+export interface CreateDevicePreviewRunReviewDecisionRequest {
+    runId: string;
+    createDevicePreviewReviewDecisionOptions: CreateDevicePreviewReviewDecisionOptions;
 }
 export interface CreateDevicePreviewShareLinkRequest {
     runId: string;
     createDevicePreviewShareLinkOptions?: CreateDevicePreviewShareLinkOptions;
+}
+export interface DeleteDevicePreviewFolderRequest {
+    folderId: string;
 }
 export interface DeleteDevicePreviewProfileRequest {
     profileId: string;
@@ -101,6 +120,7 @@ export interface GetDevicePreviewEmailSubmissionsRequest {
     profileId?: string;
     localPart?: string;
     limit?: number;
+    recipientEmailAddress?: string;
 }
 export interface GetDevicePreviewFeedbackRequest {
     feedbackId: string;
@@ -114,6 +134,9 @@ export interface GetDevicePreviewFeedbackItemsRequest {
     provider?: GetDevicePreviewFeedbackItemsProviderEnum;
     category?: GetDevicePreviewFeedbackItemsCategoryEnum;
     search?: string;
+}
+export interface GetDevicePreviewFolderRequest {
+    folderId: string;
 }
 export interface GetDevicePreviewImportAddressRequest {
     sessionId: string;
@@ -129,6 +152,9 @@ export interface GetDevicePreviewRunProviderProgressRequest {
     provider: GetDevicePreviewRunProviderProgressProviderEnum;
 }
 export interface GetDevicePreviewRunResultsRequest {
+    runId: string;
+}
+export interface GetDevicePreviewRunReviewRequest {
     runId: string;
 }
 export interface GetDevicePreviewRunScreenshotRequest {
@@ -152,6 +178,9 @@ export interface GetDevicePreviewRunsForAccountOffsetPaginatedRequest {
     size?: number;
     sort?: GetDevicePreviewRunsForAccountOffsetPaginatedSortEnum;
     hydrateThumbnail?: boolean;
+    folderId?: string;
+    unfiledOnly?: boolean;
+    emailId?: string;
 }
 export interface GetDevicePreviewRunsOffsetPaginatedRequest {
     emailId: string;
@@ -169,6 +198,10 @@ export interface GetDevicePreviewSharedResultRequest {
 export interface GetDevicePreviewSharedResultScreenshotRequest {
     shareToken: string;
     screenshotId: string;
+    variant?: string;
+}
+export interface MoveDevicePreviewRunsRequest {
+    moveDevicePreviewRunsOptions: MoveDevicePreviewRunsOptions;
 }
 export interface RerunDevicePreviewTargetsRequest {
     runId: string;
@@ -180,6 +213,10 @@ export interface UpdateDevicePreviewEmailDomainSubdomainRequest {
 export interface UpdateDevicePreviewFeedbackRequest {
     feedbackId: string;
     updateDevicePreviewFeedbackOptions: UpdateDevicePreviewFeedbackOptions;
+}
+export interface UpdateDevicePreviewFolderRequest {
+    folderId: string;
+    updateDevicePreviewFolderOptions: UpdateDevicePreviewFolderOptions;
 }
 export interface UpdateDevicePreviewProfileRequest {
     profileId: string;
@@ -203,6 +240,7 @@ export interface WaitForDevicePreviewEmailSubmissionsRequest {
     limit?: number;
     timeoutMillis?: number;
     pollIntervalMillis?: number;
+    recipientEmailAddress?: string;
 }
 export interface WaitForDevicePreviewRunRequest {
     runId: string;
@@ -230,6 +268,14 @@ export declare class DevicePreviewsControllerApi extends runtime.BaseAPI {
      */
     createDevicePreviewFeedback(requestParameters: CreateDevicePreviewFeedbackRequest, initOverrides?: RequestInit): Promise<DevicePreviewFeedbackDto>;
     /**
+     * Create a device preview folder
+     */
+    createDevicePreviewFolderRaw(requestParameters: CreateDevicePreviewFolderRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<DevicePreviewFolderDto>>;
+    /**
+     * Create a device preview folder
+     */
+    createDevicePreviewFolder(requestParameters: CreateDevicePreviewFolderRequest, initOverrides?: RequestInit): Promise<DevicePreviewFolderDto>;
+    /**
      * Create a temporary email address for device preview import
      */
     createDevicePreviewImportAddressRaw(requestParameters: CreateDevicePreviewImportAddressRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<DevicePreviewIngestAddressDto>>;
@@ -237,6 +283,16 @@ export declare class DevicePreviewsControllerApi extends runtime.BaseAPI {
      * Create a temporary email address for device preview import
      */
     createDevicePreviewImportAddress(requestParameters: CreateDevicePreviewImportAddressRequest, initOverrides?: RequestInit): Promise<DevicePreviewIngestAddressDto>;
+    /**
+     * Starts a new run of the same email on this run\'s finished email clients that can capture the inbox list. Only each inbox list capture that succeeds is charged, as one render; the clients\' own renders are free. Returns the existing inbox list run for this run when one has not failed.
+     * Capture the inbox list for a device preview run
+     */
+    createDevicePreviewInboxListRunRaw(requestParameters: CreateDevicePreviewInboxListRunRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<CreateDevicePreviewRunResult>>;
+    /**
+     * Starts a new run of the same email on this run\'s finished email clients that can capture the inbox list. Only each inbox list capture that succeeds is charged, as one render; the clients\' own renders are free. Returns the existing inbox list run for this run when one has not failed.
+     * Capture the inbox list for a device preview run
+     */
+    createDevicePreviewInboxListRun(requestParameters: CreateDevicePreviewInboxListRunRequest, initOverrides?: RequestInit): Promise<CreateDevicePreviewRunResult>;
     /**
      * Create a device preview profile
      */
@@ -296,6 +352,14 @@ export declare class DevicePreviewsControllerApi extends runtime.BaseAPI {
      */
     createDevicePreviewRunFromRawImport(requestParameters: CreateDevicePreviewRunFromRawImportRequest, initOverrides?: RequestInit): Promise<CreateDevicePreviewRunResult>;
     /**
+     * Approve a device preview run or request changes
+     */
+    createDevicePreviewRunReviewDecisionRaw(requestParameters: CreateDevicePreviewRunReviewDecisionRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<DevicePreviewReviewDecisionDto>>;
+    /**
+     * Approve a device preview run or request changes
+     */
+    createDevicePreviewRunReviewDecision(requestParameters: CreateDevicePreviewRunReviewDecisionRequest, initOverrides?: RequestInit): Promise<DevicePreviewReviewDecisionDto>;
+    /**
      * Create a share link for a device preview run
      */
     createDevicePreviewShareLinkRaw(requestParameters: CreateDevicePreviewShareLinkRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<DevicePreviewShareLinkDto>>;
@@ -303,6 +367,14 @@ export declare class DevicePreviewsControllerApi extends runtime.BaseAPI {
      * Create a share link for a device preview run
      */
     createDevicePreviewShareLink(requestParameters: CreateDevicePreviewShareLinkRequest, initOverrides?: RequestInit): Promise<DevicePreviewShareLinkDto>;
+    /**
+     * Delete a folder, preserving renders and child folders
+     */
+    deleteDevicePreviewFolderRaw(requestParameters: DeleteDevicePreviewFolderRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<DeleteDevicePreviewFolderResult>>;
+    /**
+     * Delete a folder, preserving renders and child folders
+     */
+    deleteDevicePreviewFolder(requestParameters: DeleteDevicePreviewFolderRequest, initOverrides?: RequestInit): Promise<DeleteDevicePreviewFolderResult>;
     /**
      * Delete a device preview profile
      */
@@ -400,6 +472,22 @@ export declare class DevicePreviewsControllerApi extends runtime.BaseAPI {
      */
     getDevicePreviewFeedbackItems(requestParameters: GetDevicePreviewFeedbackItemsRequest, initOverrides?: RequestInit): Promise<DevicePreviewFeedbackListDto>;
     /**
+     * Get a device preview folder
+     */
+    getDevicePreviewFolderRaw(requestParameters: GetDevicePreviewFolderRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<DevicePreviewFolderDto>>;
+    /**
+     * Get a device preview folder
+     */
+    getDevicePreviewFolder(requestParameters: GetDevicePreviewFolderRequest, initOverrides?: RequestInit): Promise<DevicePreviewFolderDto>;
+    /**
+     * List device preview folders
+     */
+    getDevicePreviewFoldersRaw(initOverrides?: RequestInit): Promise<runtime.ApiResponse<Array<DevicePreviewFolderDto>>>;
+    /**
+     * List device preview folders
+     */
+    getDevicePreviewFolders(initOverrides?: RequestInit): Promise<Array<DevicePreviewFolderDto>>;
+    /**
      * Get temporary device preview import address status
      */
     getDevicePreviewImportAddressRaw(requestParameters: GetDevicePreviewImportAddressRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<DevicePreviewIngestAddressDto>>;
@@ -457,6 +545,14 @@ export declare class DevicePreviewsControllerApi extends runtime.BaseAPI {
      * Get device preview run results
      */
     getDevicePreviewRunResults(requestParameters: GetDevicePreviewRunResultsRequest, initOverrides?: RequestInit): Promise<DevicePreviewRunResultsDto>;
+    /**
+     * Get the review status and decision history of a device preview run
+     */
+    getDevicePreviewRunReviewRaw(requestParameters: GetDevicePreviewRunReviewRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<DevicePreviewReviewSummaryDto>>;
+    /**
+     * Get the review status and decision history of a device preview run
+     */
+    getDevicePreviewRunReview(requestParameters: GetDevicePreviewRunReviewRequest, initOverrides?: RequestInit): Promise<DevicePreviewReviewSummaryDto>;
     /**
      * Get a device preview screenshot image
      */
@@ -540,6 +636,14 @@ export declare class DevicePreviewsControllerApi extends runtime.BaseAPI {
      */
     getDevicePreviewTargets(initOverrides?: RequestInit): Promise<DevicePreviewNativeTargetListDto>;
     /**
+     * Move device preview runs to a folder or Unfiled
+     */
+    moveDevicePreviewRunsRaw(requestParameters: MoveDevicePreviewRunsRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<MoveDevicePreviewRunsResult>>;
+    /**
+     * Move device preview runs to a folder or Unfiled
+     */
+    moveDevicePreviewRuns(requestParameters: MoveDevicePreviewRunsRequest, initOverrides?: RequestInit): Promise<MoveDevicePreviewRunsResult>;
+    /**
      * Set failedOnly=false to rerun a successful target. Successful targets consume their configured credit cost again.
      * Rerun selected device preview targets in the same run
      */
@@ -565,6 +669,14 @@ export declare class DevicePreviewsControllerApi extends runtime.BaseAPI {
      * Update device preview feedback
      */
     updateDevicePreviewFeedback(requestParameters: UpdateDevicePreviewFeedbackRequest, initOverrides?: RequestInit): Promise<DevicePreviewFeedbackDto>;
+    /**
+     * Rename or move a device preview folder
+     */
+    updateDevicePreviewFolderRaw(requestParameters: UpdateDevicePreviewFolderRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<DevicePreviewFolderDto>>;
+    /**
+     * Rename or move a device preview folder
+     */
+    updateDevicePreviewFolder(requestParameters: UpdateDevicePreviewFolderRequest, initOverrides?: RequestInit): Promise<DevicePreviewFolderDto>;
     /**
      * Update a device preview profile
      */

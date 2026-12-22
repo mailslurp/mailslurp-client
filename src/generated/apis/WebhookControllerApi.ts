@@ -1568,9 +1568,8 @@ export class WebhookControllerApi extends runtime.BaseAPI {
   async getTestWebhookPayloadBounceRecipient(
     initOverrides?: RequestInit
   ): Promise<WebhookBounceRecipientPayload> {
-    const response = await this.getTestWebhookPayloadBounceRecipientRaw(
-      initOverrides
-    );
+    const response =
+      await this.getTestWebhookPayloadBounceRecipientRaw(initOverrides);
     return await response.value();
   }
 
@@ -1609,9 +1608,8 @@ export class WebhookControllerApi extends runtime.BaseAPI {
   async getTestWebhookPayloadDeliveryStatus(
     initOverrides?: RequestInit
   ): Promise<WebhookDeliveryStatusPayload> {
-    const response = await this.getTestWebhookPayloadDeliveryStatusRaw(
-      initOverrides
-    );
+    const response =
+      await this.getTestWebhookPayloadDeliveryStatusRaw(initOverrides);
     return await response.value();
   }
 
@@ -1650,9 +1648,8 @@ export class WebhookControllerApi extends runtime.BaseAPI {
   async getTestWebhookPayloadEmailOpened(
     initOverrides?: RequestInit
   ): Promise<WebhookEmailOpenedPayload> {
-    const response = await this.getTestWebhookPayloadEmailOpenedRaw(
-      initOverrides
-    );
+    const response =
+      await this.getTestWebhookPayloadEmailOpenedRaw(initOverrides);
     return await response.value();
   }
 
@@ -1691,9 +1688,8 @@ export class WebhookControllerApi extends runtime.BaseAPI {
   async getTestWebhookPayloadEmailRead(
     initOverrides?: RequestInit
   ): Promise<WebhookEmailReadPayload> {
-    const response = await this.getTestWebhookPayloadEmailReadRaw(
-      initOverrides
-    );
+    const response =
+      await this.getTestWebhookPayloadEmailReadRaw(initOverrides);
     return await response.value();
   }
 
@@ -1789,9 +1785,8 @@ export class WebhookControllerApi extends runtime.BaseAPI {
   async getTestWebhookPayloadNewAITransformResult(
     initOverrides?: RequestInit
   ): Promise<WebhookNewAITransformResultPayload> {
-    const response = await this.getTestWebhookPayloadNewAITransformResultRaw(
-      initOverrides
-    );
+    const response =
+      await this.getTestWebhookPayloadNewAITransformResultRaw(initOverrides);
     return await response.value();
   }
 
@@ -1830,9 +1825,8 @@ export class WebhookControllerApi extends runtime.BaseAPI {
   async getTestWebhookPayloadNewAttachment(
     initOverrides?: RequestInit
   ): Promise<WebhookNewAttachmentPayload> {
-    const response = await this.getTestWebhookPayloadNewAttachmentRaw(
-      initOverrides
-    );
+    const response =
+      await this.getTestWebhookPayloadNewAttachmentRaw(initOverrides);
     return await response.value();
   }
 
@@ -1871,9 +1865,8 @@ export class WebhookControllerApi extends runtime.BaseAPI {
   async getTestWebhookPayloadNewContact(
     initOverrides?: RequestInit
   ): Promise<WebhookNewContactPayload> {
-    const response = await this.getTestWebhookPayloadNewContactRaw(
-      initOverrides
-    );
+    const response =
+      await this.getTestWebhookPayloadNewContactRaw(initOverrides);
     return await response.value();
   }
 
@@ -2285,9 +2278,8 @@ export class WebhookControllerApi extends runtime.BaseAPI {
   async getWebhookResultsUnseenErrorCount(
     initOverrides?: RequestInit
   ): Promise<UnseenErrorCountDto> {
-    const response = await this.getWebhookResultsUnseenErrorCountRaw(
-      initOverrides
-    );
+    const response =
+      await this.getWebhookResultsUnseenErrorCountRaw(initOverrides);
     return await response.value();
   }
 
@@ -2847,6 +2839,12 @@ export enum GetAllAccountWebhooksEventTypeEnum {
   BOUNCE_RECIPIENT = 'BOUNCE_RECIPIENT',
   NEW_SMS = 'NEW_SMS',
   NEW_GUEST_USER = 'NEW_GUEST_USER',
+  TRACKED_EMAIL_OPENED = 'TRACKED_EMAIL_OPENED',
+  TRACKED_LINK_CLICKED = 'TRACKED_LINK_CLICKED',
+  TRACKED_EMAIL_REPLIED = 'TRACKED_EMAIL_REPLIED',
+  DEVICE_PREVIEW_COMPLETED = 'DEVICE_PREVIEW_COMPLETED',
+  DEVICE_PREVIEW_REVIEWED = 'DEVICE_PREVIEW_REVIEWED',
+  INBOX_PLACEMENT_COMPLETED = 'INBOX_PLACEMENT_COMPLETED',
 }
 /**
  * @export
@@ -2889,6 +2887,12 @@ export enum GetAllWebhookEndpointsEventTypeEnum {
   BOUNCE_RECIPIENT = 'BOUNCE_RECIPIENT',
   NEW_SMS = 'NEW_SMS',
   NEW_GUEST_USER = 'NEW_GUEST_USER',
+  TRACKED_EMAIL_OPENED = 'TRACKED_EMAIL_OPENED',
+  TRACKED_LINK_CLICKED = 'TRACKED_LINK_CLICKED',
+  TRACKED_EMAIL_REPLIED = 'TRACKED_EMAIL_REPLIED',
+  DEVICE_PREVIEW_COMPLETED = 'DEVICE_PREVIEW_COMPLETED',
+  DEVICE_PREVIEW_REVIEWED = 'DEVICE_PREVIEW_REVIEWED',
+  INBOX_PLACEMENT_COMPLETED = 'INBOX_PLACEMENT_COMPLETED',
 }
 /**
  * @export
@@ -2926,6 +2930,12 @@ export enum GetAllWebhookResultsEventNameEnum {
   BOUNCE_RECIPIENT = 'BOUNCE_RECIPIENT',
   NEW_SMS = 'NEW_SMS',
   NEW_GUEST_USER = 'NEW_GUEST_USER',
+  TRACKED_EMAIL_OPENED = 'TRACKED_EMAIL_OPENED',
+  TRACKED_LINK_CLICKED = 'TRACKED_LINK_CLICKED',
+  TRACKED_EMAIL_REPLIED = 'TRACKED_EMAIL_REPLIED',
+  DEVICE_PREVIEW_COMPLETED = 'DEVICE_PREVIEW_COMPLETED',
+  DEVICE_PREVIEW_REVIEWED = 'DEVICE_PREVIEW_REVIEWED',
+  INBOX_PLACEMENT_COMPLETED = 'INBOX_PLACEMENT_COMPLETED',
 }
 /**
  * @export
@@ -2960,6 +2970,12 @@ export enum GetAllWebhooksEventTypeEnum {
   BOUNCE_RECIPIENT = 'BOUNCE_RECIPIENT',
   NEW_SMS = 'NEW_SMS',
   NEW_GUEST_USER = 'NEW_GUEST_USER',
+  TRACKED_EMAIL_OPENED = 'TRACKED_EMAIL_OPENED',
+  TRACKED_LINK_CLICKED = 'TRACKED_LINK_CLICKED',
+  TRACKED_EMAIL_REPLIED = 'TRACKED_EMAIL_REPLIED',
+  DEVICE_PREVIEW_COMPLETED = 'DEVICE_PREVIEW_COMPLETED',
+  DEVICE_PREVIEW_REVIEWED = 'DEVICE_PREVIEW_REVIEWED',
+  INBOX_PLACEMENT_COMPLETED = 'INBOX_PLACEMENT_COMPLETED',
 }
 /**
  * @export
@@ -3003,6 +3019,12 @@ export enum GetInboxWebhooksPaginatedEventTypeEnum {
   BOUNCE_RECIPIENT = 'BOUNCE_RECIPIENT',
   NEW_SMS = 'NEW_SMS',
   NEW_GUEST_USER = 'NEW_GUEST_USER',
+  TRACKED_EMAIL_OPENED = 'TRACKED_EMAIL_OPENED',
+  TRACKED_LINK_CLICKED = 'TRACKED_LINK_CLICKED',
+  TRACKED_EMAIL_REPLIED = 'TRACKED_EMAIL_REPLIED',
+  DEVICE_PREVIEW_COMPLETED = 'DEVICE_PREVIEW_COMPLETED',
+  DEVICE_PREVIEW_REVIEWED = 'DEVICE_PREVIEW_REVIEWED',
+  INBOX_PLACEMENT_COMPLETED = 'INBOX_PLACEMENT_COMPLETED',
 }
 /**
  * @export
@@ -3021,6 +3043,12 @@ export enum GetJsonSchemaForWebhookEventEventEnum {
   BOUNCE_RECIPIENT = 'BOUNCE_RECIPIENT',
   NEW_SMS = 'NEW_SMS',
   NEW_GUEST_USER = 'NEW_GUEST_USER',
+  TRACKED_EMAIL_OPENED = 'TRACKED_EMAIL_OPENED',
+  TRACKED_LINK_CLICKED = 'TRACKED_LINK_CLICKED',
+  TRACKED_EMAIL_REPLIED = 'TRACKED_EMAIL_REPLIED',
+  DEVICE_PREVIEW_COMPLETED = 'DEVICE_PREVIEW_COMPLETED',
+  DEVICE_PREVIEW_REVIEWED = 'DEVICE_PREVIEW_REVIEWED',
+  INBOX_PLACEMENT_COMPLETED = 'INBOX_PLACEMENT_COMPLETED',
 }
 /**
  * @export
@@ -3047,6 +3075,12 @@ export enum GetPhoneNumberWebhooksPaginatedEventTypeEnum {
   BOUNCE_RECIPIENT = 'BOUNCE_RECIPIENT',
   NEW_SMS = 'NEW_SMS',
   NEW_GUEST_USER = 'NEW_GUEST_USER',
+  TRACKED_EMAIL_OPENED = 'TRACKED_EMAIL_OPENED',
+  TRACKED_LINK_CLICKED = 'TRACKED_LINK_CLICKED',
+  TRACKED_EMAIL_REPLIED = 'TRACKED_EMAIL_REPLIED',
+  DEVICE_PREVIEW_COMPLETED = 'DEVICE_PREVIEW_COMPLETED',
+  DEVICE_PREVIEW_REVIEWED = 'DEVICE_PREVIEW_REVIEWED',
+  INBOX_PLACEMENT_COMPLETED = 'INBOX_PLACEMENT_COMPLETED',
 }
 /**
  * @export
@@ -3073,6 +3107,12 @@ export enum GetTestWebhookPayloadEventNameEnum {
   BOUNCE_RECIPIENT = 'BOUNCE_RECIPIENT',
   NEW_SMS = 'NEW_SMS',
   NEW_GUEST_USER = 'NEW_GUEST_USER',
+  TRACKED_EMAIL_OPENED = 'TRACKED_EMAIL_OPENED',
+  TRACKED_LINK_CLICKED = 'TRACKED_LINK_CLICKED',
+  TRACKED_EMAIL_REPLIED = 'TRACKED_EMAIL_REPLIED',
+  DEVICE_PREVIEW_COMPLETED = 'DEVICE_PREVIEW_COMPLETED',
+  DEVICE_PREVIEW_REVIEWED = 'DEVICE_PREVIEW_REVIEWED',
+  INBOX_PLACEMENT_COMPLETED = 'INBOX_PLACEMENT_COMPLETED',
 }
 /**
  * @export
@@ -3110,6 +3150,12 @@ export enum GetWebhookResultsEventNameEnum {
   BOUNCE_RECIPIENT = 'BOUNCE_RECIPIENT',
   NEW_SMS = 'NEW_SMS',
   NEW_GUEST_USER = 'NEW_GUEST_USER',
+  TRACKED_EMAIL_OPENED = 'TRACKED_EMAIL_OPENED',
+  TRACKED_LINK_CLICKED = 'TRACKED_LINK_CLICKED',
+  TRACKED_EMAIL_REPLIED = 'TRACKED_EMAIL_REPLIED',
+  DEVICE_PREVIEW_COMPLETED = 'DEVICE_PREVIEW_COMPLETED',
+  DEVICE_PREVIEW_REVIEWED = 'DEVICE_PREVIEW_REVIEWED',
+  INBOX_PLACEMENT_COMPLETED = 'INBOX_PLACEMENT_COMPLETED',
 }
 /**
  * @export

@@ -30,25 +30,37 @@ export interface TotpDeviceProjection {
    * @type {number}
    * @memberof TotpDeviceProjection
    */
-  digits?: number | null;
+  period?: number | null;
   /**
    *
    * @type {number}
    * @memberof TotpDeviceProjection
    */
-  period?: number | null;
+  digits?: number | null;
   /**
    *
    * @type {string}
    * @memberof TotpDeviceProjection
    */
-  username?: string | null;
+  name?: string | null;
+  /**
+   *
+   * @type {string}
+   * @memberof TotpDeviceProjection
+   */
+  id: string;
   /**
    *
    * @type {Date}
    * @memberof TotpDeviceProjection
    */
   createdAt: Date;
+  /**
+   *
+   * @type {string}
+   * @memberof TotpDeviceProjection
+   */
+  username?: string | null;
   /**
    *
    * @type {Date}
@@ -67,18 +79,6 @@ export interface TotpDeviceProjection {
    * @memberof TotpDeviceProjection
    */
   issuer?: string | null;
-  /**
-   *
-   * @type {string}
-   * @memberof TotpDeviceProjection
-   */
-  name?: string | null;
-  /**
-   *
-   * @type {string}
-   * @memberof TotpDeviceProjection
-   */
-  id: string;
 }
 
 export function TotpDeviceProjectionFromJSON(json: any): TotpDeviceProjection {
@@ -94,19 +94,19 @@ export function TotpDeviceProjectionFromJSONTyped(
   }
   return {
     algorithm: !exists(json, 'algorithm') ? undefined : json['algorithm'],
-    digits: !exists(json, 'digits') ? undefined : json['digits'],
     period: !exists(json, 'period') ? undefined : json['period'],
-    username: !exists(json, 'username') ? undefined : json['username'],
+    digits: !exists(json, 'digits') ? undefined : json['digits'],
+    name: !exists(json, 'name') ? undefined : json['name'],
+    id: json['id'],
     createdAt: new Date(json['createdAt']),
+    username: !exists(json, 'username') ? undefined : json['username'],
     updatedAt: new Date(json['updatedAt']),
     expiresAt: !exists(json, 'expiresAt')
       ? undefined
       : json['expiresAt'] === null
-      ? null
-      : new Date(json['expiresAt']),
+        ? null
+        : new Date(json['expiresAt']),
     issuer: !exists(json, 'issuer') ? undefined : json['issuer'],
-    name: !exists(json, 'name') ? undefined : json['name'],
-    id: json['id'],
   };
 }
 
@@ -121,19 +121,19 @@ export function TotpDeviceProjectionToJSON(
   }
   return {
     algorithm: value.algorithm,
-    digits: value.digits,
     period: value.period,
-    username: value.username,
+    digits: value.digits,
+    name: value.name,
+    id: value.id,
     createdAt: value.createdAt.toISOString(),
+    username: value.username,
     updatedAt: value.updatedAt.toISOString(),
     expiresAt:
       value.expiresAt === undefined
         ? undefined
         : value.expiresAt === null
-        ? null
-        : value.expiresAt.toISOString(),
+          ? null
+          : value.expiresAt.toISOString(),
     issuer: value.issuer,
-    name: value.name,
-    id: value.id,
   };
 }

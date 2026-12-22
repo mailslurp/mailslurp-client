@@ -25,9 +25,9 @@ function SenderProjectionFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        name: !(0, runtime_1.exists)(json, 'name') ? undefined : json['name'],
         emailAddress: json['emailAddress'],
         rawValue: json['rawValue'],
-        name: !(0, runtime_1.exists)(json, 'name') ? undefined : json['name'],
     };
 }
 function SenderProjectionToJSON(value) {
@@ -38,8 +38,8 @@ function SenderProjectionToJSON(value) {
         return null;
     }
     return {
+        name: value.name,
         emailAddress: value.emailAddress,
         rawValue: value.rawValue,
-        name: value.name,
     };
 }

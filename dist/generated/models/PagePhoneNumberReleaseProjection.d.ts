@@ -33,13 +33,13 @@ export interface PagePhoneNumberReleaseProjection {
      * @type {number}
      * @memberof PagePhoneNumberReleaseProjection
      */
-    totalPages: number;
+    totalElements: number;
     /**
      *
      * @type {number}
      * @memberof PagePhoneNumberReleaseProjection
      */
-    totalElements: number;
+    totalPages: number;
     /**
      *
      * @type {boolean}
@@ -51,13 +51,13 @@ export interface PagePhoneNumberReleaseProjection {
      * @type {number}
      * @memberof PagePhoneNumberReleaseProjection
      */
-    number?: number;
+    size?: number;
     /**
      *
-     * @type {boolean}
+     * @type {number}
      * @memberof PagePhoneNumberReleaseProjection
      */
-    first?: boolean;
+    number?: number;
     /**
      *
      * @type {SortObject}
@@ -66,16 +66,16 @@ export interface PagePhoneNumberReleaseProjection {
     sort?: SortObject;
     /**
      *
-     * @type {number}
+     * @type {boolean}
      * @memberof PagePhoneNumberReleaseProjection
      */
-    numberOfElements?: number;
+    first?: boolean;
     /**
      *
      * @type {number}
      * @memberof PagePhoneNumberReleaseProjection
      */
-    size?: number;
+    numberOfElements?: number;
     /**
      *
      * @type {boolean}

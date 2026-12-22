@@ -14,6 +14,10 @@
 
 import { exists, mapValues } from '../runtime';
 import {
+  DevicePreviewCaptureOptions,
+  DevicePreviewCaptureOptionsFromJSON,
+  DevicePreviewCaptureOptionsFromJSONTyped,
+  DevicePreviewCaptureOptionsToJSON,
   DevicePreviewQaBundleDto,
   DevicePreviewQaBundleDtoFromJSON,
   DevicePreviewQaBundleDtoFromJSONTyped,
@@ -246,6 +250,24 @@ export interface DevicePreviewRunDto {
    * @memberof DevicePreviewRunDto
    */
   qaBundle?: DevicePreviewQaBundleDto | null;
+  /**
+   * Included whole runs used, when a run credit has settled.
+   * @type {number}
+   * @memberof DevicePreviewRunDto
+   */
+  includedRunsUsed?: number | null;
+  /**
+   *
+   * @type {string}
+   * @memberof DevicePreviewRunDto
+   */
+  folderId?: string | null;
+  /**
+   *
+   * @type {DevicePreviewCaptureOptions}
+   * @memberof DevicePreviewRunDto
+   */
+  capture?: DevicePreviewCaptureOptions | null;
 }
 
 /**
@@ -258,8 +280,7 @@ export enum DevicePreviewRunDtoSourceTypeEnum {
   DEVICE_PREVIEW_INGEST = 'DEVICE_PREVIEW_INGEST',
   PUBLIC_FREE_TEST = 'PUBLIC_FREE_TEST',
   GUIDED_TOUR = 'GUIDED_TOUR',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -366,6 +387,13 @@ export function DevicePreviewRunDtoFromJSONTyped(
     qaBundle: !exists(json, 'qaBundle')
       ? undefined
       : DevicePreviewQaBundleDtoFromJSON(json['qaBundle']),
+    includedRunsUsed: !exists(json, 'includedRunsUsed')
+      ? undefined
+      : json['includedRunsUsed'],
+    folderId: !exists(json, 'folderId') ? undefined : json['folderId'],
+    capture: !exists(json, 'capture')
+      ? undefined
+      : DevicePreviewCaptureOptionsFromJSON(json['capture']),
   };
 }
 
@@ -415,5 +443,8 @@ export function DevicePreviewRunDtoToJSON(
     updatedAt: value.updatedAt.toISOString(),
     thumbnail: DevicePreviewRunThumbnailDtoToJSON(value.thumbnail),
     qaBundle: DevicePreviewQaBundleDtoToJSON(value.qaBundle),
+    includedRunsUsed: value.includedRunsUsed,
+    folderId: value.folderId,
+    capture: DevicePreviewCaptureOptionsToJSON(value.capture),
   };
 }

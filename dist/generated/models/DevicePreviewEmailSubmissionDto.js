@@ -29,8 +29,7 @@ var DevicePreviewEmailSubmissionDtoStatusEnum;
     DevicePreviewEmailSubmissionDtoStatusEnum["INSPECTION_READY"] = "INSPECTION_READY";
     DevicePreviewEmailSubmissionDtoStatusEnum["RUN_CREATED"] = "RUN_CREATED";
     DevicePreviewEmailSubmissionDtoStatusEnum["FAILED"] = "FAILED";
-})(DevicePreviewEmailSubmissionDtoStatusEnum || (exports.DevicePreviewEmailSubmissionDtoStatusEnum = DevicePreviewEmailSubmissionDtoStatusEnum = {}));
-/**
+})(DevicePreviewEmailSubmissionDtoStatusEnum || (exports.DevicePreviewEmailSubmissionDtoStatusEnum = DevicePreviewEmailSubmissionDtoStatusEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -52,6 +51,7 @@ var DevicePreviewEmailSubmissionDtoFailureCodeEnum;
     DevicePreviewEmailSubmissionDtoFailureCodeEnum["W_401_MULTIPLE_ACCOUNTS"] = "W_401_MULTIPLE_ACCOUNTS";
     DevicePreviewEmailSubmissionDtoFailureCodeEnum["W_402_ACCOUNT_PAYMENT_OVERDUE"] = "W_402_ACCOUNT_PAYMENT_OVERDUE";
     DevicePreviewEmailSubmissionDtoFailureCodeEnum["W_403_FORBIDDEN"] = "W_403_FORBIDDEN";
+    DevicePreviewEmailSubmissionDtoFailureCodeEnum["W_403_ORGANIZATION_PLAN_RESTRICTED"] = "W_403_ORGANIZATION_PLAN_RESTRICTED";
     DevicePreviewEmailSubmissionDtoFailureCodeEnum["W_403_FORBIDDEN_PHONE_NUMBER"] = "W_403_FORBIDDEN_PHONE_NUMBER";
     DevicePreviewEmailSubmissionDtoFailureCodeEnum["W_403_PHONE_VERIFICATION_GEO_BLOCKED"] = "W_403_PHONE_VERIFICATION_GEO_BLOCKED";
     DevicePreviewEmailSubmissionDtoFailureCodeEnum["W_403_SAML_IP_ADDRESS_NOT_ALLOWED"] = "W_403_SAML_IP_ADDRESS_NOT_ALLOWED";
@@ -60,6 +60,7 @@ var DevicePreviewEmailSubmissionDtoFailureCodeEnum;
     DevicePreviewEmailSubmissionDtoFailureCodeEnum["W_409_CONFLICT"] = "W_409_CONFLICT";
     DevicePreviewEmailSubmissionDtoFailureCodeEnum["W_409_ORGANIZATION_EMAIL_LOGIN_DISABLED"] = "W_409_ORGANIZATION_EMAIL_LOGIN_DISABLED";
     DevicePreviewEmailSubmissionDtoFailureCodeEnum["W_409_PERSONAL_ACCOUNT_RESTRICTED_BY_ORGANIZATION"] = "W_409_PERSONAL_ACCOUNT_RESTRICTED_BY_ORGANIZATION";
+    DevicePreviewEmailSubmissionDtoFailureCodeEnum["W_409_ACCOUNT_DELETION_NOTICE"] = "W_409_ACCOUNT_DELETION_NOTICE";
     DevicePreviewEmailSubmissionDtoFailureCodeEnum["W_409_LINK_ACCESS_BLOCKED"] = "W_409_LINK_ACCESS_BLOCKED";
     DevicePreviewEmailSubmissionDtoFailureCodeEnum["W_409_SUBSCRIPTION_TRIAL_NOT_AVAILABLE"] = "W_409_SUBSCRIPTION_TRIAL_NOT_AVAILABLE";
     DevicePreviewEmailSubmissionDtoFailureCodeEnum["W_409_SUBSCRIPTION_TRIAL_ACCOUNT_INELIGIBLE"] = "W_409_SUBSCRIPTION_TRIAL_ACCOUNT_INELIGIBLE";
@@ -90,6 +91,10 @@ var DevicePreviewEmailSubmissionDtoFailureCodeEnum;
     DevicePreviewEmailSubmissionDtoFailureCodeEnum["W_429_PHONE_NUMBER_LIMIT_REACHED"] = "W_429_PHONE_NUMBER_LIMIT_REACHED";
     DevicePreviewEmailSubmissionDtoFailureCodeEnum["W_429_AGENT_CONNECTION_LIMIT_REACHED"] = "W_429_AGENT_CONNECTION_LIMIT_REACHED";
     DevicePreviewEmailSubmissionDtoFailureCodeEnum["W_429_SUBSCRIPTION_LIMIT_REACHED"] = "W_429_SUBSCRIPTION_LIMIT_REACHED";
+    DevicePreviewEmailSubmissionDtoFailureCodeEnum["W_426_TRACKING_FREE_LIMIT_REACHED"] = "W_426_TRACKING_FREE_LIMIT_REACHED";
+    DevicePreviewEmailSubmissionDtoFailureCodeEnum["W_426_TRACKING_ALLOWANCE_REACHED"] = "W_426_TRACKING_ALLOWANCE_REACHED";
+    DevicePreviewEmailSubmissionDtoFailureCodeEnum["W_426_TRACKING_SPEND_CAP_REACHED"] = "W_426_TRACKING_SPEND_CAP_REACHED";
+    DevicePreviewEmailSubmissionDtoFailureCodeEnum["W_426_TRACKING_BATCH_TOO_LARGE_FOR_REMAINING"] = "W_426_TRACKING_BATCH_TOO_LARGE_FOR_REMAINING";
     DevicePreviewEmailSubmissionDtoFailureCodeEnum["W_429_SUBSCRIPTION_LIMIT_REACHED_FEATURE_BULK_CREATE"] = "W_429_SUBSCRIPTION_LIMIT_REACHED_FEATURE_BULK_CREATE";
     DevicePreviewEmailSubmissionDtoFailureCodeEnum["W_429_SUBSCRIPTION_LIMIT_REACHED_FEATURE_BULK_SEND"] = "W_429_SUBSCRIPTION_LIMIT_REACHED_FEATURE_BULK_SEND";
     DevicePreviewEmailSubmissionDtoFailureCodeEnum["W_429_SUBSCRIPTION_LIMIT_REACHED_FEATURE_BULK_DELETE"] = "W_429_SUBSCRIPTION_LIMIT_REACHED_FEATURE_BULK_DELETE";

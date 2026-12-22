@@ -49,6 +49,18 @@ export interface FreeInboxMessageDto {
    * @memberof FreeInboxMessageDto
    */
   receivedAt: Date;
+  /**
+   *
+   * @type {string}
+   * @memberof FreeInboxMessageDto
+   */
+  code?: string | null;
+  /**
+   *
+   * @type {Array<string>}
+   * @memberof FreeInboxMessageDto
+   */
+  links: Array<string>;
 }
 
 export function FreeInboxMessageDtoFromJSON(json: any): FreeInboxMessageDto {
@@ -68,6 +80,8 @@ export function FreeInboxMessageDtoFromJSONTyped(
     subject: json['subject'],
     text: json['text'],
     receivedAt: new Date(json['receivedAt']),
+    code: !exists(json, 'code') ? undefined : json['code'],
+    links: json['links'],
   };
 }
 
@@ -86,5 +100,7 @@ export function FreeInboxMessageDtoToJSON(
     subject: value.subject,
     text: value.text,
     receivedAt: value.receivedAt.toISOString(),
+    code: value.code,
+    links: value.links,
   };
 }

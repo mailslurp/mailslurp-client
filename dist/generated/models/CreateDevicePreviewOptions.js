@@ -31,6 +31,10 @@ function CreateDevicePreviewOptionsFromJSONTyped(json, ignoreDiscriminator) {
         qa: !(0, runtime_1.exists)(json, 'qa')
             ? undefined
             : (0, _1.CreateDevicePreviewQaOptionsFromJSON)(json['qa']),
+        folderId: !(0, runtime_1.exists)(json, 'folderId') ? undefined : json['folderId'],
+        capture: !(0, runtime_1.exists)(json, 'capture')
+            ? undefined
+            : (0, _1.DevicePreviewCaptureOptionsFromJSON)(json['capture']),
     };
 }
 function CreateDevicePreviewOptionsToJSON(value) {
@@ -44,5 +48,7 @@ function CreateDevicePreviewOptionsToJSON(value) {
         targets: value.targets,
         allTargets: value.allTargets,
         qa: (0, _1.CreateDevicePreviewQaOptionsToJSON)(value.qa),
+        folderId: value.folderId,
+        capture: (0, _1.DevicePreviewCaptureOptionsToJSON)(value.capture),
     };
 }

@@ -20,6 +20,24 @@ export interface GuestPortalUserProjection {
      * @type {string}
      * @memberof GuestPortalUserProjection
      */
+    name?: string | null;
+    /**
+     *
+     * @type {string}
+     * @memberof GuestPortalUserProjection
+     */
+    id: string;
+    /**
+     *
+     * @type {Date}
+     * @memberof GuestPortalUserProjection
+     */
+    createdAt: Date;
+    /**
+     *
+     * @type {string}
+     * @memberof GuestPortalUserProjection
+     */
     username: string;
     /**
      *
@@ -35,10 +53,10 @@ export interface GuestPortalUserProjection {
     inboxId?: string | null;
     /**
      *
-     * @type {Date}
+     * @type {string}
      * @memberof GuestPortalUserProjection
      */
-    createdAt: Date;
+    emailAddress?: string | null;
     /**
      *
      * @type {Date}
@@ -50,25 +68,7 @@ export interface GuestPortalUserProjection {
      * @type {string}
      * @memberof GuestPortalUserProjection
      */
-    emailAddress?: string | null;
-    /**
-     *
-     * @type {string}
-     * @memberof GuestPortalUserProjection
-     */
     portalId: string;
-    /**
-     *
-     * @type {string}
-     * @memberof GuestPortalUserProjection
-     */
-    name?: string | null;
-    /**
-     *
-     * @type {string}
-     * @memberof GuestPortalUserProjection
-     */
-    id: string;
 }
 export declare function GuestPortalUserProjectionFromJSON(json: any): GuestPortalUserProjection;
 export declare function GuestPortalUserProjectionFromJSONTyped(json: any, ignoreDiscriminator: boolean): GuestPortalUserProjection;

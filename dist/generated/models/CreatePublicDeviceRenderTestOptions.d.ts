@@ -40,7 +40,8 @@ export interface CreatePublicDeviceRenderTestOptions {
  */
 export declare enum CreatePublicDeviceRenderTestOptionsPreviewModeEnum {
     DEVICE_RENDER = "DEVICE_RENDER",
-    LIGHT_DARK = "LIGHT_DARK"
+    LIGHT_DARK = "LIGHT_DARK",
+    INBOX_LIST = "INBOX_LIST"
 }
 export declare function CreatePublicDeviceRenderTestOptionsFromJSON(json: any): CreatePublicDeviceRenderTestOptions;
 export declare function CreatePublicDeviceRenderTestOptionsFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreatePublicDeviceRenderTestOptions;

@@ -24,6 +24,12 @@ export interface BounceProjection {
    * @type {string}
    * @memberof BounceProjection
    */
+  id?: string | null;
+  /**
+   *
+   * @type {string}
+   * @memberof BounceProjection
+   */
   subject?: string | null;
   /**
    *
@@ -49,12 +55,6 @@ export interface BounceProjection {
    * @memberof BounceProjection
    */
   bounceMta?: string | null;
-  /**
-   *
-   * @type {string}
-   * @memberof BounceProjection
-   */
-  id?: string | null;
 }
 
 export function BounceProjectionFromJSON(json: any): BounceProjection {
@@ -69,12 +69,12 @@ export function BounceProjectionFromJSONTyped(
     return json;
   }
   return {
+    id: !exists(json, 'id') ? undefined : json['id'],
     subject: !exists(json, 'subject') ? undefined : json['subject'],
     createdAt: new Date(json['createdAt']),
     sender: json['sender'],
     bounceType: !exists(json, 'bounceType') ? undefined : json['bounceType'],
     bounceMta: !exists(json, 'bounceMta') ? undefined : json['bounceMta'],
-    id: !exists(json, 'id') ? undefined : json['id'],
   };
 }
 
@@ -86,11 +86,11 @@ export function BounceProjectionToJSON(value?: BounceProjection | null): any {
     return null;
   }
   return {
+    id: value.id,
     subject: value.subject,
     createdAt: value.createdAt.toISOString(),
     sender: value.sender,
     bounceType: value.bounceType,
     bounceMta: value.bounceMta,
-    id: value.id,
   };
 }

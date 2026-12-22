@@ -96,8 +96,7 @@ export interface WaitForSmsConditions {
 export declare enum WaitForSmsConditionsCountTypeEnum {
     EXACTLY = "EXACTLY",
     ATLEAST = "ATLEAST"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

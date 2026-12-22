@@ -21,6 +21,12 @@ export interface SentEmailProjection {
      * @type {string}
      * @memberof SentEmailProjection
      */
+    from?: string | null;
+    /**
+     *
+     * @type {string}
+     * @memberof SentEmailProjection
+     */
     id: string;
     /**
      *
@@ -33,19 +39,7 @@ export interface SentEmailProjection {
      * @type {string}
      * @memberof SentEmailProjection
      */
-    from?: string | null;
-    /**
-     *
-     * @type {string}
-     * @memberof SentEmailProjection
-     */
     userId: string;
-    /**
-     *
-     * @type {string}
-     * @memberof SentEmailProjection
-     */
-    inboxId: string;
     /**
      *
      * @type {EmailRecipients}
@@ -66,6 +60,24 @@ export interface SentEmailProjection {
     subject?: string | null;
     /**
      *
+     * @type {Date}
+     * @memberof SentEmailProjection
+     */
+    createdAt: Date;
+    /**
+     *
+     * @type {string}
+     * @memberof SentEmailProjection
+     */
+    inboxId: string;
+    /**
+     *
+     * @type {Array<string>}
+     * @memberof SentEmailProjection
+     */
+    to?: Array<string> | null;
+    /**
+     *
      * @type {string}
      * @memberof SentEmailProjection
      */
@@ -76,18 +88,6 @@ export interface SentEmailProjection {
      * @memberof SentEmailProjection
      */
     bodyExcerpt?: string | null;
-    /**
-     *
-     * @type {Array<string>}
-     * @memberof SentEmailProjection
-     */
-    to?: Array<string> | null;
-    /**
-     *
-     * @type {Date}
-     * @memberof SentEmailProjection
-     */
-    createdAt: Date;
     /**
      *
      * @type {Array<string>}
@@ -114,6 +114,12 @@ export interface SentEmailProjection {
     inReplyTo?: string | null;
     /**
      *
+     * @type {boolean}
+     * @memberof SentEmailProjection
+     */
+    virtualSend: boolean;
+    /**
+     *
      * @type {Sender}
      * @memberof SentEmailProjection
      */
@@ -124,12 +130,6 @@ export interface SentEmailProjection {
      * @memberof SentEmailProjection
      */
     bodyMD5Hash?: string | null;
-    /**
-     *
-     * @type {boolean}
-     * @memberof SentEmailProjection
-     */
-    virtualSend: boolean;
 }
 export declare function SentEmailProjectionFromJSON(json: any): SentEmailProjection;
 export declare function SentEmailProjectionFromJSONTyped(json: any, ignoreDiscriminator: boolean): SentEmailProjection;

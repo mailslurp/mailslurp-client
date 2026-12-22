@@ -70,13 +70,13 @@ export function PostmasterTrafficStatsListDtoFromJSONTyped(
     startDate: !exists(json, 'startDate')
       ? undefined
       : json['startDate'] === null
-      ? null
-      : new Date(json['startDate']),
+        ? null
+        : new Date(json['startDate']),
     endDate: !exists(json, 'endDate')
       ? undefined
       : json['endDate'] === null
-      ? null
-      : new Date(json['endDate']),
+        ? null
+        : new Date(json['endDate']),
     stats: (json['stats'] as Array<any>).map(PostmasterTrafficStatsDtoFromJSON),
   };
 }
@@ -96,14 +96,14 @@ export function PostmasterTrafficStatsListDtoToJSON(
       value.startDate === undefined
         ? undefined
         : value.startDate === null
-        ? null
-        : value.startDate.toISOString().substr(0, 10),
+          ? null
+          : value.startDate.toISOString().substr(0, 10),
     endDate:
       value.endDate === undefined
         ? undefined
         : value.endDate === null
-        ? null
-        : value.endDate.toISOString().substr(0, 10),
+          ? null
+          : value.endDate.toISOString().substr(0, 10),
     stats: (value.stats as Array<any>).map(PostmasterTrafficStatsDtoToJSON),
   };
 }

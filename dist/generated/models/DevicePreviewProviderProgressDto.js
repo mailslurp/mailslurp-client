@@ -27,8 +27,7 @@ var DevicePreviewProviderProgressDtoProviderEnum;
     DevicePreviewProviderProgressDtoProviderEnum["GMAIL"] = "GMAIL";
     DevicePreviewProviderProgressDtoProviderEnum["OUTLOOK"] = "OUTLOOK";
     DevicePreviewProviderProgressDtoProviderEnum["YAHOO"] = "YAHOO";
-})(DevicePreviewProviderProgressDtoProviderEnum || (exports.DevicePreviewProviderProgressDtoProviderEnum = DevicePreviewProviderProgressDtoProviderEnum = {}));
-/**
+})(DevicePreviewProviderProgressDtoProviderEnum || (exports.DevicePreviewProviderProgressDtoProviderEnum = DevicePreviewProviderProgressDtoProviderEnum = {})); /**
  * @export
  * @enum {string}
  */

@@ -27,8 +27,7 @@ var CreateRulesetOptionsScopeEnum;
     CreateRulesetOptionsScopeEnum["SENDING_EMAILS"] = "SENDING_EMAILS";
     CreateRulesetOptionsScopeEnum["RECEIVING_SMS"] = "RECEIVING_SMS";
     CreateRulesetOptionsScopeEnum["SENDING_SMS"] = "SENDING_SMS";
-})(CreateRulesetOptionsScopeEnum || (exports.CreateRulesetOptionsScopeEnum = CreateRulesetOptionsScopeEnum = {}));
-/**
+})(CreateRulesetOptionsScopeEnum || (exports.CreateRulesetOptionsScopeEnum = CreateRulesetOptionsScopeEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -39,6 +38,10 @@ var CreateRulesetOptionsActionEnum;
     CreateRulesetOptionsActionEnum["FILTER_REMOVE"] = "FILTER_REMOVE";
     CreateRulesetOptionsActionEnum["BOUNCE_SOFT"] = "BOUNCE_SOFT";
     CreateRulesetOptionsActionEnum["BOUNCE_HARD"] = "BOUNCE_HARD";
+    CreateRulesetOptionsActionEnum["BOUNCE_MAILBOX_FULL"] = "BOUNCE_MAILBOX_FULL";
+    CreateRulesetOptionsActionEnum["BOUNCE_POLICY_REJECTED"] = "BOUNCE_POLICY_REJECTED";
+    CreateRulesetOptionsActionEnum["BOUNCE_MESSAGE_TOO_LARGE"] = "BOUNCE_MESSAGE_TOO_LARGE";
+    CreateRulesetOptionsActionEnum["BOUNCE_TEMPORARILY_UNAVAILABLE"] = "BOUNCE_TEMPORARILY_UNAVAILABLE";
 })(CreateRulesetOptionsActionEnum || (exports.CreateRulesetOptionsActionEnum = CreateRulesetOptionsActionEnum = {}));
 function CreateRulesetOptionsFromJSON(json) {
     return CreateRulesetOptionsFromJSONTyped(json, false);

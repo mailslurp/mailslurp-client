@@ -210,8 +210,7 @@ export declare enum CampaignProbeRunDtoStatusEnum {
     HEALTHY = "HEALTHY",
     WARNING = "WARNING",
     FAILED = "FAILED"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

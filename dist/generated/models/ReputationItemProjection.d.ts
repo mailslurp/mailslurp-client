@@ -32,6 +32,12 @@ export interface ReputationItemProjection {
      * @type {string}
      * @memberof ReputationItemProjection
      */
+    id: string;
+    /**
+     *
+     * @type {string}
+     * @memberof ReputationItemProjection
+     */
     source?: string | null;
     /**
      *
@@ -45,12 +51,6 @@ export interface ReputationItemProjection {
      * @memberof ReputationItemProjection
      */
     recipient?: string | null;
-    /**
-     *
-     * @type {string}
-     * @memberof ReputationItemProjection
-     */
-    id: string;
 }
 /**
  * @export
@@ -59,8 +59,7 @@ export interface ReputationItemProjection {
 export declare enum ReputationItemProjectionReputationTypeEnum {
     COMPLAINT = "COMPLAINT",
     BOUNCE = "BOUNCE"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

@@ -20,13 +20,13 @@ export interface PhoneMessageThreadProjection {
      * @type {string}
      * @memberof PhoneMessageThreadProjection
      */
-    phoneNumber?: string | null;
+    phoneNumberId: string;
     /**
      *
      * @type {string}
      * @memberof PhoneMessageThreadProjection
      */
-    phoneNumberId: string;
+    phoneNumber?: string | null;
     /**
      *
      * @type {string}

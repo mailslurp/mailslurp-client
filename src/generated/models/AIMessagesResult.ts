@@ -68,16 +68,16 @@ export interface AIMessagesResult {
   readonly summary: string;
   /**
    *
-   * @type {Array<string>}
-   * @memberof AIMessagesResult
-   */
-  readonly unsatisfiedExpectationIds: Array<string>;
-  /**
-   *
    * @type {boolean}
    * @memberof AIMessagesResult
    */
   readonly successful: boolean;
+  /**
+   *
+   * @type {Array<string>}
+   * @memberof AIMessagesResult
+   */
+  readonly unsatisfiedExpectationIds: Array<string>;
 }
 
 /**
@@ -118,8 +118,8 @@ export function AIMessagesResultFromJSONTyped(
     usage: AIMessageUsageFromJSON(json['usage']),
     elapsedMs: json['elapsedMs'],
     summary: json['summary'],
-    unsatisfiedExpectationIds: json['unsatisfiedExpectationIds'],
     successful: json['successful'],
+    unsatisfiedExpectationIds: json['unsatisfiedExpectationIds'],
   };
 }
 

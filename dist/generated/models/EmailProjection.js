@@ -26,37 +26,37 @@ function EmailProjectionFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        threadId: !(0, runtime_1.exists)(json, 'threadId') ? undefined : json['threadId'],
         from: json['from'],
-        inboxId: json['inboxId'],
+        id: json['id'],
+        threadId: !(0, runtime_1.exists)(json, 'threadId') ? undefined : json['threadId'],
         recipients: !(0, runtime_1.exists)(json, 'recipients')
             ? undefined
             : (0, _1.EmailRecipientsFromJSON)(json['recipients']),
         attachments: !(0, runtime_1.exists)(json, 'attachments') ? undefined : json['attachments'],
         read: json['read'],
         subject: !(0, runtime_1.exists)(json, 'subject') ? undefined : json['subject'],
-        sizeBytes: !(0, runtime_1.exists)(json, 'sizeBytes') ? undefined : json['sizeBytes'],
+        createdAt: new Date(json['createdAt']),
+        inboxId: json['inboxId'],
+        bodyPartContentTypes: !(0, runtime_1.exists)(json, 'bodyPartContentTypes')
+            ? undefined
+            : json['bodyPartContentTypes'],
+        to: json['to'],
+        favourite: !(0, runtime_1.exists)(json, 'favourite') ? undefined : json['favourite'],
+        domainId: !(0, runtime_1.exists)(json, 'domainId') ? undefined : json['domainId'],
         textExcerpt: !(0, runtime_1.exists)(json, 'textExcerpt') ? undefined : json['textExcerpt'],
         bodyExcerpt: !(0, runtime_1.exists)(json, 'bodyExcerpt') ? undefined : json['bodyExcerpt'],
-        to: json['to'],
-        createdAt: new Date(json['createdAt']),
         cc: !(0, runtime_1.exists)(json, 'cc') ? undefined : json['cc'],
         bcc: !(0, runtime_1.exists)(json, 'bcc') ? undefined : json['bcc'],
         messageId: !(0, runtime_1.exists)(json, 'messageId') ? undefined : json['messageId'],
         inReplyTo: !(0, runtime_1.exists)(json, 'inReplyTo') ? undefined : json['inReplyTo'],
-        favourite: !(0, runtime_1.exists)(json, 'favourite') ? undefined : json['favourite'],
+        sizeBytes: !(0, runtime_1.exists)(json, 'sizeBytes') ? undefined : json['sizeBytes'],
         sender: !(0, runtime_1.exists)(json, 'sender')
             ? undefined
             : (0, _1.SenderFromJSON)(json['sender']),
-        domainId: !(0, runtime_1.exists)(json, 'domainId') ? undefined : json['domainId'],
-        bodyPartContentTypes: !(0, runtime_1.exists)(json, 'bodyPartContentTypes')
-            ? undefined
-            : json['bodyPartContentTypes'],
         bodyMD5Hash: !(0, runtime_1.exists)(json, 'bodyMD5Hash') ? undefined : json['bodyMD5Hash'],
         plusAddress: !(0, runtime_1.exists)(json, 'plusAddress') ? undefined : json['plusAddress'],
         imapUid: !(0, runtime_1.exists)(json, 'imapUid') ? undefined : json['imapUid'],
         teamAccess: json['teamAccess'],
-        id: json['id'],
     };
 }
 function EmailProjectionToJSON(value) {
@@ -67,30 +67,30 @@ function EmailProjectionToJSON(value) {
         return null;
     }
     return {
-        threadId: value.threadId,
         from: value.from,
-        inboxId: value.inboxId,
+        id: value.id,
+        threadId: value.threadId,
         recipients: (0, _1.EmailRecipientsToJSON)(value.recipients),
         attachments: value.attachments,
         read: value.read,
         subject: value.subject,
-        sizeBytes: value.sizeBytes,
+        createdAt: value.createdAt.toISOString(),
+        inboxId: value.inboxId,
+        bodyPartContentTypes: value.bodyPartContentTypes,
+        to: value.to,
+        favourite: value.favourite,
+        domainId: value.domainId,
         textExcerpt: value.textExcerpt,
         bodyExcerpt: value.bodyExcerpt,
-        to: value.to,
-        createdAt: value.createdAt.toISOString(),
         cc: value.cc,
         bcc: value.bcc,
         messageId: value.messageId,
         inReplyTo: value.inReplyTo,
-        favourite: value.favourite,
+        sizeBytes: value.sizeBytes,
         sender: (0, _1.SenderToJSON)(value.sender),
-        domainId: value.domainId,
-        bodyPartContentTypes: value.bodyPartContentTypes,
         bodyMD5Hash: value.bodyMD5Hash,
         plusAddress: value.plusAddress,
         imapUid: value.imapUid,
         teamAccess: value.teamAccess,
-        id: value.id,
     };
 }

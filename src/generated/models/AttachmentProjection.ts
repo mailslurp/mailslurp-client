@@ -26,11 +26,29 @@ export interface AttachmentProjection {
    */
   contentLength?: number | null;
   /**
+   *
+   * @type {string}
+   * @memberof AttachmentProjection
+   */
+  name?: string | null;
+  /**
+   * ID
+   * @type {string}
+   * @memberof AttachmentProjection
+   */
+  id: string;
+  /**
    * Content type of attachment.
    * @type {string}
    * @memberof AttachmentProjection
    */
   contentType?: string | null;
+  /**
+   *
+   * @type {Date}
+   * @memberof AttachmentProjection
+   */
+  createdAt: Date;
   /**
    *
    * @type {string}
@@ -50,18 +68,6 @@ export interface AttachmentProjection {
    */
   contentId?: string | null;
   /**
-   *
-   * @type {Date}
-   * @memberof AttachmentProjection
-   */
-  createdAt: Date;
-  /**
-   *
-   * @type {Date}
-   * @memberof AttachmentProjection
-   */
-  updatedAt: Date;
-  /**
    * Attachment ID
    * @type {string}
    * @memberof AttachmentProjection
@@ -69,16 +75,10 @@ export interface AttachmentProjection {
   attachmentId: string;
   /**
    *
-   * @type {string}
+   * @type {Date}
    * @memberof AttachmentProjection
    */
-  name?: string | null;
-  /**
-   * ID
-   * @type {string}
-   * @memberof AttachmentProjection
-   */
-  id: string;
+  updatedAt: Date;
 }
 
 export function AttachmentProjectionFromJSON(json: any): AttachmentProjection {
@@ -96,15 +96,15 @@ export function AttachmentProjectionFromJSONTyped(
     contentLength: !exists(json, 'contentLength')
       ? undefined
       : json['contentLength'],
+    name: !exists(json, 'name') ? undefined : json['name'],
+    id: json['id'],
     contentType: !exists(json, 'contentType') ? undefined : json['contentType'],
+    createdAt: new Date(json['createdAt']),
     userId: json['userId'],
     inboxId: !exists(json, 'inboxId') ? undefined : json['inboxId'],
     contentId: !exists(json, 'contentId') ? undefined : json['contentId'],
-    createdAt: new Date(json['createdAt']),
-    updatedAt: new Date(json['updatedAt']),
     attachmentId: json['attachmentId'],
-    name: !exists(json, 'name') ? undefined : json['name'],
-    id: json['id'],
+    updatedAt: new Date(json['updatedAt']),
   };
 }
 
@@ -119,14 +119,14 @@ export function AttachmentProjectionToJSON(
   }
   return {
     contentLength: value.contentLength,
+    name: value.name,
+    id: value.id,
     contentType: value.contentType,
+    createdAt: value.createdAt.toISOString(),
     userId: value.userId,
     inboxId: value.inboxId,
     contentId: value.contentId,
-    createdAt: value.createdAt.toISOString(),
-    updatedAt: value.updatedAt.toISOString(),
     attachmentId: value.attachmentId,
-    name: value.name,
-    id: value.id,
+    updatedAt: value.updatedAt.toISOString(),
   };
 }

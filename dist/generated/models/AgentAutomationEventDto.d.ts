@@ -121,7 +121,10 @@ export declare enum AgentAutomationEventDtoTypeEnum {
     AGENT_SMS_REPLY_COMPLETED = "AGENT_SMS_REPLY_COMPLETED",
     AGENT_DRAFT_CREATED = "AGENT_DRAFT_CREATED",
     AGENT_DRAFT_SENT = "AGENT_DRAFT_SENT",
-    AGENT_ACTION_FAILED = "AGENT_ACTION_FAILED"
+    AGENT_ACTION_FAILED = "AGENT_ACTION_FAILED",
+    TRACKED_EMAIL_OPENED = "TRACKED_EMAIL_OPENED",
+    TRACKED_LINK_CLICKED = "TRACKED_LINK_CLICKED",
+    TRACKED_EMAIL_REPLIED = "TRACKED_EMAIL_REPLIED"
 }
 export declare function AgentAutomationEventDtoFromJSON(json: any): AgentAutomationEventDto;
 export declare function AgentAutomationEventDtoFromJSONTyped(json: any, ignoreDiscriminator: boolean): AgentAutomationEventDto;

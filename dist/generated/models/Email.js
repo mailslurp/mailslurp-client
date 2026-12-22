@@ -68,8 +68,8 @@ function EmailFromJSONTyped(json, ignoreDiscriminator) {
         inReplyTo: !(0, runtime_1.exists)(json, 'inReplyTo') ? undefined : json['inReplyTo'],
         favourite: !(0, runtime_1.exists)(json, 'favourite') ? undefined : json['favourite'],
         sizeBytes: !(0, runtime_1.exists)(json, 'sizeBytes') ? undefined : json['sizeBytes'],
-        html: !(0, runtime_1.exists)(json, 'html') ? undefined : json['html'],
-        xampHtml: !(0, runtime_1.exists)(json, 'xampHtml') ? undefined : json['xampHtml'],
+        hTML: !(0, runtime_1.exists)(json, 'HTML') ? undefined : json['HTML'],
+        xAmpHtml: !(0, runtime_1.exists)(json, 'XAmpHtml') ? undefined : json['XAmpHtml'],
     };
 }
 function EmailToJSON(value) {
@@ -114,7 +114,7 @@ function EmailToJSON(value) {
         inReplyTo: value.inReplyTo,
         favourite: value.favourite,
         sizeBytes: value.sizeBytes,
-        html: value.html,
-        xampHtml: value.xampHtml,
+        HTML: value.hTML,
+        XAmpHtml: value.xAmpHtml,
     };
 }

@@ -113,13 +113,13 @@ export function DmarcReportMetadataFromJSONTyped(
     dateRangeBegin: !exists(json, 'dateRangeBegin')
       ? undefined
       : json['dateRangeBegin'] === null
-      ? null
-      : new Date(json['dateRangeBegin']),
+        ? null
+        : new Date(json['dateRangeBegin']),
     dateRangeEnd: !exists(json, 'dateRangeEnd')
       ? undefined
       : json['dateRangeEnd'] === null
-      ? null
-      : new Date(json['dateRangeEnd']),
+        ? null
+        : new Date(json['dateRangeEnd']),
   };
 }
 
@@ -146,13 +146,13 @@ export function DmarcReportMetadataToJSON(
       value.dateRangeBegin === undefined
         ? undefined
         : value.dateRangeBegin === null
-        ? null
-        : value.dateRangeBegin.toISOString(),
+          ? null
+          : value.dateRangeBegin.toISOString(),
     dateRangeEnd:
       value.dateRangeEnd === undefined
         ? undefined
         : value.dateRangeEnd === null
-        ? null
-        : value.dateRangeEnd.toISOString(),
+          ? null
+          : value.dateRangeEnd.toISOString(),
   };
 }

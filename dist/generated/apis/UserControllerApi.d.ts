@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import { CreateInboxRetentionPolicyForAccountOptions, CreateInboxRetentionPolicyOptions, EmptyResponseDto, InboxRetentionPoliciesDto, InboxRetentionPolicyDto, InboxRetentionPolicyOptionalDto, InboxRetentionPolicyRunDto, JsonNode, PageEntityAutomationItems, PageEntityEventItems, PageEntityFavouriteItems, PageInboxRetentionPolicyRunProjection, UpdateInboxRetentionPolicyOptions, UserInfoDto, UserStorageInsightsDto } from '../models';
+import { CreateInboxRetentionPolicyForAccountOptions, CreateInboxRetentionPolicyOptions, EmptyResponseDto, InboxRetentionPoliciesDto, InboxRetentionPolicyDto, InboxRetentionPolicyOptionalDto, InboxRetentionPolicyRunDto, PageEntityAutomationItems, PageEntityEventItems, PageEntityFavouriteItems, PageInboxRetentionPolicyRunProjection, UpdateInboxRetentionPolicyOptions, UserInfoDto, UserStorageInsightsDto } from '../models';
 export interface CreateInboxRetentionPolicyRequest {
     createInboxRetentionPolicyOptions: CreateInboxRetentionPolicyOptions;
 }
@@ -64,7 +64,7 @@ export interface GetInboxRetentionPolicyRunsRequest {
 }
 export interface GetJsonPropertyAsStringRequest {
     property: string;
-    jsonNode: JsonNode;
+    body: object;
 }
 export interface GetUserStorageInsightsRequest {
     limit?: number;

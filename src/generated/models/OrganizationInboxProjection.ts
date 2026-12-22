@@ -130,8 +130,7 @@ export interface OrganizationInboxProjection {
 export enum OrganizationInboxProjectionInboxTypeEnum {
   HTTP_INBOX = 'HTTP_INBOX',
   SMTP_INBOX = 'SMTP_INBOX',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -144,8 +143,7 @@ export enum OrganizationInboxProjectionFunctionsAsEnum {
   GUIDED_TOUR = 'GUIDED_TOUR',
   GUEST = 'GUEST',
   OAUTH_CONNECTION_GMAIL = 'OAUTH_CONNECTION_GMAIL',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -197,8 +195,8 @@ export function OrganizationInboxProjectionFromJSONTyped(
     expiresAt: !exists(json, 'expiresAt')
       ? undefined
       : json['expiresAt'] === null
-      ? null
-      : new Date(json['expiresAt']),
+        ? null
+        : new Date(json['expiresAt']),
     accountRegion: !exists(json, 'accountRegion')
       ? undefined
       : json['accountRegion'],
@@ -236,8 +234,8 @@ export function OrganizationInboxProjectionToJSON(
       value.expiresAt === undefined
         ? undefined
         : value.expiresAt === null
-        ? null
-        : value.expiresAt.toISOString(),
+          ? null
+          : value.expiresAt.toISOString(),
     accountRegion: value.accountRegion,
     mergedIntoInboxId: value.mergedIntoInboxId,
   };

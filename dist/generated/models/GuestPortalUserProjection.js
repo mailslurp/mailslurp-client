@@ -25,17 +25,17 @@ function GuestPortalUserProjectionFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        name: !(0, runtime_1.exists)(json, 'name') ? undefined : json['name'],
+        id: json['id'],
+        createdAt: new Date(json['createdAt']),
         username: json['username'],
         userId: json['userId'],
         inboxId: !(0, runtime_1.exists)(json, 'inboxId') ? undefined : json['inboxId'],
-        createdAt: new Date(json['createdAt']),
-        updatedAt: new Date(json['updatedAt']),
         emailAddress: !(0, runtime_1.exists)(json, 'emailAddress')
             ? undefined
             : json['emailAddress'],
+        updatedAt: new Date(json['updatedAt']),
         portalId: json['portalId'],
-        name: !(0, runtime_1.exists)(json, 'name') ? undefined : json['name'],
-        id: json['id'],
     };
 }
 function GuestPortalUserProjectionToJSON(value) {
@@ -46,14 +46,14 @@ function GuestPortalUserProjectionToJSON(value) {
         return null;
     }
     return {
+        name: value.name,
+        id: value.id,
+        createdAt: value.createdAt.toISOString(),
         username: value.username,
         userId: value.userId,
         inboxId: value.inboxId,
-        createdAt: value.createdAt.toISOString(),
-        updatedAt: value.updatedAt.toISOString(),
         emailAddress: value.emailAddress,
+        updatedAt: value.updatedAt.toISOString(),
         portalId: value.portalId,
-        name: value.name,
-        id: value.id,
     };
 }

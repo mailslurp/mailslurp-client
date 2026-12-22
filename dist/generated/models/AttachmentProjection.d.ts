@@ -22,11 +22,29 @@ export interface AttachmentProjection {
      */
     contentLength?: number | null;
     /**
+     *
+     * @type {string}
+     * @memberof AttachmentProjection
+     */
+    name?: string | null;
+    /**
+     * ID
+     * @type {string}
+     * @memberof AttachmentProjection
+     */
+    id: string;
+    /**
      * Content type of attachment.
      * @type {string}
      * @memberof AttachmentProjection
      */
     contentType?: string | null;
+    /**
+     *
+     * @type {Date}
+     * @memberof AttachmentProjection
+     */
+    createdAt: Date;
     /**
      *
      * @type {string}
@@ -46,18 +64,6 @@ export interface AttachmentProjection {
      */
     contentId?: string | null;
     /**
-     *
-     * @type {Date}
-     * @memberof AttachmentProjection
-     */
-    createdAt: Date;
-    /**
-     *
-     * @type {Date}
-     * @memberof AttachmentProjection
-     */
-    updatedAt: Date;
-    /**
      * Attachment ID
      * @type {string}
      * @memberof AttachmentProjection
@@ -65,16 +71,10 @@ export interface AttachmentProjection {
     attachmentId: string;
     /**
      *
-     * @type {string}
+     * @type {Date}
      * @memberof AttachmentProjection
      */
-    name?: string | null;
-    /**
-     * ID
-     * @type {string}
-     * @memberof AttachmentProjection
-     */
-    id: string;
+    updatedAt: Date;
 }
 export declare function AttachmentProjectionFromJSON(json: any): AttachmentProjection;
 export declare function AttachmentProjectionFromJSONTyped(json: any, ignoreDiscriminator: boolean): AttachmentProjection;

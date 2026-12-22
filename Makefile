@@ -20,17 +20,19 @@ test: test-deps
 spec:
 	op plugin run aws -- s3 cp s3://api-spec.mailslurp.com/swagger.json $(SPEC_URL)
 
-generate: spec bin/openapi-generator-cli.jar
-	sudo rm -rf src/generated
+# Use a local public spec while the next API release is pending.
+generate: $(if $(LOCAL_SPEC),$(LOCAL_SPEC),spec) bin/openapi-generator-cli.jar
+	rm -rf src/generated
 	mkdir -p src/generated
 	java -jar ./bin/openapi-generator-cli.jar generate \
-		--input-spec $(SPEC_URL) \
+		--input-spec "$(if $(LOCAL_SPEC),$(LOCAL_SPEC),$(SPEC_URL))" \
 		--generator-name typescript-fetch \
-	    --skip-validate-spec \
+		--skip-validate-spec \
 		--output src/generated -p 'enumPropertyNaming=original,typescriptThreePlus=true,useSingleRequestParameter=true'
+	node scripts/finalize-generated.js
 
 generate-local:
-	SPEC_URL="~/projects/ms2/ms2-api/build/swagger/swagger.json" $(MAKE) generate
+	$(MAKE) generate LOCAL_SPEC=../ms2-api/build/swagger/swagger.json
 
 fmt: node_modules
 	npm run fmt

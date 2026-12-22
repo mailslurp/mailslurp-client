@@ -25,13 +25,13 @@ function BounceRecipientProjectionFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        id: !(0, runtime_1.exists)(json, 'id') ? undefined : json['id'],
         status: !(0, runtime_1.exists)(json, 'status') ? undefined : json['status'],
         createdAt: new Date(json['createdAt']),
-        action: !(0, runtime_1.exists)(json, 'action') ? undefined : json['action'],
         recipient: json['recipient'],
+        action: !(0, runtime_1.exists)(json, 'action') ? undefined : json['action'],
         bounceType: !(0, runtime_1.exists)(json, 'bounceType') ? undefined : json['bounceType'],
         sentEmailId: !(0, runtime_1.exists)(json, 'sentEmailId') ? undefined : json['sentEmailId'],
-        id: !(0, runtime_1.exists)(json, 'id') ? undefined : json['id'],
     };
 }
 function BounceRecipientProjectionToJSON(value) {
@@ -42,12 +42,12 @@ function BounceRecipientProjectionToJSON(value) {
         return null;
     }
     return {
+        id: value.id,
         status: value.status,
         createdAt: value.createdAt.toISOString(),
-        action: value.action,
         recipient: value.recipient,
+        action: value.action,
         bounceType: value.bounceType,
         sentEmailId: value.sentEmailId,
-        id: value.id,
     };
 }

@@ -113,8 +113,8 @@ export function DeliverabilityEntityResultPageDtoFromJSONTyped(
     nextRefreshAt: !exists(json, 'nextRefreshAt')
       ? undefined
       : json['nextRefreshAt'] === null
-      ? null
-      : new Date(json['nextRefreshAt']),
+        ? null
+        : new Date(json['nextRefreshAt']),
   };
 }
 
@@ -142,7 +142,7 @@ export function DeliverabilityEntityResultPageDtoToJSON(
       value.nextRefreshAt === undefined
         ? undefined
         : value.nextRefreshAt === null
-        ? null
-        : value.nextRefreshAt.toISOString(),
+          ? null
+          : value.nextRefreshAt.toISOString(),
   };
 }

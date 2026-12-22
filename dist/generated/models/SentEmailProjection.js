@@ -26,29 +26,29 @@ function SentEmailProjectionFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        from: !(0, runtime_1.exists)(json, 'from') ? undefined : json['from'],
         id: json['id'],
         threadId: !(0, runtime_1.exists)(json, 'threadId') ? undefined : json['threadId'],
-        from: !(0, runtime_1.exists)(json, 'from') ? undefined : json['from'],
         userId: json['userId'],
-        inboxId: json['inboxId'],
         recipients: !(0, runtime_1.exists)(json, 'recipients')
             ? undefined
             : (0, _1.EmailRecipientsFromJSON)(json['recipients']),
         attachments: !(0, runtime_1.exists)(json, 'attachments') ? undefined : json['attachments'],
         subject: !(0, runtime_1.exists)(json, 'subject') ? undefined : json['subject'],
+        createdAt: new Date(json['createdAt']),
+        inboxId: json['inboxId'],
+        to: !(0, runtime_1.exists)(json, 'to') ? undefined : json['to'],
         textExcerpt: !(0, runtime_1.exists)(json, 'textExcerpt') ? undefined : json['textExcerpt'],
         bodyExcerpt: !(0, runtime_1.exists)(json, 'bodyExcerpt') ? undefined : json['bodyExcerpt'],
-        to: !(0, runtime_1.exists)(json, 'to') ? undefined : json['to'],
-        createdAt: new Date(json['createdAt']),
         cc: !(0, runtime_1.exists)(json, 'cc') ? undefined : json['cc'],
         bcc: !(0, runtime_1.exists)(json, 'bcc') ? undefined : json['bcc'],
         messageId: !(0, runtime_1.exists)(json, 'messageId') ? undefined : json['messageId'],
         inReplyTo: !(0, runtime_1.exists)(json, 'inReplyTo') ? undefined : json['inReplyTo'],
+        virtualSend: json['virtualSend'],
         sender: !(0, runtime_1.exists)(json, 'sender')
             ? undefined
             : (0, _1.SenderFromJSON)(json['sender']),
         bodyMD5Hash: !(0, runtime_1.exists)(json, 'bodyMD5Hash') ? undefined : json['bodyMD5Hash'],
-        virtualSend: json['virtualSend'],
     };
 }
 function SentEmailProjectionToJSON(value) {
@@ -59,24 +59,24 @@ function SentEmailProjectionToJSON(value) {
         return null;
     }
     return {
+        from: value.from,
         id: value.id,
         threadId: value.threadId,
-        from: value.from,
         userId: value.userId,
-        inboxId: value.inboxId,
         recipients: (0, _1.EmailRecipientsToJSON)(value.recipients),
         attachments: value.attachments,
         subject: value.subject,
+        createdAt: value.createdAt.toISOString(),
+        inboxId: value.inboxId,
+        to: value.to,
         textExcerpt: value.textExcerpt,
         bodyExcerpt: value.bodyExcerpt,
-        to: value.to,
-        createdAt: value.createdAt.toISOString(),
         cc: value.cc,
         bcc: value.bcc,
         messageId: value.messageId,
         inReplyTo: value.inReplyTo,
+        virtualSend: value.virtualSend,
         sender: (0, _1.SenderToJSON)(value.sender),
         bodyMD5Hash: value.bodyMD5Hash,
-        virtualSend: value.virtualSend,
     };
 }

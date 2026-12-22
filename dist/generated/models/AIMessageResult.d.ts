@@ -143,8 +143,7 @@ export declare enum AIMessageResultStatusEnum {
     PROVIDER_ERROR = "PROVIDER_ERROR",
     PROVIDER_TIMEOUT = "PROVIDER_TIMEOUT",
     INVALID_OUTPUT = "INVALID_OUTPUT"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

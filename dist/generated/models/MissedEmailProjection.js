@@ -26,10 +26,10 @@ function MissedEmailProjectionFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         from: !(0, runtime_1.exists)(json, 'from') ? undefined : json['from'],
-        userId: !(0, runtime_1.exists)(json, 'userId') ? undefined : json['userId'],
+        id: json['id'],
         subject: !(0, runtime_1.exists)(json, 'subject') ? undefined : json['subject'],
         createdAt: new Date(json['createdAt']),
-        id: json['id'],
+        userId: !(0, runtime_1.exists)(json, 'userId') ? undefined : json['userId'],
     };
 }
 function MissedEmailProjectionToJSON(value) {
@@ -41,9 +41,9 @@ function MissedEmailProjectionToJSON(value) {
     }
     return {
         from: value.from,
-        userId: value.userId,
+        id: value.id,
         subject: value.subject,
         createdAt: value.createdAt.toISOString(),
-        id: value.id,
+        userId: value.userId,
     };
 }

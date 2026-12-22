@@ -32,8 +32,7 @@ var PublicDeviceRenderTestDtoStatusEnum;
     PublicDeviceRenderTestDtoStatusEnum["REJECTED"] = "REJECTED";
     PublicDeviceRenderTestDtoStatusEnum["FAILED"] = "FAILED";
     PublicDeviceRenderTestDtoStatusEnum["EXPIRED"] = "EXPIRED";
-})(PublicDeviceRenderTestDtoStatusEnum || (exports.PublicDeviceRenderTestDtoStatusEnum = PublicDeviceRenderTestDtoStatusEnum = {}));
-/**
+})(PublicDeviceRenderTestDtoStatusEnum || (exports.PublicDeviceRenderTestDtoStatusEnum = PublicDeviceRenderTestDtoStatusEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -41,6 +40,7 @@ var PublicDeviceRenderTestDtoPreviewModeEnum;
 (function (PublicDeviceRenderTestDtoPreviewModeEnum) {
     PublicDeviceRenderTestDtoPreviewModeEnum["DEVICE_RENDER"] = "DEVICE_RENDER";
     PublicDeviceRenderTestDtoPreviewModeEnum["LIGHT_DARK"] = "LIGHT_DARK";
+    PublicDeviceRenderTestDtoPreviewModeEnum["INBOX_LIST"] = "INBOX_LIST";
 })(PublicDeviceRenderTestDtoPreviewModeEnum || (exports.PublicDeviceRenderTestDtoPreviewModeEnum = PublicDeviceRenderTestDtoPreviewModeEnum = {}));
 function PublicDeviceRenderTestDtoFromJSON(json) {
     return PublicDeviceRenderTestDtoFromJSONTyped(json, false);

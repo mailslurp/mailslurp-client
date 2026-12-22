@@ -18,6 +18,10 @@ import {
   CreateDevicePreviewQaOptionsFromJSON,
   CreateDevicePreviewQaOptionsFromJSONTyped,
   CreateDevicePreviewQaOptionsToJSON,
+  DevicePreviewCaptureOptions,
+  DevicePreviewCaptureOptionsFromJSON,
+  DevicePreviewCaptureOptionsFromJSONTyped,
+  DevicePreviewCaptureOptionsToJSON,
 } from './';
 
 /**
@@ -44,6 +48,18 @@ export interface CreateDevicePreviewOptions {
    * @memberof CreateDevicePreviewOptions
    */
   qa?: CreateDevicePreviewQaOptions | null;
+  /**
+   * Optional folder for organizing the render. Missing folders leave the render unfiled.
+   * @type {string}
+   * @memberof CreateDevicePreviewOptions
+   */
+  folderId?: string | null;
+  /**
+   *
+   * @type {DevicePreviewCaptureOptions}
+   * @memberof CreateDevicePreviewOptions
+   */
+  capture?: DevicePreviewCaptureOptions | null;
 }
 
 export function CreateDevicePreviewOptionsFromJSON(
@@ -65,6 +81,10 @@ export function CreateDevicePreviewOptionsFromJSONTyped(
     qa: !exists(json, 'qa')
       ? undefined
       : CreateDevicePreviewQaOptionsFromJSON(json['qa']),
+    folderId: !exists(json, 'folderId') ? undefined : json['folderId'],
+    capture: !exists(json, 'capture')
+      ? undefined
+      : DevicePreviewCaptureOptionsFromJSON(json['capture']),
   };
 }
 
@@ -81,5 +101,7 @@ export function CreateDevicePreviewOptionsToJSON(
     targets: value.targets,
     allTargets: value.allTargets,
     qa: CreateDevicePreviewQaOptionsToJSON(value.qa),
+    folderId: value.folderId,
+    capture: DevicePreviewCaptureOptionsToJSON(value.capture),
   };
 }

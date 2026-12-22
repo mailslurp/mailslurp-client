@@ -122,13 +122,13 @@ export function AuditLogSearchOptionsFromJSONTyped(
     since: !exists(json, 'since')
       ? undefined
       : json['since'] === null
-      ? null
-      : new Date(json['since']),
+        ? null
+        : new Date(json['since']),
     before: !exists(json, 'before')
       ? undefined
       : json['before'] === null
-      ? null
-      : new Date(json['before']),
+        ? null
+        : new Date(json['before']),
     action: !exists(json, 'action') ? undefined : json['action'],
     userId: !exists(json, 'userId') ? undefined : json['userId'],
     actorUserId: !exists(json, 'actorUserId') ? undefined : json['actorUserId'],
@@ -162,14 +162,14 @@ export function AuditLogSearchOptionsToJSON(
       value.since === undefined
         ? undefined
         : value.since === null
-        ? null
-        : value.since.toISOString(),
+          ? null
+          : value.since.toISOString(),
     before:
       value.before === undefined
         ? undefined
         : value.before === null
-        ? null
-        : value.before.toISOString(),
+          ? null
+          : value.before.toISOString(),
     action: value.action,
     userId: value.userId,
     actorUserId: value.actorUserId,

@@ -40,8 +40,7 @@ export interface PlanSummaryDto {
 export enum PlanSummaryDtoSubscriptionScheduleEnum {
   MONTHLY = 'MONTHLY',
   YEARLY = 'YEARLY',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

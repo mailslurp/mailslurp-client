@@ -33,13 +33,13 @@ export interface PageEntityFavouriteItems {
      * @type {number}
      * @memberof PageEntityFavouriteItems
      */
-    totalPages: number;
+    totalElements: number;
     /**
      *
      * @type {number}
      * @memberof PageEntityFavouriteItems
      */
-    totalElements: number;
+    totalPages: number;
     /**
      *
      * @type {boolean}
@@ -51,13 +51,13 @@ export interface PageEntityFavouriteItems {
      * @type {number}
      * @memberof PageEntityFavouriteItems
      */
-    number?: number;
+    size?: number;
     /**
      *
-     * @type {boolean}
+     * @type {number}
      * @memberof PageEntityFavouriteItems
      */
-    first?: boolean;
+    number?: number;
     /**
      *
      * @type {SortObject}
@@ -66,16 +66,16 @@ export interface PageEntityFavouriteItems {
     sort?: SortObject;
     /**
      *
-     * @type {number}
+     * @type {boolean}
      * @memberof PageEntityFavouriteItems
      */
-    numberOfElements?: number;
+    first?: boolean;
     /**
      *
      * @type {number}
      * @memberof PageEntityFavouriteItems
      */
-    size?: number;
+    numberOfElements?: number;
     /**
      *
      * @type {boolean}

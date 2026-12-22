@@ -69,13 +69,13 @@ export function MatchOptionsFromJSONTyped(
     matches: !exists(json, 'matches')
       ? undefined
       : json['matches'] === null
-      ? null
-      : (json['matches'] as Array<any>).map(MatchOptionFromJSON),
+        ? null
+        : (json['matches'] as Array<any>).map(MatchOptionFromJSON),
     conditions: !exists(json, 'conditions')
       ? undefined
       : json['conditions'] === null
-      ? null
-      : (json['conditions'] as Array<any>).map(ConditionOptionFromJSON),
+        ? null
+        : (json['conditions'] as Array<any>).map(ConditionOptionFromJSON),
     ai: !exists(json, 'ai')
       ? undefined
       : AIMessageMatchOptionsFromJSON(json['ai']),
@@ -94,14 +94,14 @@ export function MatchOptionsToJSON(value?: MatchOptions | null): any {
       value.matches === undefined
         ? undefined
         : value.matches === null
-        ? null
-        : (value.matches as Array<any>).map(MatchOptionToJSON),
+          ? null
+          : (value.matches as Array<any>).map(MatchOptionToJSON),
     conditions:
       value.conditions === undefined
         ? undefined
         : value.conditions === null
-        ? null
-        : (value.conditions as Array<any>).map(ConditionOptionToJSON),
+          ? null
+          : (value.conditions as Array<any>).map(ConditionOptionToJSON),
     ai: AIMessageMatchOptionsToJSON(value.ai),
   };
 }

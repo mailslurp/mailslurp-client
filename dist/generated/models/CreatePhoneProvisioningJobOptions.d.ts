@@ -53,8 +53,7 @@ export declare enum CreatePhoneProvisioningJobOptionsPhoneCountryEnum {
     IL = "IL",
     FI = "FI",
     SE = "SE"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

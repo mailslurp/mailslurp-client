@@ -9,6 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { DevicePreviewTargetCaptureDto } from './';
 /**
  *
  * @export
@@ -99,6 +100,12 @@ export interface DevicePreviewTargetDto {
      * @memberof DevicePreviewTargetDto
      */
     updatedAt: Date;
+    /**
+     * Extra captures for this target, such as the inbox list. Null when the run did not request any. The target status and primary screenshot always describe the opened email.
+     * @type {Array<DevicePreviewTargetCaptureDto>}
+     * @memberof DevicePreviewTargetDto
+     */
+    captures?: Array<DevicePreviewTargetCaptureDto> | null;
 }
 /**
  * @export

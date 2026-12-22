@@ -24,7 +24,13 @@ export interface PhoneNumberReleaseProjection {
    * @type {string}
    * @memberof PhoneNumberReleaseProjection
    */
-  userId: string;
+  name?: string | null;
+  /**
+   *
+   * @type {string}
+   * @memberof PhoneNumberReleaseProjection
+   */
+  id: string;
   /**
    *
    * @type {string}
@@ -45,12 +51,6 @@ export interface PhoneNumberReleaseProjection {
   phoneCountry: PhoneNumberReleaseProjectionPhoneCountryEnum;
   /**
    *
-   * @type {string}
-   * @memberof PhoneNumberReleaseProjection
-   */
-  phoneNumber?: string | null;
-  /**
-   *
    * @type {Date}
    * @memberof PhoneNumberReleaseProjection
    */
@@ -60,13 +60,13 @@ export interface PhoneNumberReleaseProjection {
    * @type {string}
    * @memberof PhoneNumberReleaseProjection
    */
-  name?: string | null;
+  userId: string;
   /**
    *
    * @type {string}
    * @memberof PhoneNumberReleaseProjection
    */
-  id: string;
+  phoneNumber?: string | null;
 }
 
 /**
@@ -76,8 +76,7 @@ export interface PhoneNumberReleaseProjection {
 export enum PhoneNumberReleaseProjectionSubscriptionScheduleEnum {
   MONTHLY = 'MONTHLY',
   YEARLY = 'YEARLY',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -92,8 +91,7 @@ export enum PhoneNumberReleaseProjectionPlanCurrencyEnum {
   CNY = 'CNY',
   INR = 'INR',
   NZD = 'NZD',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -127,7 +125,8 @@ export function PhoneNumberReleaseProjectionFromJSONTyped(
     return json;
   }
   return {
-    userId: json['userId'],
+    name: !exists(json, 'name') ? undefined : json['name'],
+    id: json['id'],
     subscriptionSchedule: !exists(json, 'subscriptionSchedule')
       ? undefined
       : json['subscriptionSchedule'],
@@ -135,10 +134,9 @@ export function PhoneNumberReleaseProjectionFromJSONTyped(
       ? undefined
       : json['planCurrency'],
     phoneCountry: json['phoneCountry'],
-    phoneNumber: !exists(json, 'phoneNumber') ? undefined : json['phoneNumber'],
     createdAt: new Date(json['createdAt']),
-    name: !exists(json, 'name') ? undefined : json['name'],
-    id: json['id'],
+    userId: json['userId'],
+    phoneNumber: !exists(json, 'phoneNumber') ? undefined : json['phoneNumber'],
   };
 }
 
@@ -152,13 +150,13 @@ export function PhoneNumberReleaseProjectionToJSON(
     return null;
   }
   return {
-    userId: value.userId,
+    name: value.name,
+    id: value.id,
     subscriptionSchedule: value.subscriptionSchedule,
     planCurrency: value.planCurrency,
     phoneCountry: value.phoneCountry,
-    phoneNumber: value.phoneNumber,
     createdAt: value.createdAt.toISOString(),
-    name: value.name,
-    id: value.id,
+    userId: value.userId,
+    phoneNumber: value.phoneNumber,
   };
 }

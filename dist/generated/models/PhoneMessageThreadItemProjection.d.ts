@@ -20,19 +20,31 @@ export interface PhoneMessageThreadItemProjection {
      * @type {string}
      * @memberof PhoneMessageThreadItemProjection
      */
-    fromPhoneNumber: string;
-    /**
-     *
-     * @type {string}
-     * @memberof PhoneMessageThreadItemProjection
-     */
     toPhoneNumber: string;
     /**
      *
      * @type {string}
      * @memberof PhoneMessageThreadItemProjection
      */
+    fromPhoneNumber: string;
+    /**
+     *
+     * @type {string}
+     * @memberof PhoneMessageThreadItemProjection
+     */
     body: string;
+    /**
+     *
+     * @type {string}
+     * @memberof PhoneMessageThreadItemProjection
+     */
+    id: string;
+    /**
+     *
+     * @type {string}
+     * @memberof PhoneMessageThreadItemProjection
+     */
+    phoneNumberId: string;
     /**
      *
      * @type {Date}
@@ -44,19 +56,7 @@ export interface PhoneMessageThreadItemProjection {
      * @type {string}
      * @memberof PhoneMessageThreadItemProjection
      */
-    phoneNumberId: string;
-    /**
-     *
-     * @type {string}
-     * @memberof PhoneMessageThreadItemProjection
-     */
     messageDirection: PhoneMessageThreadItemProjectionMessageDirectionEnum;
-    /**
-     *
-     * @type {string}
-     * @memberof PhoneMessageThreadItemProjection
-     */
-    id: string;
 }
 /**
  * @export

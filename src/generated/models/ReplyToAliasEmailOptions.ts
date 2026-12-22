@@ -78,7 +78,7 @@ export interface ReplyToAliasEmailOptions {
    * @type {boolean}
    * @memberof ReplyToAliasEmailOptions
    */
-  html?: boolean;
+  hTML?: boolean;
 }
 
 /**
@@ -120,7 +120,7 @@ export function ReplyToAliasEmailOptionsFromJSONTyped(
     useInboxName: !exists(json, 'useInboxName')
       ? undefined
       : json['useInboxName'],
-    html: !exists(json, 'html') ? undefined : json['html'],
+    hTML: !exists(json, 'HTML') ? undefined : json['HTML'],
   };
 }
 
@@ -143,6 +143,6 @@ export function ReplyToAliasEmailOptionsToJSON(
     sendStrategy: value.sendStrategy,
     customHeaders: value.customHeaders,
     useInboxName: value.useInboxName,
-    html: value.html,
+    HTML: value.hTML,
   };
 }

@@ -107,8 +107,7 @@ export interface InboxPlacementAnalyticsSeriesDto {
 export enum InboxPlacementAnalyticsSeriesDtoBucketEnum {
   HOUR = 'HOUR',
   DAY = 'DAY',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

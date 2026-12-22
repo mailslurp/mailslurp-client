@@ -27,6 +27,12 @@ export interface DeleteTransformerRequest {
 export interface DeleteTransformerMappingRequest {
     id: string;
 }
+export interface DeleteTransformerResultRequest {
+    id: string;
+}
+export interface DeleteTransformerResultsRequest {
+    aiTransformId?: string;
+}
 export interface ExportTransformerResultsRequest {
     exportTransformerOptions: ExportTransformerOptions;
 }
@@ -104,6 +110,10 @@ export interface TestTransformerMappingMatchRequest {
     smsId?: string;
     attachmentId?: string;
 }
+export interface UpdateTransformerRequest {
+    id: string;
+    aITransformCreateOptions: AITransformCreateOptions;
+}
 export interface ValidateStructuredOutputSchemaRequest {
     structuredOutputSchema: StructuredOutputSchema | null;
 }
@@ -179,6 +189,26 @@ export declare class AIControllerApi extends runtime.BaseAPI {
      * Delete transformer mapping
      */
     deleteTransformerMapping(requestParameters: DeleteTransformerMappingRequest, initOverrides?: RequestInit): Promise<void>;
+    /**
+     * Delete a saved AI transformer result owned by your account.
+     * Delete a transformer result
+     */
+    deleteTransformerResultRaw(requestParameters: DeleteTransformerResultRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<void>>;
+    /**
+     * Delete a saved AI transformer result owned by your account.
+     * Delete a transformer result
+     */
+    deleteTransformerResult(requestParameters: DeleteTransformerResultRequest, initOverrides?: RequestInit): Promise<void>;
+    /**
+     * Delete your account\'s saved AI results, optionally for one transformer.
+     * Delete transformer results
+     */
+    deleteTransformerResultsRaw(requestParameters: DeleteTransformerResultsRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<void>>;
+    /**
+     * Delete your account\'s saved AI results, optionally for one transformer.
+     * Delete transformer results
+     */
+    deleteTransformerResults(requestParameters: DeleteTransformerResultsRequest, initOverrides?: RequestInit): Promise<void>;
     /**
      * Delete all AI transformers and schemas
      * Delete all transformers
@@ -349,6 +379,16 @@ export declare class AIControllerApi extends runtime.BaseAPI {
      * Test transformer mapping match result
      */
     testTransformerMappingMatch(requestParameters: TestTransformerMappingMatchRequest, initOverrides?: RequestInit): Promise<AITransformMappingMatchResult>;
+    /**
+     * Keep the transformer ID and input mappings. Future runs use the replacement definition. Omitted optional fields are cleared.
+     * Replace a saved transformer definition
+     */
+    updateTransformerRaw(requestParameters: UpdateTransformerRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<AITransformDto>>;
+    /**
+     * Keep the transformer ID and input mappings. Future runs use the replacement definition. Omitted optional fields are cleared.
+     * Replace a saved transformer definition
+     */
+    updateTransformer(requestParameters: UpdateTransformerRequest, initOverrides?: RequestInit): Promise<AITransformDto>;
     /**
      * Check if a schema is valid and can be used to extract data using AI
      * Validate structured content schema

@@ -54,16 +54,16 @@ export interface AIMessagesResult {
     readonly summary: string;
     /**
      *
-     * @type {Array<string>}
-     * @memberof AIMessagesResult
-     */
-    readonly unsatisfiedExpectationIds: Array<string>;
-    /**
-     *
      * @type {boolean}
      * @memberof AIMessagesResult
      */
     readonly successful: boolean;
+    /**
+     *
+     * @type {Array<string>}
+     * @memberof AIMessagesResult
+     */
+    readonly unsatisfiedExpectationIds: Array<string>;
 }
 /**
  * @export

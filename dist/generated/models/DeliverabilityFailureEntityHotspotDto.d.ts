@@ -71,8 +71,7 @@ export interface DeliverabilityFailureEntityHotspotDto {
 export declare enum DeliverabilityFailureEntityHotspotDtoScopeEnum {
     INBOX = "INBOX",
     PHONE = "PHONE"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -90,8 +89,7 @@ export declare enum DeliverabilityFailureEntityHotspotDtoPhoneCountryEnum {
     IL = "IL",
     FI = "FI",
     SE = "SE"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

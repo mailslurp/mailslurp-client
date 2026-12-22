@@ -21,19 +21,19 @@ export interface EmailProjection {
      * @type {string}
      * @memberof EmailProjection
      */
-    threadId?: string | null;
-    /**
-     *
-     * @type {string}
-     * @memberof EmailProjection
-     */
     from: string | null;
     /**
      *
      * @type {string}
      * @memberof EmailProjection
      */
-    inboxId: string;
+    id: string;
+    /**
+     *
+     * @type {string}
+     * @memberof EmailProjection
+     */
+    threadId?: string | null;
     /**
      *
      * @type {EmailRecipients}
@@ -60,10 +60,40 @@ export interface EmailProjection {
     subject?: string | null;
     /**
      *
-     * @type {number}
+     * @type {Date}
      * @memberof EmailProjection
      */
-    sizeBytes?: number | null;
+    createdAt: Date;
+    /**
+     *
+     * @type {string}
+     * @memberof EmailProjection
+     */
+    inboxId: string;
+    /**
+     *
+     * @type {Array<string>}
+     * @memberof EmailProjection
+     */
+    bodyPartContentTypes?: Array<string> | null;
+    /**
+     *
+     * @type {Array<string>}
+     * @memberof EmailProjection
+     */
+    to: Array<string>;
+    /**
+     *
+     * @type {boolean}
+     * @memberof EmailProjection
+     */
+    favourite?: boolean | null;
+    /**
+     *
+     * @type {string}
+     * @memberof EmailProjection
+     */
+    domainId?: string | null;
     /**
      *
      * @type {string}
@@ -76,18 +106,6 @@ export interface EmailProjection {
      * @memberof EmailProjection
      */
     bodyExcerpt?: string | null;
-    /**
-     *
-     * @type {Array<string>}
-     * @memberof EmailProjection
-     */
-    to: Array<string>;
-    /**
-     *
-     * @type {Date}
-     * @memberof EmailProjection
-     */
-    createdAt: Date;
     /**
      *
      * @type {Array<string>}
@@ -114,28 +132,16 @@ export interface EmailProjection {
     inReplyTo?: string | null;
     /**
      *
-     * @type {boolean}
+     * @type {number}
      * @memberof EmailProjection
      */
-    favourite?: boolean | null;
+    sizeBytes?: number | null;
     /**
      *
      * @type {Sender}
      * @memberof EmailProjection
      */
     sender?: Sender | null;
-    /**
-     *
-     * @type {string}
-     * @memberof EmailProjection
-     */
-    domainId?: string | null;
-    /**
-     *
-     * @type {Array<string>}
-     * @memberof EmailProjection
-     */
-    bodyPartContentTypes?: Array<string> | null;
     /**
      *
      * @type {string}
@@ -160,12 +166,6 @@ export interface EmailProjection {
      * @memberof EmailProjection
      */
     teamAccess: boolean;
-    /**
-     *
-     * @type {string}
-     * @memberof EmailProjection
-     */
-    id: string;
 }
 export declare function EmailProjectionFromJSON(json: any): EmailProjection;
 export declare function EmailProjectionFromJSONTyped(json: any, ignoreDiscriminator: boolean): EmailProjection;

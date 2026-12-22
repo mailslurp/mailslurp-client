@@ -28,6 +28,7 @@ function AgentCapabilityScopeDtoFromJSONTyped(json, ignoreDiscriminator) {
         inboxIds: json['inboxIds'],
         inboxTags: json['inboxTags'],
         phoneNumberIds: json['phoneNumberIds'],
+        allPhoneNumbers: json['allPhoneNumbers'],
     };
 }
 function AgentCapabilityScopeDtoToJSON(value) {
@@ -42,5 +43,6 @@ function AgentCapabilityScopeDtoToJSON(value) {
         inboxIds: value.inboxIds,
         inboxTags: value.inboxTags,
         phoneNumberIds: value.phoneNumberIds,
+        allPhoneNumbers: value.allPhoneNumbers,
     };
 }

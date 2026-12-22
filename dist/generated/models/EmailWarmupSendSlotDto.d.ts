@@ -136,16 +136,14 @@ export declare enum EmailWarmupSendSlotDtoStatusEnum {
     AMBIGUOUS = "AMBIGUOUS",
     FAILED = "FAILED",
     SKIPPED = "SKIPPED"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
 export declare enum EmailWarmupSendSlotDtoTargetClassEnum {
     MS2_CONTROLLED_MX = "MS2_CONTROLLED_MX",
     PROVIDER_SEED_PASSIVE = "PROVIDER_SEED_PASSIVE"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

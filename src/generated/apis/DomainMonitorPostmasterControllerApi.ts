@@ -250,9 +250,8 @@ export class DomainMonitorPostmasterControllerApi extends runtime.BaseAPI {
   async getDomainMonitorPostmasterConnection(
     initOverrides?: RequestInit
   ): Promise<PostmasterConnectionStatusDto> {
-    const response = await this.getDomainMonitorPostmasterConnectionRaw(
-      initOverrides
-    );
+    const response =
+      await this.getDomainMonitorPostmasterConnectionRaw(initOverrides);
     return await response.value();
   }
 
@@ -291,9 +290,8 @@ export class DomainMonitorPostmasterControllerApi extends runtime.BaseAPI {
   async getDomainMonitorPostmasterDomains(
     initOverrides?: RequestInit
   ): Promise<Array<PostmasterDomainDto>> {
-    const response = await this.getDomainMonitorPostmasterDomainsRaw(
-      initOverrides
-    );
+    const response =
+      await this.getDomainMonitorPostmasterDomainsRaw(initOverrides);
     return await response.value();
   }
 
@@ -401,9 +399,8 @@ export class DomainMonitorPostmasterControllerApi extends runtime.BaseAPI {
   async syncDomainMonitorPostmasterDomains(
     initOverrides?: RequestInit
   ): Promise<Array<PostmasterDomainDto>> {
-    const response = await this.syncDomainMonitorPostmasterDomainsRaw(
-      initOverrides
-    );
+    const response =
+      await this.syncDomainMonitorPostmasterDomainsRaw(initOverrides);
     return await response.value();
   }
 

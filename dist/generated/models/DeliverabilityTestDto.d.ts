@@ -168,8 +168,7 @@ export interface DeliverabilityTestDto {
 export declare enum DeliverabilityTestDtoScopeEnum {
     INBOX = "INBOX",
     PHONE = "PHONE"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -181,8 +180,7 @@ export declare enum DeliverabilityTestDtoStatusEnum {
     STOPPED = "STOPPED",
     COMPLETE = "COMPLETE",
     FAILED = "FAILED"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

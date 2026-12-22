@@ -127,8 +127,7 @@ export declare enum AgentConversationHandoffDtoPriorityEnum {
     NORMAL = "NORMAL",
     HIGH = "HIGH",
     URGENT = "URGENT"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

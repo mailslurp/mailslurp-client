@@ -45,6 +45,18 @@ export interface FreeInboxMessageDto {
      * @memberof FreeInboxMessageDto
      */
     receivedAt: Date;
+    /**
+     *
+     * @type {string}
+     * @memberof FreeInboxMessageDto
+     */
+    code?: string | null;
+    /**
+     *
+     * @type {Array<string>}
+     * @memberof FreeInboxMessageDto
+     */
+    links: Array<string>;
 }
 export declare function FreeInboxMessageDtoFromJSON(json: any): FreeInboxMessageDto;
 export declare function FreeInboxMessageDtoFromJSONTyped(json: any, ignoreDiscriminator: boolean): FreeInboxMessageDto;

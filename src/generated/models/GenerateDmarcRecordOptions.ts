@@ -99,8 +99,7 @@ export interface GenerateDmarcRecordOptions {
  */
 export enum GenerateDmarcRecordOptionsVersionEnum {
   DMARC1 = 'DMARC1',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -108,8 +107,7 @@ export enum GenerateDmarcRecordOptionsPolicyEnum {
   NONE = 'NONE',
   QUARANTINE = 'QUARANTINE',
   REJECT = 'REJECT',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -117,31 +115,27 @@ export enum GenerateDmarcRecordOptionsSubdomainPolicyEnum {
   NONE = 'NONE',
   QUARANTINE = 'QUARANTINE',
   REJECT = 'REJECT',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
 export enum GenerateDmarcRecordOptionsReportFormatEnum {
   AFRF = 'AFRF',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
 export enum GenerateDmarcRecordOptionsAdkimEnum {
   STRICT = 'STRICT',
   RELAXED = 'RELAXED',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
 export enum GenerateDmarcRecordOptionsAspfEnum {
   STRICT = 'STRICT',
   RELAXED = 'RELAXED',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

@@ -9,7 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { DevicePreviewQaBundleDto, DevicePreviewRunThumbnailDto } from './';
+import { DevicePreviewCaptureOptions, DevicePreviewQaBundleDto, DevicePreviewRunThumbnailDto } from './';
 /**
  *
  * @export
@@ -234,6 +234,24 @@ export interface DevicePreviewRunDto {
      * @memberof DevicePreviewRunDto
      */
     qaBundle?: DevicePreviewQaBundleDto | null;
+    /**
+     * Included whole runs used, when a run credit has settled.
+     * @type {number}
+     * @memberof DevicePreviewRunDto
+     */
+    includedRunsUsed?: number | null;
+    /**
+     *
+     * @type {string}
+     * @memberof DevicePreviewRunDto
+     */
+    folderId?: string | null;
+    /**
+     *
+     * @type {DevicePreviewCaptureOptions}
+     * @memberof DevicePreviewRunDto
+     */
+    capture?: DevicePreviewCaptureOptions | null;
 }
 /**
  * @export
@@ -245,8 +263,7 @@ export declare enum DevicePreviewRunDtoSourceTypeEnum {
     DEVICE_PREVIEW_INGEST = "DEVICE_PREVIEW_INGEST",
     PUBLIC_FREE_TEST = "PUBLIC_FREE_TEST",
     GUIDED_TOUR = "GUIDED_TOUR"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

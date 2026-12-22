@@ -65,8 +65,7 @@ export enum DeliverabilitySelectorOptionsTypeEnum {
   ALL = 'ALL',
   PATTERN = 'PATTERN',
   EXPLICIT = 'EXPLICIT',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

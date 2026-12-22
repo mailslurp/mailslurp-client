@@ -26,7 +26,7 @@ export interface EmailAuditUrlIssue {
    */
   url: string;
   /**
-   *
+   * HTTP status the server returned. Null when no request was made or no response arrived.
    * @type {number}
    * @memberof EmailAuditUrlIssue
    */
@@ -37,6 +37,23 @@ export interface EmailAuditUrlIssue {
    * @memberof EmailAuditUrlIssue
    */
   message: string;
+  /**
+   * What an email audit found for a link or image address
+   * @type {string}
+   * @memberof EmailAuditUrlIssue
+   */
+  kind?: EmailAuditUrlIssueKindEnum;
+}
+
+/**
+ * @export
+ * @enum {string}
+ */
+export enum EmailAuditUrlIssueKindEnum {
+  BROKEN = 'BROKEN',
+  PLACEHOLDER = 'PLACEHOLDER',
+  NOT_CHECKED = 'NOT_CHECKED',
+  NOT_VERIFIED = 'NOT_VERIFIED',
 }
 
 export function EmailAuditUrlIssueFromJSON(json: any): EmailAuditUrlIssue {
@@ -54,6 +71,7 @@ export function EmailAuditUrlIssueFromJSONTyped(
     url: json['url'],
     statusCode: !exists(json, 'statusCode') ? undefined : json['statusCode'],
     message: json['message'],
+    kind: !exists(json, 'kind') ? undefined : json['kind'],
   };
 }
 
@@ -70,5 +88,6 @@ export function EmailAuditUrlIssueToJSON(
     url: value.url,
     statusCode: value.statusCode,
     message: value.message,
+    kind: value.kind,
   };
 }

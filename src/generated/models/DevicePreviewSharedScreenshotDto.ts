@@ -13,6 +13,13 @@
  */
 
 import { exists, mapValues } from '../runtime';
+import {
+  DevicePreviewScreenshotObservationsDto,
+  DevicePreviewScreenshotObservationsDtoFromJSON,
+  DevicePreviewScreenshotObservationsDtoFromJSONTyped,
+  DevicePreviewScreenshotObservationsDtoToJSON,
+} from './';
+
 /**
  *
  * @export
@@ -97,6 +104,12 @@ export interface DevicePreviewSharedScreenshotDto {
    * @memberof DevicePreviewSharedScreenshotDto
    */
   updatedAt: Date;
+  /**
+   *
+   * @type {DevicePreviewScreenshotObservationsDto}
+   * @memberof DevicePreviewSharedScreenshotDto
+   */
+  observations?: DevicePreviewScreenshotObservationsDto | null;
 }
 
 export function DevicePreviewSharedScreenshotDtoFromJSON(
@@ -126,6 +139,9 @@ export function DevicePreviewSharedScreenshotDtoFromJSONTyped(
     height: !exists(json, 'height') ? undefined : json['height'],
     createdAt: new Date(json['createdAt']),
     updatedAt: new Date(json['updatedAt']),
+    observations: !exists(json, 'observations')
+      ? undefined
+      : DevicePreviewScreenshotObservationsDtoFromJSON(json['observations']),
   };
 }
 
@@ -152,5 +168,8 @@ export function DevicePreviewSharedScreenshotDtoToJSON(
     height: value.height,
     createdAt: value.createdAt.toISOString(),
     updatedAt: value.updatedAt.toISOString(),
+    observations: DevicePreviewScreenshotObservationsDtoToJSON(
+      value.observations
+    ),
   };
 }

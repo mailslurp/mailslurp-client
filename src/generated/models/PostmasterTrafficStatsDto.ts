@@ -119,8 +119,8 @@ export function PostmasterTrafficStatsDtoFromJSONTyped(
     reportDate: !exists(json, 'reportDate')
       ? undefined
       : json['reportDate'] === null
-      ? null
-      : new Date(json['reportDate']),
+        ? null
+        : new Date(json['reportDate']),
     userReportedSpamRatio: !exists(json, 'userReportedSpamRatio')
       ? undefined
       : json['userReportedSpamRatio'],
@@ -165,8 +165,8 @@ export function PostmasterTrafficStatsDtoToJSON(
       value.reportDate === undefined
         ? undefined
         : value.reportDate === null
-        ? null
-        : value.reportDate.toISOString().substr(0, 10),
+          ? null
+          : value.reportDate.toISOString().substr(0, 10),
     userReportedSpamRatio: value.userReportedSpamRatio,
     domainReputation: value.domainReputation,
     ipReputations: (value.ipReputations as Array<any>).map(

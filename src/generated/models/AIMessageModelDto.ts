@@ -71,8 +71,7 @@ export enum AIMessageModelDtoModelEnum {
   BALANCED_V1 = 'BALANCED_V1',
   FLASH_LATEST = 'FLASH_LATEST',
   QUALITY_V1 = 'QUALITY_V1',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

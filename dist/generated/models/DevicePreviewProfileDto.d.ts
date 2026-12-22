@@ -9,6 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { DevicePreviewCaptureOptions } from './';
 /**
  *
  * @export
@@ -69,6 +70,12 @@ export interface DevicePreviewProfileDto {
      * @memberof DevicePreviewProfileDto
      */
     updatedAt: Date;
+    /**
+     *
+     * @type {DevicePreviewCaptureOptions}
+     * @memberof DevicePreviewProfileDto
+     */
+    capture?: DevicePreviewCaptureOptions | null;
 }
 export declare function DevicePreviewProfileDtoFromJSON(json: any): DevicePreviewProfileDto;
 export declare function DevicePreviewProfileDtoFromJSONTyped(json: any, ignoreDiscriminator: boolean): DevicePreviewProfileDto;

@@ -39,13 +39,13 @@ export interface PageAITransformResultProjection {
      * @type {number}
      * @memberof PageAITransformResultProjection
      */
-    totalPages: number;
+    totalElements: number;
     /**
      *
      * @type {number}
      * @memberof PageAITransformResultProjection
      */
-    totalElements: number;
+    totalPages: number;
     /**
      *
      * @type {boolean}
@@ -57,13 +57,13 @@ export interface PageAITransformResultProjection {
      * @type {number}
      * @memberof PageAITransformResultProjection
      */
-    number?: number;
+    size?: number;
     /**
      *
-     * @type {boolean}
+     * @type {number}
      * @memberof PageAITransformResultProjection
      */
-    first?: boolean;
+    number?: number;
     /**
      *
      * @type {SortObject}
@@ -72,16 +72,16 @@ export interface PageAITransformResultProjection {
     sort?: SortObject;
     /**
      *
-     * @type {number}
+     * @type {boolean}
      * @memberof PageAITransformResultProjection
      */
-    numberOfElements?: number;
+    first?: boolean;
     /**
      *
      * @type {number}
      * @memberof PageAITransformResultProjection
      */
-    size?: number;
+    numberOfElements?: number;
     /**
      *
      * @type {boolean}

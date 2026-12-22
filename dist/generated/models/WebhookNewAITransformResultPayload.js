@@ -36,8 +36,13 @@ var WebhookNewAITransformResultPayloadEventNameEnum;
     WebhookNewAITransformResultPayloadEventNameEnum["BOUNCE_RECIPIENT"] = "BOUNCE_RECIPIENT";
     WebhookNewAITransformResultPayloadEventNameEnum["NEW_SMS"] = "NEW_SMS";
     WebhookNewAITransformResultPayloadEventNameEnum["NEW_GUEST_USER"] = "NEW_GUEST_USER";
-})(WebhookNewAITransformResultPayloadEventNameEnum || (exports.WebhookNewAITransformResultPayloadEventNameEnum = WebhookNewAITransformResultPayloadEventNameEnum = {}));
-/**
+    WebhookNewAITransformResultPayloadEventNameEnum["TRACKED_EMAIL_OPENED"] = "TRACKED_EMAIL_OPENED";
+    WebhookNewAITransformResultPayloadEventNameEnum["TRACKED_LINK_CLICKED"] = "TRACKED_LINK_CLICKED";
+    WebhookNewAITransformResultPayloadEventNameEnum["TRACKED_EMAIL_REPLIED"] = "TRACKED_EMAIL_REPLIED";
+    WebhookNewAITransformResultPayloadEventNameEnum["DEVICE_PREVIEW_COMPLETED"] = "DEVICE_PREVIEW_COMPLETED";
+    WebhookNewAITransformResultPayloadEventNameEnum["DEVICE_PREVIEW_REVIEWED"] = "DEVICE_PREVIEW_REVIEWED";
+    WebhookNewAITransformResultPayloadEventNameEnum["INBOX_PLACEMENT_COMPLETED"] = "INBOX_PLACEMENT_COMPLETED";
+})(WebhookNewAITransformResultPayloadEventNameEnum || (exports.WebhookNewAITransformResultPayloadEventNameEnum = WebhookNewAITransformResultPayloadEventNameEnum = {})); /**
  * @export
  * @enum {string}
  */

@@ -90,7 +90,7 @@ export interface ReplyToEmailOptions {
    * @type {boolean}
    * @memberof ReplyToEmailOptions
    */
-  html?: boolean;
+  hTML?: boolean;
 }
 
 /**
@@ -132,7 +132,7 @@ export function ReplyToEmailOptionsFromJSONTyped(
     useInboxName: !exists(json, 'useInboxName')
       ? undefined
       : json['useInboxName'],
-    html: !exists(json, 'html') ? undefined : json['html'],
+    hTML: !exists(json, 'HTML') ? undefined : json['HTML'],
   };
 }
 
@@ -157,6 +157,6 @@ export function ReplyToEmailOptionsToJSON(
     template: value.template,
     sendStrategy: value.sendStrategy,
     useInboxName: value.useInboxName,
-    html: value.html,
+    HTML: value.hTML,
   };
 }

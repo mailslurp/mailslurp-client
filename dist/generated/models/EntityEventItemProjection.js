@@ -28,8 +28,7 @@ var EntityEventItemProjectionSeverityEnum;
     EntityEventItemProjectionSeverityEnum["SUCCESS"] = "SUCCESS";
     EntityEventItemProjectionSeverityEnum["WARNING"] = "WARNING";
     EntityEventItemProjectionSeverityEnum["DANGER"] = "DANGER";
-})(EntityEventItemProjectionSeverityEnum || (exports.EntityEventItemProjectionSeverityEnum = EntityEventItemProjectionSeverityEnum = {}));
-/**
+})(EntityEventItemProjectionSeverityEnum || (exports.EntityEventItemProjectionSeverityEnum = EntityEventItemProjectionSeverityEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -51,9 +50,9 @@ function EntityEventItemProjectionFromJSONTyped(json, ignoreDiscriminator) {
     return {
         severity: json['severity'],
         eventType: json['eventType'],
+        id: json['id'],
         inboxId: !(0, runtime_1.exists)(json, 'inboxId') ? undefined : json['inboxId'],
         phoneId: !(0, runtime_1.exists)(json, 'phoneId') ? undefined : json['phoneId'],
-        id: json['id'],
     };
 }
 function EntityEventItemProjectionToJSON(value) {
@@ -66,8 +65,8 @@ function EntityEventItemProjectionToJSON(value) {
     return {
         severity: value.severity,
         eventType: value.eventType,
+        id: value.id,
         inboxId: value.inboxId,
         phoneId: value.phoneId,
-        id: value.id,
     };
 }

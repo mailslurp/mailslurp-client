@@ -26,8 +26,7 @@ var PhoneNumberReleaseProjectionSubscriptionScheduleEnum;
 (function (PhoneNumberReleaseProjectionSubscriptionScheduleEnum) {
     PhoneNumberReleaseProjectionSubscriptionScheduleEnum["MONTHLY"] = "MONTHLY";
     PhoneNumberReleaseProjectionSubscriptionScheduleEnum["YEARLY"] = "YEARLY";
-})(PhoneNumberReleaseProjectionSubscriptionScheduleEnum || (exports.PhoneNumberReleaseProjectionSubscriptionScheduleEnum = PhoneNumberReleaseProjectionSubscriptionScheduleEnum = {}));
-/**
+})(PhoneNumberReleaseProjectionSubscriptionScheduleEnum || (exports.PhoneNumberReleaseProjectionSubscriptionScheduleEnum = PhoneNumberReleaseProjectionSubscriptionScheduleEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -43,8 +42,7 @@ var PhoneNumberReleaseProjectionPlanCurrencyEnum;
     PhoneNumberReleaseProjectionPlanCurrencyEnum["CNY"] = "CNY";
     PhoneNumberReleaseProjectionPlanCurrencyEnum["INR"] = "INR";
     PhoneNumberReleaseProjectionPlanCurrencyEnum["NZD"] = "NZD";
-})(PhoneNumberReleaseProjectionPlanCurrencyEnum || (exports.PhoneNumberReleaseProjectionPlanCurrencyEnum = PhoneNumberReleaseProjectionPlanCurrencyEnum = {}));
-/**
+})(PhoneNumberReleaseProjectionPlanCurrencyEnum || (exports.PhoneNumberReleaseProjectionPlanCurrencyEnum = PhoneNumberReleaseProjectionPlanCurrencyEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -72,7 +70,8 @@ function PhoneNumberReleaseProjectionFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        userId: json['userId'],
+        name: !(0, runtime_1.exists)(json, 'name') ? undefined : json['name'],
+        id: json['id'],
         subscriptionSchedule: !(0, runtime_1.exists)(json, 'subscriptionSchedule')
             ? undefined
             : json['subscriptionSchedule'],
@@ -80,10 +79,9 @@ function PhoneNumberReleaseProjectionFromJSONTyped(json, ignoreDiscriminator) {
             ? undefined
             : json['planCurrency'],
         phoneCountry: json['phoneCountry'],
-        phoneNumber: !(0, runtime_1.exists)(json, 'phoneNumber') ? undefined : json['phoneNumber'],
         createdAt: new Date(json['createdAt']),
-        name: !(0, runtime_1.exists)(json, 'name') ? undefined : json['name'],
-        id: json['id'],
+        userId: json['userId'],
+        phoneNumber: !(0, runtime_1.exists)(json, 'phoneNumber') ? undefined : json['phoneNumber'],
     };
 }
 function PhoneNumberReleaseProjectionToJSON(value) {
@@ -94,13 +92,13 @@ function PhoneNumberReleaseProjectionToJSON(value) {
         return null;
     }
     return {
-        userId: value.userId,
+        name: value.name,
+        id: value.id,
         subscriptionSchedule: value.subscriptionSchedule,
         planCurrency: value.planCurrency,
         phoneCountry: value.phoneCountry,
-        phoneNumber: value.phoneNumber,
         createdAt: value.createdAt.toISOString(),
-        name: value.name,
-        id: value.id,
+        userId: value.userId,
+        phoneNumber: value.phoneNumber,
     };
 }

@@ -29,8 +29,7 @@ var MatchOptionFieldEnum;
     MatchOptionFieldEnum["CC"] = "CC";
     MatchOptionFieldEnum["FROM"] = "FROM";
     MatchOptionFieldEnum["HEADERS"] = "HEADERS";
-})(MatchOptionFieldEnum || (exports.MatchOptionFieldEnum = MatchOptionFieldEnum = {}));
-/**
+})(MatchOptionFieldEnum || (exports.MatchOptionFieldEnum = MatchOptionFieldEnum = {})); /**
  * @export
  * @enum {string}
  */

@@ -28,8 +28,7 @@ var EmailWarmupPlacementCheckDtoTypeEnum;
     EmailWarmupPlacementCheckDtoTypeEnum["BASELINE"] = "BASELINE";
     EmailWarmupPlacementCheckDtoTypeEnum["WEEKLY"] = "WEEKLY";
     EmailWarmupPlacementCheckDtoTypeEnum["FINAL"] = "FINAL";
-})(EmailWarmupPlacementCheckDtoTypeEnum || (exports.EmailWarmupPlacementCheckDtoTypeEnum = EmailWarmupPlacementCheckDtoTypeEnum = {}));
-/**
+})(EmailWarmupPlacementCheckDtoTypeEnum || (exports.EmailWarmupPlacementCheckDtoTypeEnum = EmailWarmupPlacementCheckDtoTypeEnum = {})); /**
  * @export
  * @enum {string}
  */

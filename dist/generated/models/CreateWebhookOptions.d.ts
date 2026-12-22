@@ -76,6 +76,12 @@ export interface CreateWebhookOptions {
      * @memberof CreateWebhookOptions
      */
     tags?: Array<string> | null;
+    /**
+     * Optional ID of the one entity this webhook is for. When set, the webhook is only sent for events about that entity: the run ID for DEVICE_PREVIEW_COMPLETED and DEVICE_PREVIEW_REVIEWED, the inbox placement test run ID for INBOX_PLACEMENT_COMPLETED, and the tracked email ID for TRACKED_EMAIL_OPENED, TRACKED_LINK_CLICKED and TRACKED_EMAIL_REPLIED. Other events do not accept an entityId.
+     * @type {string}
+     * @memberof CreateWebhookOptions
+     */
+    entityId?: string | null;
 }
 /**
  * @export
@@ -93,7 +99,13 @@ export declare enum CreateWebhookOptionsEventNameEnum {
     BOUNCE = "BOUNCE",
     BOUNCE_RECIPIENT = "BOUNCE_RECIPIENT",
     NEW_SMS = "NEW_SMS",
-    NEW_GUEST_USER = "NEW_GUEST_USER"
+    NEW_GUEST_USER = "NEW_GUEST_USER",
+    TRACKED_EMAIL_OPENED = "TRACKED_EMAIL_OPENED",
+    TRACKED_LINK_CLICKED = "TRACKED_LINK_CLICKED",
+    TRACKED_EMAIL_REPLIED = "TRACKED_EMAIL_REPLIED",
+    DEVICE_PREVIEW_COMPLETED = "DEVICE_PREVIEW_COMPLETED",
+    DEVICE_PREVIEW_REVIEWED = "DEVICE_PREVIEW_REVIEWED",
+    INBOX_PLACEMENT_COMPLETED = "INBOX_PLACEMENT_COMPLETED"
 }
 export declare function CreateWebhookOptionsFromJSON(json: any): CreateWebhookOptions;
 export declare function CreateWebhookOptionsFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateWebhookOptions;

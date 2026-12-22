@@ -204,8 +204,7 @@ var EmailFeatureFamilyStatisticsFeatureEnum;
     EmailFeatureFamilyStatisticsFeatureEnum["image_svg"] = "image-svg";
     EmailFeatureFamilyStatisticsFeatureEnum["image_webp"] = "image-webp";
     EmailFeatureFamilyStatisticsFeatureEnum["unsupported"] = "unsupported";
-})(EmailFeatureFamilyStatisticsFeatureEnum || (exports.EmailFeatureFamilyStatisticsFeatureEnum = EmailFeatureFamilyStatisticsFeatureEnum = {}));
-/**
+})(EmailFeatureFamilyStatisticsFeatureEnum || (exports.EmailFeatureFamilyStatisticsFeatureEnum = EmailFeatureFamilyStatisticsFeatureEnum = {})); /**
  * @export
  * @enum {string}
  */

@@ -36,6 +36,12 @@ export interface ReputationItemProjection {
    * @type {string}
    * @memberof ReputationItemProjection
    */
+  id: string;
+  /**
+   *
+   * @type {string}
+   * @memberof ReputationItemProjection
+   */
   source?: string | null;
   /**
    *
@@ -49,12 +55,6 @@ export interface ReputationItemProjection {
    * @memberof ReputationItemProjection
    */
   recipient?: string | null;
-  /**
-   *
-   * @type {string}
-   * @memberof ReputationItemProjection
-   */
-  id: string;
 }
 
 /**
@@ -64,8 +64,7 @@ export interface ReputationItemProjection {
 export enum ReputationItemProjectionReputationTypeEnum {
   COMPLAINT = 'COMPLAINT',
   BOUNCE = 'BOUNCE',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -91,10 +90,10 @@ export function ReputationItemProjectionFromJSONTyped(
   return {
     reputationType: json['reputationType'],
     severity: json['severity'],
+    id: json['id'],
     source: !exists(json, 'source') ? undefined : json['source'],
     createdAt: new Date(json['createdAt']),
     recipient: !exists(json, 'recipient') ? undefined : json['recipient'],
-    id: json['id'],
   };
 }
 
@@ -110,9 +109,9 @@ export function ReputationItemProjectionToJSON(
   return {
     reputationType: value.reputationType,
     severity: value.severity,
+    id: value.id,
     source: value.source,
     createdAt: value.createdAt.toISOString(),
     recipient: value.recipient,
-    id: value.id,
   };
 }

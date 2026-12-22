@@ -41,13 +41,7 @@ export interface EmailDraftProjection {
    * @type {string}
    * @memberof EmailDraftProjection
    */
-  userId: string;
-  /**
-   *
-   * @type {string}
-   * @memberof EmailDraftProjection
-   */
-  inboxId: string;
+  id: string;
   /**
    *
    * @type {EmailRecipients}
@@ -68,6 +62,30 @@ export interface EmailDraftProjection {
   subject?: string | null;
   /**
    *
+   * @type {Date}
+   * @memberof EmailDraftProjection
+   */
+  createdAt: Date;
+  /**
+   *
+   * @type {string}
+   * @memberof EmailDraftProjection
+   */
+  userId: string;
+  /**
+   *
+   * @type {string}
+   * @memberof EmailDraftProjection
+   */
+  inboxId: string;
+  /**
+   *
+   * @type {Array<string>}
+   * @memberof EmailDraftProjection
+   */
+  to?: Array<string> | null;
+  /**
+   *
    * @type {string}
    * @memberof EmailDraftProjection
    */
@@ -78,18 +96,6 @@ export interface EmailDraftProjection {
    * @memberof EmailDraftProjection
    */
   bodyExcerpt?: string | null;
-  /**
-   *
-   * @type {Array<string>}
-   * @memberof EmailDraftProjection
-   */
-  to?: Array<string> | null;
-  /**
-   *
-   * @type {Date}
-   * @memberof EmailDraftProjection
-   */
-  createdAt: Date;
   /**
    *
    * @type {Array<string>}
@@ -114,12 +120,6 @@ export interface EmailDraftProjection {
    * @memberof EmailDraftProjection
    */
   sender?: Sender | null;
-  /**
-   *
-   * @type {string}
-   * @memberof EmailDraftProjection
-   */
-  id: string;
 }
 
 export function EmailDraftProjectionFromJSON(json: any): EmailDraftProjection {
@@ -135,24 +135,24 @@ export function EmailDraftProjectionFromJSONTyped(
   }
   return {
     from: !exists(json, 'from') ? undefined : json['from'],
-    userId: json['userId'],
-    inboxId: json['inboxId'],
+    id: json['id'],
     recipients: !exists(json, 'recipients')
       ? undefined
       : EmailRecipientsFromJSON(json['recipients']),
     attachments: !exists(json, 'attachments') ? undefined : json['attachments'],
     subject: !exists(json, 'subject') ? undefined : json['subject'],
+    createdAt: new Date(json['createdAt']),
+    userId: json['userId'],
+    inboxId: json['inboxId'],
+    to: !exists(json, 'to') ? undefined : json['to'],
     textExcerpt: !exists(json, 'textExcerpt') ? undefined : json['textExcerpt'],
     bodyExcerpt: !exists(json, 'bodyExcerpt') ? undefined : json['bodyExcerpt'],
-    to: !exists(json, 'to') ? undefined : json['to'],
-    createdAt: new Date(json['createdAt']),
     cc: !exists(json, 'cc') ? undefined : json['cc'],
     bcc: !exists(json, 'bcc') ? undefined : json['bcc'],
     updatedAt: new Date(json['updatedAt']),
     sender: !exists(json, 'sender')
       ? undefined
       : SenderFromJSON(json['sender']),
-    id: json['id'],
   };
 }
 
@@ -167,19 +167,19 @@ export function EmailDraftProjectionToJSON(
   }
   return {
     from: value.from,
-    userId: value.userId,
-    inboxId: value.inboxId,
+    id: value.id,
     recipients: EmailRecipientsToJSON(value.recipients),
     attachments: value.attachments,
     subject: value.subject,
+    createdAt: value.createdAt.toISOString(),
+    userId: value.userId,
+    inboxId: value.inboxId,
+    to: value.to,
     textExcerpt: value.textExcerpt,
     bodyExcerpt: value.bodyExcerpt,
-    to: value.to,
-    createdAt: value.createdAt.toISOString(),
     cc: value.cc,
     bcc: value.bcc,
     updatedAt: value.updatedAt.toISOString(),
     sender: SenderToJSON(value.sender),
-    id: value.id,
   };
 }

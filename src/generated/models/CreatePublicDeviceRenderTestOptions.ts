@@ -46,6 +46,7 @@ export interface CreatePublicDeviceRenderTestOptions {
 export enum CreatePublicDeviceRenderTestOptionsPreviewModeEnum {
   DEVICE_RENDER = 'DEVICE_RENDER',
   LIGHT_DARK = 'LIGHT_DARK',
+  INBOX_LIST = 'INBOX_LIST',
 }
 
 export function CreatePublicDeviceRenderTestOptionsFromJSON(

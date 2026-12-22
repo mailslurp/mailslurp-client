@@ -30,13 +30,13 @@ export interface UnknownMissedEmailProjection {
    * @type {string}
    * @memberof UnknownMissedEmailProjection
    */
-  subject?: string | null;
+  id: string;
   /**
    *
-   * @type {Array<string>}
+   * @type {string}
    * @memberof UnknownMissedEmailProjection
    */
-  to?: Array<string> | null;
+  subject?: string | null;
   /**
    *
    * @type {Date}
@@ -45,10 +45,10 @@ export interface UnknownMissedEmailProjection {
   createdAt: Date;
   /**
    *
-   * @type {string}
+   * @type {Array<string>}
    * @memberof UnknownMissedEmailProjection
    */
-  id: string;
+  to?: Array<string> | null;
 }
 
 export function UnknownMissedEmailProjectionFromJSON(
@@ -66,10 +66,10 @@ export function UnknownMissedEmailProjectionFromJSONTyped(
   }
   return {
     from: !exists(json, 'from') ? undefined : json['from'],
-    subject: !exists(json, 'subject') ? undefined : json['subject'],
-    to: !exists(json, 'to') ? undefined : json['to'],
-    createdAt: new Date(json['createdAt']),
     id: json['id'],
+    subject: !exists(json, 'subject') ? undefined : json['subject'],
+    createdAt: new Date(json['createdAt']),
+    to: !exists(json, 'to') ? undefined : json['to'],
   };
 }
 
@@ -84,9 +84,9 @@ export function UnknownMissedEmailProjectionToJSON(
   }
   return {
     from: value.from,
-    subject: value.subject,
-    to: value.to,
-    createdAt: value.createdAt.toISOString(),
     id: value.id,
+    subject: value.subject,
+    createdAt: value.createdAt.toISOString(),
+    to: value.to,
   };
 }

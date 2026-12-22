@@ -42,8 +42,7 @@ export declare enum InboxPlacementSpamScoreDtoSegmentEnum {
     ALL_INBOXES = "ALL_INBOXES",
     PERSONAL_INBOXES = "PERSONAL_INBOXES",
     PROFESSIONAL_INBOXES = "PROFESSIONAL_INBOXES"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

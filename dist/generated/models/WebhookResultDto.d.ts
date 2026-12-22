@@ -155,8 +155,7 @@ export declare enum WebhookResultDtoHttpMethodEnum {
     HEAD = "HEAD",
     OPTIONS = "OPTIONS",
     TRACE = "TRACE"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -172,9 +171,14 @@ export declare enum WebhookResultDtoWebhookEventEnum {
     BOUNCE = "BOUNCE",
     BOUNCE_RECIPIENT = "BOUNCE_RECIPIENT",
     NEW_SMS = "NEW_SMS",
-    NEW_GUEST_USER = "NEW_GUEST_USER"
-}
-/**
+    NEW_GUEST_USER = "NEW_GUEST_USER",
+    TRACKED_EMAIL_OPENED = "TRACKED_EMAIL_OPENED",
+    TRACKED_LINK_CLICKED = "TRACKED_LINK_CLICKED",
+    TRACKED_EMAIL_REPLIED = "TRACKED_EMAIL_REPLIED",
+    DEVICE_PREVIEW_COMPLETED = "DEVICE_PREVIEW_COMPLETED",
+    DEVICE_PREVIEW_REVIEWED = "DEVICE_PREVIEW_REVIEWED",
+    INBOX_PLACEMENT_COMPLETED = "INBOX_PLACEMENT_COMPLETED"
+} /**
  * @export
  * @enum {string}
  */

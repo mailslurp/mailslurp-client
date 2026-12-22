@@ -107,8 +107,8 @@ export function EmailWarmupDomainHealthDtoFromJSONTyped(
     checkedAt: !exists(json, 'checkedAt')
       ? undefined
       : json['checkedAt'] === null
-      ? null
-      : new Date(json['checkedAt']),
+        ? null
+        : new Date(json['checkedAt']),
   };
 }
 
@@ -135,7 +135,7 @@ export function EmailWarmupDomainHealthDtoToJSON(
       value.checkedAt === undefined
         ? undefined
         : value.checkedAt === null
-        ? null
-        : value.checkedAt.toISOString(),
+          ? null
+          : value.checkedAt.toISOString(),
   };
 }

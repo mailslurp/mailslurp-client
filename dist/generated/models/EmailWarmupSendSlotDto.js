@@ -31,8 +31,7 @@ var EmailWarmupSendSlotDtoStatusEnum;
     EmailWarmupSendSlotDtoStatusEnum["AMBIGUOUS"] = "AMBIGUOUS";
     EmailWarmupSendSlotDtoStatusEnum["FAILED"] = "FAILED";
     EmailWarmupSendSlotDtoStatusEnum["SKIPPED"] = "SKIPPED";
-})(EmailWarmupSendSlotDtoStatusEnum || (exports.EmailWarmupSendSlotDtoStatusEnum = EmailWarmupSendSlotDtoStatusEnum = {}));
-/**
+})(EmailWarmupSendSlotDtoStatusEnum || (exports.EmailWarmupSendSlotDtoStatusEnum = EmailWarmupSendSlotDtoStatusEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -40,8 +39,7 @@ var EmailWarmupSendSlotDtoTargetClassEnum;
 (function (EmailWarmupSendSlotDtoTargetClassEnum) {
     EmailWarmupSendSlotDtoTargetClassEnum["MS2_CONTROLLED_MX"] = "MS2_CONTROLLED_MX";
     EmailWarmupSendSlotDtoTargetClassEnum["PROVIDER_SEED_PASSIVE"] = "PROVIDER_SEED_PASSIVE";
-})(EmailWarmupSendSlotDtoTargetClassEnum || (exports.EmailWarmupSendSlotDtoTargetClassEnum = EmailWarmupSendSlotDtoTargetClassEnum = {}));
-/**
+})(EmailWarmupSendSlotDtoTargetClassEnum || (exports.EmailWarmupSendSlotDtoTargetClassEnum = EmailWarmupSendSlotDtoTargetClassEnum = {})); /**
  * @export
  * @enum {string}
  */

@@ -36,6 +36,12 @@ var WebhookNewAttachmentPayloadEventNameEnum;
     WebhookNewAttachmentPayloadEventNameEnum["BOUNCE_RECIPIENT"] = "BOUNCE_RECIPIENT";
     WebhookNewAttachmentPayloadEventNameEnum["NEW_SMS"] = "NEW_SMS";
     WebhookNewAttachmentPayloadEventNameEnum["NEW_GUEST_USER"] = "NEW_GUEST_USER";
+    WebhookNewAttachmentPayloadEventNameEnum["TRACKED_EMAIL_OPENED"] = "TRACKED_EMAIL_OPENED";
+    WebhookNewAttachmentPayloadEventNameEnum["TRACKED_LINK_CLICKED"] = "TRACKED_LINK_CLICKED";
+    WebhookNewAttachmentPayloadEventNameEnum["TRACKED_EMAIL_REPLIED"] = "TRACKED_EMAIL_REPLIED";
+    WebhookNewAttachmentPayloadEventNameEnum["DEVICE_PREVIEW_COMPLETED"] = "DEVICE_PREVIEW_COMPLETED";
+    WebhookNewAttachmentPayloadEventNameEnum["DEVICE_PREVIEW_REVIEWED"] = "DEVICE_PREVIEW_REVIEWED";
+    WebhookNewAttachmentPayloadEventNameEnum["INBOX_PLACEMENT_COMPLETED"] = "INBOX_PLACEMENT_COMPLETED";
 })(WebhookNewAttachmentPayloadEventNameEnum || (exports.WebhookNewAttachmentPayloadEventNameEnum = WebhookNewAttachmentPayloadEventNameEnum = {}));
 function WebhookNewAttachmentPayloadFromJSON(json) {
     return WebhookNewAttachmentPayloadFromJSONTyped(json, false);

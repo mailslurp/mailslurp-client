@@ -24,8 +24,7 @@ exports.ConditionOptionToJSON = ConditionOptionToJSON;
 var ConditionOptionConditionEnum;
 (function (ConditionOptionConditionEnum) {
     ConditionOptionConditionEnum["HAS_ATTACHMENTS"] = "HAS_ATTACHMENTS";
-})(ConditionOptionConditionEnum || (exports.ConditionOptionConditionEnum = ConditionOptionConditionEnum = {}));
-/**
+})(ConditionOptionConditionEnum || (exports.ConditionOptionConditionEnum = ConditionOptionConditionEnum = {})); /**
  * @export
  * @enum {string}
  */

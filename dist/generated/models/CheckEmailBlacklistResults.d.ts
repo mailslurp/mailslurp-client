@@ -110,8 +110,7 @@ export declare enum CheckEmailBlacklistResultsStatusEnum {
     DEGRADED = "DEGRADED",
     CRITICAL = "CRITICAL",
     FAILED = "FAILED"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

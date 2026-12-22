@@ -27,6 +27,17 @@ var __extends = (this && this.__extends) || (function () {
         d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
     };
 })();
+var __assign = (this && this.__assign) || function () {
+    __assign = Object.assign || function(t) {
+        for (var s, i = 1, n = arguments.length; i < n; i++) {
+            s = arguments[i];
+            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+                t[p] = s[p];
+        }
+        return t;
+    };
+    return __assign.apply(this, arguments);
+};
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
     if (k2 === undefined) k2 = k;
     var desc = Object.getOwnPropertyDescriptor(m, k);
@@ -655,10 +666,18 @@ var AttachmentControllerApi = /** @class */ (function (_super) {
      */
     AttachmentControllerApi.prototype.uploadMultipartFormRaw = function (requestParameters, initOverrides) {
         return __awaiter(this, void 0, void 0, function () {
-            var queryParameters, headerParameters, response;
-            return __generator(this, function (_a) {
-                switch (_a.label) {
+            var queryParameters, headerParameters, consumes, canConsumeForm, formParams, useForm, response;
+            var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l;
+            return __generator(this, function (_m) {
+                switch (_m.label) {
                     case 0:
+                        if (requestParameters.file == null) {
+                            requestParameters = __assign(__assign({}, requestParameters), { file: (_k = (_h = (_f = (_d = (_b = (_a = requestParameters.inlineObject6) === null || _a === void 0 ? void 0 : _a.file) !== null && _b !== void 0 ? _b : (_c = requestParameters.inlineObject4) === null || _c === void 0 ? void 0 : _c.file) !== null && _d !== void 0 ? _d : (_e = requestParameters.inlineObject3) === null || _e === void 0 ? void 0 : _e.file) !== null && _f !== void 0 ? _f : (_g = requestParameters.inlineObject2) === null || _g === void 0 ? void 0 : _g.file) !== null && _h !== void 0 ? _h : (_j = requestParameters.inlineObject1) === null || _j === void 0 ? void 0 : _j.file) !== null && _k !== void 0 ? _k : (_l = requestParameters.inlineObject) === null || _l === void 0 ? void 0 : _l.file });
+                        }
+                        if (requestParameters.file === null ||
+                            requestParameters.file === undefined) {
+                            throw new runtime.RequiredError('file', 'Required parameter requestParameters.file was null or undefined when calling uploadMultipartForm.');
+                        }
                         queryParameters = {};
                         if (requestParameters.contentId !== undefined) {
                             queryParameters['contentId'] = requestParameters.contentId;
@@ -683,19 +702,34 @@ var AttachmentControllerApi = /** @class */ (function (_super) {
                             queryParameters['x-filesize'] = requestParameters.xFilesize;
                         }
                         headerParameters = {};
-                        headerParameters['Content-Type'] = 'application/json';
                         if (this.configuration && this.configuration.apiKey) {
                             headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+                        }
+                        consumes = [
+                            { contentType: 'multipart/form-data' },
+                        ];
+                        canConsumeForm = runtime.canConsumeForm(consumes);
+                        useForm = false;
+                        // use FormData to transmit files using content-type "multipart/form-data"
+                        useForm = canConsumeForm;
+                        if (useForm) {
+                            formParams = new FormData();
+                        }
+                        else {
+                            formParams = new URLSearchParams();
+                        }
+                        if (requestParameters.file !== undefined) {
+                            formParams.append('file', requestParameters.file);
                         }
                         return [4 /*yield*/, this.request({
                                 path: "/attachments/multipart",
                                 method: 'POST',
                                 headers: headerParameters,
                                 query: queryParameters,
-                                body: (0, models_1.InlineObject6ToJSON)(requestParameters.inlineObject6),
+                                body: formParams,
                             }, initOverrides)];
                     case 1:
-                        response = _a.sent();
+                        response = _m.sent();
                         return [2 /*return*/, new runtime.JSONApiResponse(response)];
                 }
             });

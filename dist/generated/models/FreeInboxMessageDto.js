@@ -16,6 +16,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.FreeInboxMessageDtoFromJSON = FreeInboxMessageDtoFromJSON;
 exports.FreeInboxMessageDtoFromJSONTyped = FreeInboxMessageDtoFromJSONTyped;
 exports.FreeInboxMessageDtoToJSON = FreeInboxMessageDtoToJSON;
+var runtime_1 = require("../runtime");
 function FreeInboxMessageDtoFromJSON(json) {
     return FreeInboxMessageDtoFromJSONTyped(json, false);
 }
@@ -29,6 +30,8 @@ function FreeInboxMessageDtoFromJSONTyped(json, ignoreDiscriminator) {
         subject: json['subject'],
         text: json['text'],
         receivedAt: new Date(json['receivedAt']),
+        code: !(0, runtime_1.exists)(json, 'code') ? undefined : json['code'],
+        links: json['links'],
     };
 }
 function FreeInboxMessageDtoToJSON(value) {
@@ -44,5 +47,7 @@ function FreeInboxMessageDtoToJSON(value) {
         subject: value.subject,
         text: value.text,
         receivedAt: value.receivedAt.toISOString(),
+        code: value.code,
+        links: value.links,
     };
 }

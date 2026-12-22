@@ -33,13 +33,13 @@ export interface PageEntityEventItems {
      * @type {number}
      * @memberof PageEntityEventItems
      */
-    totalPages: number;
+    totalElements: number;
     /**
      *
      * @type {number}
      * @memberof PageEntityEventItems
      */
-    totalElements: number;
+    totalPages: number;
     /**
      *
      * @type {boolean}
@@ -51,13 +51,13 @@ export interface PageEntityEventItems {
      * @type {number}
      * @memberof PageEntityEventItems
      */
-    number?: number;
+    size?: number;
     /**
      *
-     * @type {boolean}
+     * @type {number}
      * @memberof PageEntityEventItems
      */
-    first?: boolean;
+    number?: number;
     /**
      *
      * @type {SortObject}
@@ -66,16 +66,16 @@ export interface PageEntityEventItems {
     sort?: SortObject;
     /**
      *
-     * @type {number}
+     * @type {boolean}
      * @memberof PageEntityEventItems
      */
-    numberOfElements?: number;
+    first?: boolean;
     /**
      *
      * @type {number}
      * @memberof PageEntityEventItems
      */
-    size?: number;
+    numberOfElements?: number;
     /**
      *
      * @type {boolean}

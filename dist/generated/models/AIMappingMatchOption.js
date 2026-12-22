@@ -31,8 +31,7 @@ var AIMappingMatchOptionFieldEnum;
     AIMappingMatchOptionFieldEnum["HEADERS"] = "HEADERS";
     AIMappingMatchOptionFieldEnum["FILENAME"] = "FILENAME";
     AIMappingMatchOptionFieldEnum["SMS"] = "SMS";
-})(AIMappingMatchOptionFieldEnum || (exports.AIMappingMatchOptionFieldEnum = AIMappingMatchOptionFieldEnum = {}));
-/**
+})(AIMappingMatchOptionFieldEnum || (exports.AIMappingMatchOptionFieldEnum = AIMappingMatchOptionFieldEnum = {})); /**
  * @export
  * @enum {string}
  */

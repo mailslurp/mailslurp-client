@@ -149,8 +149,7 @@ export interface WaitForAIMessageOptions {
 export enum WaitForAIMessageOptionsSortDirectionEnum {
   ASC = 'ASC',
   DESC = 'DESC',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -178,8 +177,8 @@ export function WaitForAIMessageOptionsFromJSONTyped(
     before: !exists(json, 'before')
       ? undefined
       : json['before'] === null
-      ? null
-      : new Date(json['before']),
+        ? null
+        : new Date(json['before']),
     unreadOnly: json['unreadOnly'],
     sortDirection: json['sortDirection'],
     match: !exists(json, 'match')
@@ -225,8 +224,8 @@ export function WaitForAIMessageOptionsToJSON(
       value.before === undefined
         ? undefined
         : value.before === null
-        ? null
-        : value.before.toISOString(),
+          ? null
+          : value.before.toISOString(),
     unreadOnly: value.unreadOnly,
     sortDirection: value.sortDirection,
     match: AIMessageMatchOptionsToJSON(value.match),

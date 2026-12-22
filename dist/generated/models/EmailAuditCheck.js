@@ -27,8 +27,7 @@ var EmailAuditCheckCategoryEnum;
     EmailAuditCheckCategoryEnum["ACCESSIBILITY"] = "ACCESSIBILITY";
     EmailAuditCheckCategoryEnum["TEMPLATE"] = "TEMPLATE";
     EmailAuditCheckCategoryEnum["COMPLIANCE"] = "COMPLIANCE";
-})(EmailAuditCheckCategoryEnum || (exports.EmailAuditCheckCategoryEnum = EmailAuditCheckCategoryEnum = {}));
-/**
+})(EmailAuditCheckCategoryEnum || (exports.EmailAuditCheckCategoryEnum = EmailAuditCheckCategoryEnum = {})); /**
  * @export
  * @enum {string}
  */

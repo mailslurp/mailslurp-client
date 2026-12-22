@@ -17,6 +17,7 @@ exports.DevicePreviewProfileDtoFromJSON = DevicePreviewProfileDtoFromJSON;
 exports.DevicePreviewProfileDtoFromJSONTyped = DevicePreviewProfileDtoFromJSONTyped;
 exports.DevicePreviewProfileDtoToJSON = DevicePreviewProfileDtoToJSON;
 var runtime_1 = require("../runtime");
+var _1 = require("./");
 function DevicePreviewProfileDtoFromJSON(json) {
     return DevicePreviewProfileDtoFromJSONTyped(json, false);
 }
@@ -34,6 +35,9 @@ function DevicePreviewProfileDtoFromJSONTyped(json, ignoreDiscriminator) {
         enabled: json['enabled'],
         createdAt: new Date(json['createdAt']),
         updatedAt: new Date(json['updatedAt']),
+        capture: !(0, runtime_1.exists)(json, 'capture')
+            ? undefined
+            : (0, _1.DevicePreviewCaptureOptionsFromJSON)(json['capture']),
     };
 }
 function DevicePreviewProfileDtoToJSON(value) {
@@ -53,5 +57,6 @@ function DevicePreviewProfileDtoToJSON(value) {
         enabled: value.enabled,
         createdAt: value.createdAt.toISOString(),
         updatedAt: value.updatedAt.toISOString(),
+        capture: (0, _1.DevicePreviewCaptureOptionsToJSON)(value.capture),
     };
 }

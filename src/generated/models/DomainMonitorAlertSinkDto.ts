@@ -84,8 +84,7 @@ export enum DomainMonitorAlertSinkDtoTypeEnum {
   WEBHOOK = 'WEBHOOK',
   SLACK = 'SLACK',
   TEAMS = 'TEAMS',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

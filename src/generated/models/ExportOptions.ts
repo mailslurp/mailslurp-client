@@ -85,13 +85,13 @@ export function ExportOptionsFromJSONTyped(
     createdEarliestTime: !exists(json, 'createdEarliestTime')
       ? undefined
       : json['createdEarliestTime'] === null
-      ? null
-      : new Date(json['createdEarliestTime']),
+        ? null
+        : new Date(json['createdEarliestTime']),
     createdOldestTime: !exists(json, 'createdOldestTime')
       ? undefined
       : json['createdOldestTime'] === null
-      ? null
-      : new Date(json['createdOldestTime']),
+        ? null
+        : new Date(json['createdOldestTime']),
     filter: !exists(json, 'filter') ? undefined : json['filter'],
     listSeparatorToken: !exists(json, 'listSeparatorToken')
       ? undefined
@@ -113,14 +113,14 @@ export function ExportOptionsToJSON(value?: ExportOptions | null): any {
       value.createdEarliestTime === undefined
         ? undefined
         : value.createdEarliestTime === null
-        ? null
-        : value.createdEarliestTime.toISOString(),
+          ? null
+          : value.createdEarliestTime.toISOString(),
     createdOldestTime:
       value.createdOldestTime === undefined
         ? undefined
         : value.createdOldestTime === null
-        ? null
-        : value.createdOldestTime.toISOString(),
+          ? null
+          : value.createdOldestTime.toISOString(),
     filter: value.filter,
     listSeparatorToken: value.listSeparatorToken,
   };

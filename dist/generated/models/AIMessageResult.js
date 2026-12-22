@@ -36,8 +36,7 @@ var AIMessageResultStatusEnum;
     AIMessageResultStatusEnum["PROVIDER_ERROR"] = "PROVIDER_ERROR";
     AIMessageResultStatusEnum["PROVIDER_TIMEOUT"] = "PROVIDER_TIMEOUT";
     AIMessageResultStatusEnum["INVALID_OUTPUT"] = "INVALID_OUTPUT";
-})(AIMessageResultStatusEnum || (exports.AIMessageResultStatusEnum = AIMessageResultStatusEnum = {}));
-/**
+})(AIMessageResultStatusEnum || (exports.AIMessageResultStatusEnum = AIMessageResultStatusEnum = {})); /**
  * @export
  * @enum {string}
  */

@@ -27,8 +27,7 @@ var EmailWarmupProgramDtoCustomerIntentEnum;
 (function (EmailWarmupProgramDtoCustomerIntentEnum) {
     EmailWarmupProgramDtoCustomerIntentEnum["NEW_SENDER_WARMUP"] = "NEW_SENDER_WARMUP";
     EmailWarmupProgramDtoCustomerIntentEnum["EXISTING_SENDER_REPAIR"] = "EXISTING_SENDER_REPAIR";
-})(EmailWarmupProgramDtoCustomerIntentEnum || (exports.EmailWarmupProgramDtoCustomerIntentEnum = EmailWarmupProgramDtoCustomerIntentEnum = {}));
-/**
+})(EmailWarmupProgramDtoCustomerIntentEnum || (exports.EmailWarmupProgramDtoCustomerIntentEnum = EmailWarmupProgramDtoCustomerIntentEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -37,8 +36,7 @@ var EmailWarmupProgramDtoExecutionPolicyEnum;
     EmailWarmupProgramDtoExecutionPolicyEnum["LOW_VOLUME_MAILBOX_RAMP"] = "LOW_VOLUME_MAILBOX_RAMP";
     EmailWarmupProgramDtoExecutionPolicyEnum["HIGH_VOLUME_INFRASTRUCTURE_RAMP"] = "HIGH_VOLUME_INFRASTRUCTURE_RAMP";
     EmailWarmupProgramDtoExecutionPolicyEnum["ASSISTED_CAMPAIGN_RAMP"] = "ASSISTED_CAMPAIGN_RAMP";
-})(EmailWarmupProgramDtoExecutionPolicyEnum || (exports.EmailWarmupProgramDtoExecutionPolicyEnum = EmailWarmupProgramDtoExecutionPolicyEnum = {}));
-/**
+})(EmailWarmupProgramDtoExecutionPolicyEnum || (exports.EmailWarmupProgramDtoExecutionPolicyEnum = EmailWarmupProgramDtoExecutionPolicyEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -46,8 +44,7 @@ var EmailWarmupProgramDtoProgramModeEnum;
 (function (EmailWarmupProgramDtoProgramModeEnum) {
     EmailWarmupProgramDtoProgramModeEnum["ASSISTED"] = "ASSISTED";
     EmailWarmupProgramDtoProgramModeEnum["NATIVE_SEND"] = "NATIVE_SEND";
-})(EmailWarmupProgramDtoProgramModeEnum || (exports.EmailWarmupProgramDtoProgramModeEnum = EmailWarmupProgramDtoProgramModeEnum = {}));
-/**
+})(EmailWarmupProgramDtoProgramModeEnum || (exports.EmailWarmupProgramDtoProgramModeEnum = EmailWarmupProgramDtoProgramModeEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -66,8 +63,7 @@ var EmailWarmupProgramDtoStatusEnum;
     EmailWarmupProgramDtoStatusEnum["COMPLETED"] = "COMPLETED";
     EmailWarmupProgramDtoStatusEnum["MONITORING"] = "MONITORING";
     EmailWarmupProgramDtoStatusEnum["STOPPED"] = "STOPPED";
-})(EmailWarmupProgramDtoStatusEnum || (exports.EmailWarmupProgramDtoStatusEnum = EmailWarmupProgramDtoStatusEnum = {}));
-/**
+})(EmailWarmupProgramDtoStatusEnum || (exports.EmailWarmupProgramDtoStatusEnum = EmailWarmupProgramDtoStatusEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -83,8 +79,7 @@ var EmailWarmupProgramDtoBlockersEnum;
     EmailWarmupProgramDtoBlockersEnum["PREMIUM_COVERAGE_REQUIRED"] = "PREMIUM_COVERAGE_REQUIRED";
     EmailWarmupProgramDtoBlockersEnum["EXECUTION_DISABLED"] = "EXECUTION_DISABLED";
     EmailWarmupProgramDtoBlockersEnum["BILLING_NOT_READY"] = "BILLING_NOT_READY";
-})(EmailWarmupProgramDtoBlockersEnum || (exports.EmailWarmupProgramDtoBlockersEnum = EmailWarmupProgramDtoBlockersEnum = {}));
-/**
+})(EmailWarmupProgramDtoBlockersEnum || (exports.EmailWarmupProgramDtoBlockersEnum = EmailWarmupProgramDtoBlockersEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -94,8 +89,7 @@ var EmailWarmupProgramDtoSchedulePresetEnum;
     EmailWarmupProgramDtoSchedulePresetEnum["STANDARD"] = "STANDARD";
     EmailWarmupProgramDtoSchedulePresetEnum["REPAIR"] = "REPAIR";
     EmailWarmupProgramDtoSchedulePresetEnum["CUSTOM"] = "CUSTOM";
-})(EmailWarmupProgramDtoSchedulePresetEnum || (exports.EmailWarmupProgramDtoSchedulePresetEnum = EmailWarmupProgramDtoSchedulePresetEnum = {}));
-/**
+})(EmailWarmupProgramDtoSchedulePresetEnum || (exports.EmailWarmupProgramDtoSchedulePresetEnum = EmailWarmupProgramDtoSchedulePresetEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -105,8 +99,7 @@ var EmailWarmupProgramDtoRequestedCoverageEnum;
     EmailWarmupProgramDtoRequestedCoverageEnum["CONTROLLED"] = "CONTROLLED";
     EmailWarmupProgramDtoRequestedCoverageEnum["CORE"] = "CORE";
     EmailWarmupProgramDtoRequestedCoverageEnum["EXPANDED"] = "EXPANDED";
-})(EmailWarmupProgramDtoRequestedCoverageEnum || (exports.EmailWarmupProgramDtoRequestedCoverageEnum = EmailWarmupProgramDtoRequestedCoverageEnum = {}));
-/**
+})(EmailWarmupProgramDtoRequestedCoverageEnum || (exports.EmailWarmupProgramDtoRequestedCoverageEnum = EmailWarmupProgramDtoRequestedCoverageEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -116,8 +109,7 @@ var EmailWarmupProgramDtoResolvedCoverageEnum;
     EmailWarmupProgramDtoResolvedCoverageEnum["CONTROLLED"] = "CONTROLLED";
     EmailWarmupProgramDtoResolvedCoverageEnum["CORE"] = "CORE";
     EmailWarmupProgramDtoResolvedCoverageEnum["EXPANDED"] = "EXPANDED";
-})(EmailWarmupProgramDtoResolvedCoverageEnum || (exports.EmailWarmupProgramDtoResolvedCoverageEnum = EmailWarmupProgramDtoResolvedCoverageEnum = {}));
-/**
+})(EmailWarmupProgramDtoResolvedCoverageEnum || (exports.EmailWarmupProgramDtoResolvedCoverageEnum = EmailWarmupProgramDtoResolvedCoverageEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -126,8 +118,7 @@ var EmailWarmupProgramDtoBaselineSourceEnum;
     EmailWarmupProgramDtoBaselineSourceEnum["SUPPLIED"] = "SUPPLIED";
     EmailWarmupProgramDtoBaselineSourceEnum["PROGRAM_CHECKPOINT"] = "PROGRAM_CHECKPOINT";
     EmailWarmupProgramDtoBaselineSourceEnum["NONE"] = "NONE";
-})(EmailWarmupProgramDtoBaselineSourceEnum || (exports.EmailWarmupProgramDtoBaselineSourceEnum = EmailWarmupProgramDtoBaselineSourceEnum = {}));
-/**
+})(EmailWarmupProgramDtoBaselineSourceEnum || (exports.EmailWarmupProgramDtoBaselineSourceEnum = EmailWarmupProgramDtoBaselineSourceEnum = {})); /**
  * @export
  * @enum {string}
  */

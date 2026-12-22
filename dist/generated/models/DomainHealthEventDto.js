@@ -38,8 +38,7 @@ var DomainHealthEventDtoAccountRegionEnum;
     DomainHealthEventDtoAccountRegionEnum["US_WEST_2"] = "US_WEST_2";
     DomainHealthEventDtoAccountRegionEnum["EU_WEST_1"] = "EU_WEST_1";
     DomainHealthEventDtoAccountRegionEnum["US_EAST_1"] = "US_EAST_1";
-})(DomainHealthEventDtoAccountRegionEnum || (exports.DomainHealthEventDtoAccountRegionEnum = DomainHealthEventDtoAccountRegionEnum = {}));
-/**
+})(DomainHealthEventDtoAccountRegionEnum || (exports.DomainHealthEventDtoAccountRegionEnum = DomainHealthEventDtoAccountRegionEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -54,8 +53,7 @@ var DomainHealthEventDtoEventTypeEnum;
     DomainHealthEventDtoEventTypeEnum["SENDING_DISABLED"] = "SENDING_DISABLED";
     DomainHealthEventDtoEventTypeEnum["SENDING_ENABLED"] = "SENDING_ENABLED";
     DomainHealthEventDtoEventTypeEnum["DOMAIN_AUTHENTICATION_ISSUE"] = "DOMAIN_AUTHENTICATION_ISSUE";
-})(DomainHealthEventDtoEventTypeEnum || (exports.DomainHealthEventDtoEventTypeEnum = DomainHealthEventDtoEventTypeEnum = {}));
-/**
+})(DomainHealthEventDtoEventTypeEnum || (exports.DomainHealthEventDtoEventTypeEnum = DomainHealthEventDtoEventTypeEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -63,8 +61,7 @@ var DomainHealthEventDtoStatusEnum;
 (function (DomainHealthEventDtoStatusEnum) {
     DomainHealthEventDtoStatusEnum["OPEN"] = "OPEN";
     DomainHealthEventDtoStatusEnum["RESOLVED"] = "RESOLVED";
-})(DomainHealthEventDtoStatusEnum || (exports.DomainHealthEventDtoStatusEnum = DomainHealthEventDtoStatusEnum = {}));
-/**
+})(DomainHealthEventDtoStatusEnum || (exports.DomainHealthEventDtoStatusEnum = DomainHealthEventDtoStatusEnum = {})); /**
  * @export
  * @enum {string}
  */

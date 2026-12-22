@@ -20,13 +20,25 @@ export interface AITransformMappingProjection {
      * @type {string}
      * @memberof AITransformMappingProjection
      */
-    userId: string;
+    name?: string | null;
+    /**
+     *
+     * @type {string}
+     * @memberof AITransformMappingProjection
+     */
+    id: string;
     /**
      *
      * @type {Date}
      * @memberof AITransformMappingProjection
      */
     createdAt: Date;
+    /**
+     *
+     * @type {string}
+     * @memberof AITransformMappingProjection
+     */
+    userId: string;
     /**
      *
      * @type {string}
@@ -57,18 +69,6 @@ export interface AITransformMappingProjection {
      * @memberof AITransformMappingProjection
      */
     triggerSelector?: AITransformMappingProjectionTriggerSelectorEnum;
-    /**
-     *
-     * @type {string}
-     * @memberof AITransformMappingProjection
-     */
-    name?: string | null;
-    /**
-     *
-     * @type {string}
-     * @memberof AITransformMappingProjection
-     */
-    id: string;
 }
 /**
  * @export
@@ -77,8 +77,7 @@ export interface AITransformMappingProjection {
 export declare enum AITransformMappingProjectionEntityTypeEnum {
     INBOX = "INBOX",
     PHONE = "PHONE"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -86,8 +85,7 @@ export declare enum AITransformMappingProjectionContentSelectorEnum {
     RAW = "RAW",
     BODY = "BODY",
     BODY_ATTACHMENTS = "BODY_ATTACHMENTS"
-}
-/**
+} /**
  * @export
  * @enum {string}
  */

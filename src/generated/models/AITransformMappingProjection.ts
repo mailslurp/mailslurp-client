@@ -24,13 +24,25 @@ export interface AITransformMappingProjection {
    * @type {string}
    * @memberof AITransformMappingProjection
    */
-  userId: string;
+  name?: string | null;
+  /**
+   *
+   * @type {string}
+   * @memberof AITransformMappingProjection
+   */
+  id: string;
   /**
    *
    * @type {Date}
    * @memberof AITransformMappingProjection
    */
   createdAt: Date;
+  /**
+   *
+   * @type {string}
+   * @memberof AITransformMappingProjection
+   */
+  userId: string;
   /**
    *
    * @type {string}
@@ -61,18 +73,6 @@ export interface AITransformMappingProjection {
    * @memberof AITransformMappingProjection
    */
   triggerSelector?: AITransformMappingProjectionTriggerSelectorEnum;
-  /**
-   *
-   * @type {string}
-   * @memberof AITransformMappingProjection
-   */
-  name?: string | null;
-  /**
-   *
-   * @type {string}
-   * @memberof AITransformMappingProjection
-   */
-  id: string;
 }
 
 /**
@@ -82,8 +82,7 @@ export interface AITransformMappingProjection {
 export enum AITransformMappingProjectionEntityTypeEnum {
   INBOX = 'INBOX',
   PHONE = 'PHONE',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -91,8 +90,7 @@ export enum AITransformMappingProjectionContentSelectorEnum {
   RAW = 'RAW',
   BODY = 'BODY',
   BODY_ATTACHMENTS = 'BODY_ATTACHMENTS',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -115,8 +113,10 @@ export function AITransformMappingProjectionFromJSONTyped(
     return json;
   }
   return {
-    userId: json['userId'],
+    name: !exists(json, 'name') ? undefined : json['name'],
+    id: json['id'],
     createdAt: new Date(json['createdAt']),
+    userId: json['userId'],
     entityId: !exists(json, 'entityId') ? undefined : json['entityId'],
     entityType: json['entityType'],
     aiTransformId: json['aiTransformId'],
@@ -126,8 +126,6 @@ export function AITransformMappingProjectionFromJSONTyped(
     triggerSelector: !exists(json, 'triggerSelector')
       ? undefined
       : json['triggerSelector'],
-    name: !exists(json, 'name') ? undefined : json['name'],
-    id: json['id'],
   };
 }
 
@@ -141,14 +139,14 @@ export function AITransformMappingProjectionToJSON(
     return null;
   }
   return {
-    userId: value.userId,
+    name: value.name,
+    id: value.id,
     createdAt: value.createdAt.toISOString(),
+    userId: value.userId,
     entityId: value.entityId,
     entityType: value.entityType,
     aiTransformId: value.aiTransformId,
     contentSelector: value.contentSelector,
     triggerSelector: value.triggerSelector,
-    name: value.name,
-    id: value.id,
   };
 }

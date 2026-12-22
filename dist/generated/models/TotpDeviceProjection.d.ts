@@ -26,25 +26,37 @@ export interface TotpDeviceProjection {
      * @type {number}
      * @memberof TotpDeviceProjection
      */
-    digits?: number | null;
+    period?: number | null;
     /**
      *
      * @type {number}
      * @memberof TotpDeviceProjection
      */
-    period?: number | null;
+    digits?: number | null;
     /**
      *
      * @type {string}
      * @memberof TotpDeviceProjection
      */
-    username?: string | null;
+    name?: string | null;
+    /**
+     *
+     * @type {string}
+     * @memberof TotpDeviceProjection
+     */
+    id: string;
     /**
      *
      * @type {Date}
      * @memberof TotpDeviceProjection
      */
     createdAt: Date;
+    /**
+     *
+     * @type {string}
+     * @memberof TotpDeviceProjection
+     */
+    username?: string | null;
     /**
      *
      * @type {Date}
@@ -63,18 +75,6 @@ export interface TotpDeviceProjection {
      * @memberof TotpDeviceProjection
      */
     issuer?: string | null;
-    /**
-     *
-     * @type {string}
-     * @memberof TotpDeviceProjection
-     */
-    name?: string | null;
-    /**
-     *
-     * @type {string}
-     * @memberof TotpDeviceProjection
-     */
-    id: string;
 }
 export declare function TotpDeviceProjectionFromJSON(json: any): TotpDeviceProjection;
 export declare function TotpDeviceProjectionFromJSONTyped(json: any, ignoreDiscriminator: boolean): TotpDeviceProjection;

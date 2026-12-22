@@ -18,6 +18,7 @@ exports.DevicePreviewNativeTargetAvailabilityDtoFromJSON = DevicePreviewNativeTa
 exports.DevicePreviewNativeTargetAvailabilityDtoFromJSONTyped = DevicePreviewNativeTargetAvailabilityDtoFromJSONTyped;
 exports.DevicePreviewNativeTargetAvailabilityDtoToJSON = DevicePreviewNativeTargetAvailabilityDtoToJSON;
 var runtime_1 = require("../runtime");
+var _1 = require("./");
 /**
  * @export
  * @enum {string}
@@ -26,8 +27,7 @@ var DevicePreviewNativeTargetAvailabilityDtoTierEnum;
 (function (DevicePreviewNativeTargetAvailabilityDtoTierEnum) {
     DevicePreviewNativeTargetAvailabilityDtoTierEnum["STANDARD"] = "STANDARD";
     DevicePreviewNativeTargetAvailabilityDtoTierEnum["PREMIUM"] = "PREMIUM";
-})(DevicePreviewNativeTargetAvailabilityDtoTierEnum || (exports.DevicePreviewNativeTargetAvailabilityDtoTierEnum = DevicePreviewNativeTargetAvailabilityDtoTierEnum = {}));
-/**
+})(DevicePreviewNativeTargetAvailabilityDtoTierEnum || (exports.DevicePreviewNativeTargetAvailabilityDtoTierEnum = DevicePreviewNativeTargetAvailabilityDtoTierEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -93,6 +93,12 @@ function DevicePreviewNativeTargetAvailabilityDtoFromJSONTyped(json, ignoreDiscr
         degradedLanes: json['degradedLanes'],
         quarantinedLanes: json['quarantinedLanes'],
         zeroCapacityLanes: json['zeroCapacityLanes'],
+        incident: !(0, runtime_1.exists)(json, 'incident')
+            ? undefined
+            : (0, _1.DevicePreviewTargetIncidentDtoFromJSON)(json['incident']),
+        supportedCaptures: !(0, runtime_1.exists)(json, 'supportedCaptures')
+            ? undefined
+            : json['supportedCaptures'],
     };
 }
 function DevicePreviewNativeTargetAvailabilityDtoToJSON(value) {
@@ -138,5 +144,7 @@ function DevicePreviewNativeTargetAvailabilityDtoToJSON(value) {
         degradedLanes: value.degradedLanes,
         quarantinedLanes: value.quarantinedLanes,
         zeroCapacityLanes: value.zeroCapacityLanes,
+        incident: (0, _1.DevicePreviewTargetIncidentDtoToJSON)(value.incident),
+        supportedCaptures: value.supportedCaptures,
     };
 }

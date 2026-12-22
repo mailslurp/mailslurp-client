@@ -204,8 +204,7 @@ export enum InboxPlacementDomainMonitorSummaryDtoStateEnum {
   QUICK_CHECK_READY = 'QUICK_CHECK_READY',
   PROVIDER_MANAGED = 'PROVIDER_MANAGED',
   ERROR = 'ERROR',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -214,8 +213,7 @@ export enum InboxPlacementDomainMonitorSummaryDtoSourceEnum {
   QUICK_CHECK = 'QUICK_CHECK',
   OBSERVED_MESSAGE = 'OBSERVED_MESSAGE',
   PERSISTENT_MONITOR = 'PERSISTENT_MONITOR',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -224,8 +222,7 @@ export enum InboxPlacementDomainMonitorSummaryDtoStatusEnum {
   DEGRADED = 'DEGRADED',
   CRITICAL = 'CRITICAL',
   FAILED = 'FAILED',
-}
-/**
+} /**
  * @export
  * @enum {string}
  */
@@ -293,8 +290,8 @@ export function InboxPlacementDomainMonitorSummaryDtoFromJSONTyped(
     checkedAt: !exists(json, 'checkedAt')
       ? undefined
       : json['checkedAt'] === null
-      ? null
-      : new Date(json['checkedAt']),
+        ? null
+        : new Date(json['checkedAt']),
   };
 }
 
@@ -340,7 +337,7 @@ export function InboxPlacementDomainMonitorSummaryDtoToJSON(
       value.checkedAt === undefined
         ? undefined
         : value.checkedAt === null
-        ? null
-        : value.checkedAt.toISOString(),
+          ? null
+          : value.checkedAt.toISOString(),
   };
 }

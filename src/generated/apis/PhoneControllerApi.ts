@@ -50,6 +50,9 @@ import {
   GetOrCreatePhonePoolOptions,
   GetOrCreatePhonePoolOptionsFromJSON,
   GetOrCreatePhonePoolOptionsToJSON,
+  OptionalPhoneNumberDto,
+  OptionalPhoneNumberDtoFromJSON,
+  OptionalPhoneNumberDtoToJSON,
   PagePhoneMessageThreadItemProjection,
   PagePhoneMessageThreadItemProjectionFromJSON,
   PagePhoneMessageThreadItemProjectionToJSON,
@@ -203,6 +206,15 @@ export interface DownloadPhoneNumberMediaRequest {
 
 export interface DownloadPhoneNumberMediaBase64Request {
   mediaId: string;
+}
+
+export interface FindFirstPhoneNumberRequest {
+  phoneCountry?: FindFirstPhoneNumberPhoneCountryEnum;
+  phoneVariant?: FindFirstPhoneNumberPhoneVariantEnum;
+  lineType?: string;
+  providerLabel?: string;
+  tag?: Array<string>;
+  excludeLeased?: boolean;
 }
 
 export interface GetAllPhoneMessageThreadsRequest {
@@ -758,7 +770,7 @@ export class PhoneControllerApi extends runtime.BaseAPI {
   }
 
   /**
-   * Create new phone number
+   * Create a phone number. For accounts using prepaid API rentals, supply a UUID Idempotency-Key and X-Phone-Max-Amount in billing currency minor units. Retry the same request with the same key. A new key requests another purchase. Insufficient credit never triggers a card charge.
    * Add phone number to your account. Only works if you have already added a plan and an initial phone number in your account and acknowledged the pricing and terms of service by enabling API phone creation.
    */
   async createPhoneNumberRaw(
@@ -804,7 +816,7 @@ export class PhoneControllerApi extends runtime.BaseAPI {
   }
 
   /**
-   * Create new phone number
+   * Create a phone number. For accounts using prepaid API rentals, supply a UUID Idempotency-Key and X-Phone-Max-Amount in billing currency minor units. Retry the same request with the same key. A new key requests another purchase. Insufficient credit never triggers a card charge.
    * Add phone number to your account. Only works if you have already added a plan and an initial phone number in your account and acknowledged the pricing and terms of service by enabling API phone creation.
    */
   async createPhoneNumber(
@@ -1350,6 +1362,76 @@ export class PhoneControllerApi extends runtime.BaseAPI {
    */
   async exportPhoneNumbersCsv(initOverrides?: RequestInit): Promise<void> {
     await this.exportPhoneNumbersCsvRaw(initOverrides);
+  }
+
+  /**
+   * Get the oldest phone number in your account that matches the optional filters. Instead of a 404, the result has present=false when no phone number matches. Set excludeLeased to skip phone numbers that hold an active phone pool lease.
+   * Find the first matching phone number
+   */
+  async findFirstPhoneNumberRaw(
+    requestParameters: FindFirstPhoneNumberRequest,
+    initOverrides?: RequestInit
+  ): Promise<runtime.ApiResponse<OptionalPhoneNumberDto>> {
+    const queryParameters: any = {};
+
+    if (requestParameters.phoneCountry !== undefined) {
+      queryParameters['phoneCountry'] = requestParameters.phoneCountry;
+    }
+
+    if (requestParameters.phoneVariant !== undefined) {
+      queryParameters['phoneVariant'] = requestParameters.phoneVariant;
+    }
+
+    if (requestParameters.lineType !== undefined) {
+      queryParameters['lineType'] = requestParameters.lineType;
+    }
+
+    if (requestParameters.providerLabel !== undefined) {
+      queryParameters['providerLabel'] = requestParameters.providerLabel;
+    }
+
+    if (requestParameters.tag) {
+      queryParameters['tag'] = requestParameters.tag;
+    }
+
+    if (requestParameters.excludeLeased !== undefined) {
+      queryParameters['excludeLeased'] = requestParameters.excludeLeased;
+    }
+
+    const headerParameters: runtime.HTTPHeaders = {};
+
+    if (this.configuration && this.configuration.apiKey) {
+      headerParameters['x-api-key'] = this.configuration.apiKey('x-api-key'); // API_KEY authentication
+    }
+
+    const response = await this.request(
+      {
+        path: `/phone/numbers/first`,
+        method: 'GET',
+        headers: headerParameters,
+        query: queryParameters,
+      },
+      initOverrides
+    );
+
+    return new runtime.JSONApiResponse(response, (jsonValue) =>
+      OptionalPhoneNumberDtoFromJSON(jsonValue)
+    );
+  }
+
+  /**
+   * Get the oldest phone number in your account that matches the optional filters. Instead of a 404, the result has present=false when no phone number matches. Set excludeLeased to skip phone numbers that hold an active phone pool lease.
+   * Find the first matching phone number
+   */
+  async findFirstPhoneNumber(
+    requestParameters: FindFirstPhoneNumberRequest,
+    initOverrides?: RequestInit
+  ): Promise<OptionalPhoneNumberDto> {
+    const response = await this.findFirstPhoneNumberRaw(
+      requestParameters,
+      initOverrides
+    );
+    return await response.value();
   }
 
   /**
@@ -4111,6 +4193,34 @@ export class PhoneControllerApi extends runtime.BaseAPI {
   }
 }
 
+/**
+ * @export
+ * @enum {string}
+ */
+export enum FindFirstPhoneNumberPhoneCountryEnum {
+  US = 'US',
+  GB = 'GB',
+  AU = 'AU',
+  CA = 'CA',
+  EE = 'EE',
+  HK = 'HK',
+  PL = 'PL',
+  CH = 'CH',
+  PT = 'PT',
+  NL = 'NL',
+  IL = 'IL',
+  FI = 'FI',
+  SE = 'SE',
+}
+/**
+ * @export
+ * @enum {string}
+ */
+export enum FindFirstPhoneNumberPhoneVariantEnum {
+  LOCAL = 'LOCAL',
+  MOBILE = 'MOBILE',
+  TOLL_FREE = 'TOLL_FREE',
+}
 /**
  * @export
  * @enum {string}

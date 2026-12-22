@@ -25,6 +25,7 @@ function ContactProjectionFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        id: json['id'],
         groupId: !(0, runtime_1.exists)(json, 'groupId') ? undefined : json['groupId'],
         createdAt: new Date(json['createdAt']),
         emailAddress: !(0, runtime_1.exists)(json, 'emailAddress')
@@ -37,7 +38,6 @@ function ContactProjectionFromJSONTyped(json, ignoreDiscriminator) {
         firstName: !(0, runtime_1.exists)(json, 'firstName') ? undefined : json['firstName'],
         lastName: !(0, runtime_1.exists)(json, 'lastName') ? undefined : json['lastName'],
         company: !(0, runtime_1.exists)(json, 'company') ? undefined : json['company'],
-        id: json['id'],
     };
 }
 function ContactProjectionToJSON(value) {
@@ -48,6 +48,7 @@ function ContactProjectionToJSON(value) {
         return null;
     }
     return {
+        id: value.id,
         groupId: value.groupId,
         createdAt: value.createdAt.toISOString(),
         emailAddress: value.emailAddress,
@@ -56,6 +57,5 @@ function ContactProjectionToJSON(value) {
         firstName: value.firstName,
         lastName: value.lastName,
         company: value.company,
-        id: value.id,
     };
 }

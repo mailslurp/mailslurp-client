@@ -36,8 +36,13 @@ var WebhookProjectionEventNameEnum;
     WebhookProjectionEventNameEnum["BOUNCE_RECIPIENT"] = "BOUNCE_RECIPIENT";
     WebhookProjectionEventNameEnum["NEW_SMS"] = "NEW_SMS";
     WebhookProjectionEventNameEnum["NEW_GUEST_USER"] = "NEW_GUEST_USER";
-})(WebhookProjectionEventNameEnum || (exports.WebhookProjectionEventNameEnum = WebhookProjectionEventNameEnum = {}));
-/**
+    WebhookProjectionEventNameEnum["TRACKED_EMAIL_OPENED"] = "TRACKED_EMAIL_OPENED";
+    WebhookProjectionEventNameEnum["TRACKED_LINK_CLICKED"] = "TRACKED_LINK_CLICKED";
+    WebhookProjectionEventNameEnum["TRACKED_EMAIL_REPLIED"] = "TRACKED_EMAIL_REPLIED";
+    WebhookProjectionEventNameEnum["DEVICE_PREVIEW_COMPLETED"] = "DEVICE_PREVIEW_COMPLETED";
+    WebhookProjectionEventNameEnum["DEVICE_PREVIEW_REVIEWED"] = "DEVICE_PREVIEW_REVIEWED";
+    WebhookProjectionEventNameEnum["INBOX_PLACEMENT_COMPLETED"] = "INBOX_PLACEMENT_COMPLETED";
+})(WebhookProjectionEventNameEnum || (exports.WebhookProjectionEventNameEnum = WebhookProjectionEventNameEnum = {})); /**
  * @export
  * @enum {string}
  */
@@ -54,29 +59,29 @@ function WebhookProjectionFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        name: !(0, runtime_1.exists)(json, 'name') ? undefined : json['name'],
+        id: json['id'],
         eventName: !(0, runtime_1.exists)(json, 'eventName') ? undefined : json['eventName'],
-        url: json['url'],
         password: !(0, runtime_1.exists)(json, 'password') ? undefined : json['password'],
+        createdAt: new Date(json['createdAt']),
+        url: json['url'],
         username: !(0, runtime_1.exists)(json, 'username') ? undefined : json['username'],
         userId: json['userId'],
         inboxId: !(0, runtime_1.exists)(json, 'inboxId') ? undefined : json['inboxId'],
+        phoneNumberId: !(0, runtime_1.exists)(json, 'phoneNumberId')
+            ? undefined
+            : json['phoneNumberId'],
         enabled: !(0, runtime_1.exists)(json, 'enabled') ? undefined : json['enabled'],
-        createdAt: new Date(json['createdAt']),
         updatedAt: new Date(json['updatedAt']),
         aiTransformerId: !(0, runtime_1.exists)(json, 'aiTransformerId')
             ? undefined
             : json['aiTransformerId'],
-        phoneNumberId: !(0, runtime_1.exists)(json, 'phoneNumberId')
-            ? undefined
-            : json['phoneNumberId'],
         aiTransformId: !(0, runtime_1.exists)(json, 'aiTransformId')
             ? undefined
             : json['aiTransformId'],
         healthStatus: !(0, runtime_1.exists)(json, 'healthStatus')
             ? undefined
             : json['healthStatus'],
-        name: !(0, runtime_1.exists)(json, 'name') ? undefined : json['name'],
-        id: json['id'],
     };
 }
 function WebhookProjectionToJSON(value) {
@@ -87,20 +92,20 @@ function WebhookProjectionToJSON(value) {
         return null;
     }
     return {
+        name: value.name,
+        id: value.id,
         eventName: value.eventName,
-        url: value.url,
         password: value.password,
+        createdAt: value.createdAt.toISOString(),
+        url: value.url,
         username: value.username,
         userId: value.userId,
         inboxId: value.inboxId,
+        phoneNumberId: value.phoneNumberId,
         enabled: value.enabled,
-        createdAt: value.createdAt.toISOString(),
         updatedAt: value.updatedAt.toISOString(),
         aiTransformerId: value.aiTransformerId,
-        phoneNumberId: value.phoneNumberId,
         aiTransformId: value.aiTransformId,
         healthStatus: value.healthStatus,
-        name: value.name,
-        id: value.id,
     };
 }

@@ -94,8 +94,8 @@ export function InboxPlacementSenderBreakdownDtoFromJSONTyped(
     lastRunAt: !exists(json, 'lastRunAt')
       ? undefined
       : json['lastRunAt'] === null
-      ? null
-      : new Date(json['lastRunAt']),
+        ? null
+        : new Date(json['lastRunAt']),
     metrics: InboxPlacementAnalyticsSummaryDtoFromJSON(json['metrics']),
   };
 }
@@ -119,8 +119,8 @@ export function InboxPlacementSenderBreakdownDtoToJSON(
       value.lastRunAt === undefined
         ? undefined
         : value.lastRunAt === null
-        ? null
-        : value.lastRunAt.toISOString(),
+          ? null
+          : value.lastRunAt.toISOString(),
     metrics: InboxPlacementAnalyticsSummaryDtoToJSON(value.metrics),
   };
 }
